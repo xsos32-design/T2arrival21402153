@@ -5994,12 +5994,12 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
     if(WATCH){
       var a=D.createElement('a'); a.id=OLD?'fxmvbar':'fxwbar'; a.href=OLD?NEW:APP;
       var t=[['fxmvbar',NEW,'12/10 起搬家 <u>tpeboard.com</u>'],['fxwbar',APP,'手錶版 <u>App Store 訂閱</u>']];
-      if(!OLD) t=[t[1]];
+      t=OLD?[t[0]]:[t[1]];   /* 11/29：舊網址只留搬家（12/10 轉址）資訊 */
       var i=0; function sh(){ var x=t[i%t.length]; a.id=x[0]; a.href=x[1]; a.innerHTML=x[2]; i++; }
       sh(); if(t.length>1) setInterval(sh,4000);
       D.body.insertBefore(a,first); return;
     }
-    if(OLD){ var m=D.createElement('a'); m.id='fxmvbar'; m.href=NEW; m.innerHTML='12/10 起網站搬到新網址 <u>tpeboard.com ›</u>'; D.body.insertBefore(m,first); }
+    if(OLD){ var m=D.createElement('a'); m.id='fxmvbar'; m.href=NEW; m.innerHTML='12/10 起網站搬到新網址 <u>tpeboard.com ›</u>'; D.body.insertBefore(m,first); return; }   /* 11/29：舊網址只留搬家資訊 */
     var w=D.createElement('a'); w.id='fxwbar'; w.href=APP; w.innerHTML='Apple Watch 手錶版要在 App 裡訂閱 <u>App Store 下載 ›</u>';
     D.body.insertBefore(w,OLD?D.getElementById('fxmvbar').nextSibling:first);
   }
@@ -6023,13 +6023,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
       title='看板要搬家了'; sm='NOTICE';
       h+='<p>感謝大家一路以來的支持！<br>這個網站 <b>12/10 起搬到新網址</b>，記得改存新網址、重新加到主畫面：</p>'
         +'<a class="mv-new" href="'+NEW+'">tpeboard.com<small>點這裡打開新網址</small></a>'
-        +watchBox()
-        +'<p class="mv-sub">網站要持續營運，需要大家幫忙，歡迎訂閱或贊助支持。</p><hr>'
-        +'<div class="mv-t">「下一班誰先到」看板</div>'
-        +'<ul><li>照實際落地時間重新排序，不用一直刷官網、不用自己對時間</li>'
-        +'<li>下一班幾點到、哪個門、大概幾個人，3 秒看懂</li>'
-        +'<li>班機一落地就跳通知，手錶抬手就看</li></ul>'
-        +'<div class="mv-ln"><a href="'+NEW+'">網頁版<small>tpeboard.com</small></a><a href="'+APP+'">iPhone App<small>App Store</small></a></div>';
+        +'<p class="mv-sub">12/10 00:00 起，打開舊網址會自動轉到 tpeboard.com。</p>';   /* 11/29：只留 12/10 轉址資訊 */
     } else {
       title='手錶版請到 App Store'; sm='APPLE WATCH';
       h+=watchBox();
