@@ -6443,12 +6443,12 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
     if(WATCH){
       var a=D.createElement('a'); a.id=OLD?'fxmvbar':'fxwbar'; a.href=OLD?NEW:APP;
       var t=[['fxmvbar',NEW,'12/10 起搬家 <u>tpeboard.com</u>'],['fxwbar',APP,'手錶版 <u>App Store 訂閱</u>']];
-      t=OLD?[t[0]]:[t[1]];   /* 11/29：舊網址只留搬家（12/10 轉址）資訊 */
+      if(!OLD) t=[t[1]];
       var i=0; function sh(){ var x=t[i%t.length]; a.id=x[0]; a.href=x[1]; a.innerHTML=x[2]; i++; }
       sh(); if(t.length>1) setInterval(sh,4000);
       D.body.insertBefore(a,first); return;
     }
-    if(OLD){ var m=D.createElement('a'); m.id='fxmvbar'; m.href=NEW; m.innerHTML='12/10 起網站搬到新網址 <u>tpeboard.com ›</u>'; D.body.insertBefore(m,first); return; }   /* 11/29：舊網址只留搬家資訊 */
+    if(OLD){ var m=D.createElement('a'); m.id='fxmvbar'; m.href=NEW; m.innerHTML='12/10 起網站搬到新網址 <u>tpeboard.com ›</u>'; D.body.insertBefore(m,first); }
     var w=D.createElement('a'); w.id='fxwbar'; w.href=APP; w.innerHTML='Apple Watch 手錶版要在 App 裡訂閱 <u>App Store 下載 ›</u>';
     D.body.insertBefore(w,OLD?D.getElementById('fxmvbar').nextSibling:first);
   }
@@ -6472,7 +6472,8 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
       title='看板要搬家了'; sm='NOTICE';
       h+='<p>感謝大家一路以來的支持！<br>這個網站 <b>12/10 起搬到新網址</b>，記得改存新網址、重新加到主畫面：</p>'
         +'<a class="mv-new" href="'+NEW+'">tpeboard.com<small>點這裡打開新網址</small></a>'
-        +'<p class="mv-sub">12/10 00:00 起，打開舊網址會自動轉到 tpeboard.com。</p>';   /* 11/29：只留 12/10 轉址資訊 */
+        +'<p class="mv-sub">12/10 00:00 起，打開舊網址會自動轉到 tpeboard.com。</p>'
+        +watchBox();   /* 11/29：舊網址只留 12/10 轉址＋App Store／手錶資訊 */
     } else {
       title='手錶版請到 App Store'; sm='APPLE WATCH';
       h+=watchBox();
