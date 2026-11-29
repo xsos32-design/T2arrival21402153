@@ -640,6 +640,7 @@
   details.cfg>summary.cfgbtn::-webkit-details-marker{display:none}
   details.cfg>summary.cfgbtn .cfgar{display:inline-block;margin-left:2px;transition:transform .15s}
   details.cfg[open]>summary.cfgbtn .cfgar{transform:rotate(180deg)}
+  .c-gate .t3tag{display:block;margin:3px 0 0 auto;width:max-content;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.05em;line-height:1.3;padding:0 6px;border-radius:6px;border:1.5px solid currentColor;opacity:.85}
 </style>
 <link rel="stylesheet" href="ds/tokens.css?v=13h">
 <style>html,body{background:#05070a}</style>
@@ -697,6 +698,7 @@
       <span class="chip zone act" id="zB">✓ B區</span>
       <span class="chip zone act" id="zC">✓ C區</span>
       <span class="chip zone act" id="zD">✓ D區</span>
+      <span class="chip zone act" id="z3">✓ 三航</span>
     </div>
 
 
@@ -749,7 +751,7 @@
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-11-15s';
+var PAGE_V='2026-11-29t3';
 (function(){
   /* 網址已經帶版本號＝剛重載過，不再檢查（有些瀏覽器會擋 sessionStorage，
      所以用網址當第二道保險，確保絕對不會無限重整） */
@@ -1054,7 +1056,21 @@ function catsExpand(){
     return {id:'c'+i, name:c.name, term:c.term, hasSpec:!!sp, set:expandSpec(sp)};
   });
 }
-var zoneShow={'A':true,'B':true,'C':true,'D':true};
+var zoneShow={'A':true,'B':true,'C':true,'D':true,'3':true};
+/* ── 第三航廈（11/29）──────────────────────────────────────
+   北廊廳 D11～D18 已啟用（入境旅客走回二航辦入境，所以官方資料仍標航廈 2）。
+   自動判斷：官方航廈欄＝3，或登機門符合 T3CFG.re（預設 C／D 開頭 11 號以上）→ 三航。
+   之後南廊廳／主航廈啟用：官方改標 3、或新門號照 11 號往上排，都會自動歸三航；
+   門號規則若不同，只要改 GitHub 上 web/t3.json，不用改版。 */
+var T3CFG={re:'^[CD](1[1-9]|[2-9][0-9])R?$'}, T3RE=new RegExp(T3CFG.re);
+try{ fetch('https://raw.githubusercontent.com/xsos32-design/T2arrival21402153/main/web/t3.json?t='+Math.floor(Date.now()/3600000),{cache:'no-store'})
+  .then(function(r){ return r.ok?r.json():null; })
+  .then(function(j){ if(j&&j.re){ try{ T3RE=new RegExp(j.re); T3CFG=j; if(typeof render==='function'&&window.lastRows) render(); }catch(e){} } })['catch'](function(){}); }catch(e){}
+function isT3(f){
+  if(String(f&&(f.BNO||f.Terminal)||'')==='3') return true;
+  return T3RE.test(String(f&&f.Gate||'').trim().toUpperCase());
+}
+function zoneName(k){ return k==='3'?'三航':k+'區'; }
 
 /* ── 個人偏好：分點勾選／A-D 區／隱藏已到，存在使用者自己的裝置裡 ──
    localStorage 是「這台裝置的這個瀏覽器」專屬，不會上傳、不會跟同事互相影響。
@@ -1065,7 +1081,7 @@ function prefsLoad(){
   try{
     var p=JSON.parse(localStorage.getItem(PREF_KEY)||'null'); if(!p) return;
     if(p.show) ['c0','c1','c2','c3'].forEach(function(k){ if(typeof p.show[k]==='boolean') show[k]=p.show[k]; });
-    if(p.zone) ['A','B','C','D'].forEach(function(k){ if(typeof p.zone[k]==='boolean') zoneShow[k]=p.zone[k]; });
+    if(p.zone) ['A','B','C','D','3'].forEach(function(k){ if(typeof p.zone[k]==='boolean') zoneShow[k]=p.zone[k]; });
     if(typeof p.hide==='boolean') hideDone=p.hide;
   }catch(e){}
 }
@@ -1163,7 +1179,7 @@ function render(){
       var shop=shopOf(f,EX);
       if(!show[shop]) return;
       var zg=hasGate.charAt(0).toUpperCase();
-      if(/[A-D]/.test(zg)&&!zoneShow[zg]) return;
+      if(isT3(f)){ if(!zoneShow['3']) return; } else if(/[A-D]/.test(zg)&&!zoneShow[zg]) return;
       if(hideDone && doneOld(f)) return;
       rows.push({f:f, shop:shop});
     } else {
@@ -1226,7 +1242,7 @@ function render(){
         + '<div class="c-fno"><b>'+esc(fno4(main))+'</b>'
           + flagCell(f)
           + '<small>'+esc(f.AName)+'</small></div>'
-        + '<div class="c-gate">'+(String(f.Gate||'').trim()?'<b class="gn">'+esc(f.Gate)+'</b>':'<span style="color:#9aa3ae">—</span>')+tm+'</div>'
+        + '<div class="c-gate">'+(String(f.Gate||'').trim()?'<b class="gn">'+esc(f.Gate)+'</b>'+(isT3(f)?'<i class="t3tag">三航</i>':''):'<span style="color:#9aa3ae">—</span>')+tm+'</div>'
         + '<div class="c-city"><i class="cn">'+esc(f.CityName)+'</i>'+paxHtml(f)+'</div>'
         + '<div class="c-shop">'+tags+'</div>'
         + '<div class="c-st"><span class="badge '+st.cls+'">'
@@ -1618,10 +1634,10 @@ document.getElementById('catReset').addEventListener('click',function(){
 paintCatBox();
 paintShops();
 
-[['zA','A'],['zB','B'],['zC','C'],['zD','D']].forEach(function(p){
+[['zA','A'],['zB','B'],['zC','C'],['zD','D'],['z3','3']].forEach(function(p){
   document.getElementById(p[0]).addEventListener('click',function(){
     zoneShow[p[1]]=!zoneShow[p[1]];
-    this.textContent=(zoneShow[p[1]]?'✓ ':'　')+p[1]+'區';
+    this.textContent=(zoneShow[p[1]]?'✓ ':'　')+zoneName(p[1]);
     this.className=zoneShow[p[1]]?'chip zone act':'chip zone';
     prefsSave(); render();
   });
@@ -1636,9 +1652,9 @@ document.getElementById('hide').addEventListener('click',function(){
 
 /* 把存下來的偏好畫回按鈕上（分點鍵由 paintShops 處理，這裡補區域鍵和隱藏鍵） */
 (function(){
-  [['zA','A'],['zB','B'],['zC','C'],['zD','D']].forEach(function(p){
+  [['zA','A'],['zB','B'],['zC','C'],['zD','D'],['z3','3']].forEach(function(p){
     var el=document.getElementById(p[0]); if(!el) return;
-    el.textContent=(zoneShow[p[1]]?'✓ ':'　')+p[1]+'區';
+    el.textContent=(zoneShow[p[1]]?'✓ ':'　')+zoneName(p[1]);
     el.className=zoneShow[p[1]]?'chip zone act':'chip zone';
   });
   var h=document.getElementById('hide'); if(!h) return;
@@ -4354,7 +4370,10 @@ html.fxin #out .r:not(.head){animation:fxup .5s cubic-bezier(.2,.8,.3,1) both;an
         '<em>人數</em>預設只看總數和各分類已到幾班，按「看更多」才展開國籍和每小時長條圖。<br>最下面「說明」「更新日誌」合成一行。']]},
     {v:'2026-11-15q', d:'11/15', t:'開會文字可以改', it:[
       ['clock','yl','開會文字可以改、可以自訂','按「開會時間」後，表格下面多一個<em>可以直接改的文字框</em>，按「複製」就複製改過的內容。',
-        '旁邊的「<em>自訂格式</em>」可以改標題、每一場怎麼寫、最後要加什麼（提醒、署名），存起來之後每次都照這個格式排；只記在這支手機。']]}
+        '旁邊的「<em>自訂格式</em>」可以改標題、每一場怎麼寫、最後要加什麼（提醒、署名），存起來之後每次都照這個格式排；只記在這支手機。']]},
+    {v:'2026-11-29', d:'11/29', t:'第三航廈', it:[
+      ['plane','yl','三航標籤、三航篩選','第三航廈北廊廳（<em>D11～D18</em>）的班機，登機門下面多一個「<em>三航</em>」小標；「區域」多一顆「<em>三航</em>」可以單獨開關。',
+        '北廊廳的旅客下機後一樣走回二航辦'+(DEP?'報到、出境':'入境、領行李')+'，所以官方資料仍寫「二航」，看板改用登機門自動判斷。<br>D區鍵現在只管 D1～D10，D11 以後歸「三航」鍵。<br>之後南廊廳、主航廈啟用（預計 2027 年），官方改標三航或新登機門往後編號，看板都會自動歸到三航，不用更新。']]}
   ];
   var K='news1', seen=''; try{ seen=localStorage.getItem(K)||''; }catch(e){}
   var list=NEWS.filter(function(n){ return n.v>seen; });
