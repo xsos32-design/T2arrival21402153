@@ -1104,7 +1104,7 @@ var zoneShow={'A':true,'B':true,'C':true,'D':true,'3':true};
 var T3CFG={re:'^[CD](1[1-9]|[2-9][0-9])R?$'}, T3RE=new RegExp(T3CFG.re);
 try{ fetch('https://raw.githubusercontent.com/xsos32-design/T2arrival21402153/main/web/t3.json?t='+Math.floor(Date.now()/3600000),{cache:'no-store'})
   .then(function(r){ return r.ok?r.json():null; })
-  .then(function(j){ if(j&&j.re){ try{ T3RE=new RegExp(j.re); T3CFG=j; if(typeof render==='function'&&window.lastRows) render(); }catch(e){} } })['catch'](function(){}); }catch(e){}
+  .then(function(j){ if(j&&j.re&&j.re!==T3CFG.re){ try{ T3RE=new RegExp(j.re); T3CFG=j; if(typeof render==='function'&&window.lastRows&&lastRows.length) render(); }catch(e){} } })['catch'](function(){}); }catch(e){}
 function isT3(f){
   if(String(f&&(f.BNO||f.Terminal)||'')==='3') return true;
   return T3RE.test(String(f&&f.Gate||'').trim().toUpperCase());
@@ -2919,10 +2919,18 @@ body.kbd #fab{display:none!important}
   /* ── iPhone 浮動按鈕跑位修正 ──
      iOS 收鍵盤、切回 App、網址列伸縮後，有時「固定在底部」的按鈕會卡在畫面中間；
      打字時先藏起來，收鍵盤／畫面大小一變就輕推一下捲動，讓 iOS 重新排好位置 */
-  function nudge(){ setTimeout(function(){ var y=scrollY; scrollTo(scrollX,y+1); scrollTo(scrollX,y); },60); }
+  /* 11/30：iPhone Safari 捲動時網址列伸縮也會觸發 resize，以前這時候輕推會把慣性捲動拉回去（卡住回彈）。
+     改成：剛捲動過（0.8 秒內）不推；畫面高度只變一點點（網址列，<120px）也不推，只在收鍵盤時推 */
+  var lastScr=0, lastVH=(window.visualViewport&&visualViewport.height)||innerHeight;
+  window.addEventListener('scroll',function(){ lastScr=Date.now(); },{passive:true});
+  window.addEventListener('touchmove',function(){ lastScr=Date.now(); },{passive:true});
+  function nudge(){ setTimeout(function(){ if(Date.now()-lastScr<800) return; var y=scrollY; scrollTo(scrollX,y+1); scrollTo(scrollX,y); },60); }
   D.addEventListener('focusin',function(e){ if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) D.body.classList.add('kbd'); });
   D.addEventListener('focusout',function(){ D.body.classList.remove('kbd'); nudge(); setTimeout(nudge,350); });
-  if(window.visualViewport) visualViewport.addEventListener('resize',function(){ if(!D.body.classList.contains('kbd')) nudge(); });
+  if(window.visualViewport) visualViewport.addEventListener('resize',function(){
+    var h=visualViewport.height, dh=Math.abs(h-lastVH); lastVH=h;
+    if(!D.body.classList.contains('kbd') && dh>=120) nudge();
+  });
   addEventListener('orientationchange',function(){ setTimeout(nudge,300); });
   addEventListener('pageshow',nudge);
   D.addEventListener('visibilitychange',function(){ if(!D.hidden) nudge(); });
