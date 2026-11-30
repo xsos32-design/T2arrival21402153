@@ -641,7 +641,7 @@
   details.cfg>summary.cfgbtn::-webkit-details-marker{display:none}
   details.cfg>summary.cfgbtn .cfgar{display:inline-block;margin-left:2px;transition:transform .15s}
   details.cfg[open]>summary.cfgbtn .cfgar{transform:rotate(180deg)}
-  .c-gate .t3tag{display:block;margin:3px 0 0 auto;width:max-content;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.05em;line-height:1.3;padding:0 6px;border-radius:6px;border:1.5px solid currentColor;opacity:.85}
+  .c-gate .t3tag{display:block;margin:4px 0 0 auto;width:max-content;font-style:normal;font-size:13px;font-weight:900;letter-spacing:.04em;line-height:1.35;padding:1px 7px;border-radius:6px;background:#FFC53D!important;color:#1a1200!important;border:0;box-shadow:0 0 10px -2px rgba(255,197,61,.8);font-family:inherit}
 </style>
 <link rel="stylesheet" href="ds/tokens.css?v=13h">
 <style>html,body{background:#05070a}</style>
@@ -706,7 +706,6 @@ html body:not(#_) .ctl-row .chip.cptime{flex:0 0 auto}
       <span class="chip zone act" id="zB">✓ B區</span>
       <span class="chip zone act" id="zC">✓ C區</span>
       <span class="chip zone act" id="zD">✓ D區</span>
-      <span class="chip zone act" id="z3">✓ 三航</span>
     </div>
 
     <div class="chips">
@@ -766,7 +765,7 @@ html body:not(#_) .ctl-row .chip.cptime{flex:0 0 auto}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-11-29t3';
+var PAGE_V='2026-11-30t3';
 (function(){
   /* 網址已經帶版本號＝剛重載過，不再檢查（有些瀏覽器會擋 sessionStorage，
      所以用網址當第二道保險，確保絕對不會無限重整） */
@@ -1088,7 +1087,7 @@ function catsSave(){
 }
 var CATS=catsLoad();
 /* 一開啟只勾自己的兩家分點（2140／2153）；大夜YA／YB 要看再自己按 */
-var show={c0:true,c1:true,c2:false,c3:false};
+var show={c0:true,c1:true,c2:true,c3:true};   /* 11/30：預設四個分類全勾（三航 D11～D18 在大夜A／D，不勾會看不到） */
 /* 把設定展開成比對用的樣子 */
 function catsExpand(){
   return CATS.map(function(c,i){
@@ -1129,6 +1128,7 @@ function prefsSave(){
   try{ localStorage.setItem(PREF_KEY,JSON.stringify({show:show,zone:zoneShow,hide:hideDone})); }catch(e){}
 }
 prefsLoad();
+try{ if(localStorage.getItem('catAll1130')!=='1'){ show.c0=show.c1=show.c2=show.c3=true; localStorage.setItem('catAll1130','1'); prefsSave(); } }catch(e){}
 
 var dayBreakMD='';   /* 跨日分隔列顯示的日期（run/runNow6 會設定） */   /* 登機門開頭字母（無字母的一律顯示） */
 
@@ -1221,7 +1221,7 @@ function render(){
       var shop=shopOf(f,EX);
       if(!show[shop]) return;
       var zg=hasGate.charAt(0).toUpperCase();
-      if(isT3(f)){ if(!zoneShow['3']) return; } else if(/[A-D]/.test(zg)&&!zoneShow[zg]) return;
+      if(/[A-D]/.test(zg)&&!zoneShow[zg]) return;   /* 11/30：三航 C／D 門照樣歸 C 區／D 區 */
       if(hideDone && doneOld(f)) return;
       rows.push({f:f, shop:shop});
     } else {
@@ -1285,7 +1285,7 @@ function render(){
         + '<div class="c-fno"><b>'+esc(fno4(main))+'</b>'
           + flagCell(f)
           + '<small>'+esc(f.AName)+'</small></div>'
-        + '<div class="c-gate">'+(String(f.Gate||'').trim()?'<b class="gn">'+esc(f.Gate)+'</b>'+(isT3(f)?'<i class="t3tag">三航</i>':''):'<span style="color:#9aa3ae">—</span>')+tm+'</div>'
+        + '<div class="c-gate">'+(String(f.Gate||'').trim()?'<b class="gn">'+esc(f.Gate)+'</b>'+(isT3(f)?'<i class="t3tag">第三航廈</i>':''):'<span style="color:#9aa3ae">—</span>')+tm+'</div>'
         + '<div class="c-city"><i class="cn">'+esc(f.CityName)+'</i>'+paxHtml(f)+'</div>'
         + '<div class="c-shop">'+tags+'</div>'
         + '<div class="c-st"><span class="badge '+st.cls+'">'
@@ -1926,7 +1926,7 @@ document.getElementById('catReset').addEventListener('click',function(){
 paintCatBox();
 paintShops();
 
-[['zA','A'],['zB','B'],['zC','C'],['zD','D'],['z3','3']].forEach(function(p){
+[['zA','A'],['zB','B'],['zC','C'],['zD','D']].forEach(function(p){
   document.getElementById(p[0]).addEventListener('click',function(){
     zoneShow[p[1]]=!zoneShow[p[1]];
     this.textContent=(zoneShow[p[1]]?'✓ ':'　')+zoneName(p[1]);
@@ -1944,7 +1944,7 @@ document.getElementById('hide').addEventListener('click',function(){
 
 /* 把存下來的偏好畫回按鈕上（分點鍵由 paintShops 處理，這裡補區域鍵和隱藏鍵） */
 (function(){
-  [['zA','A'],['zB','B'],['zC','C'],['zD','D'],['z3','3']].forEach(function(p){
+  [['zA','A'],['zB','B'],['zC','C'],['zD','D']].forEach(function(p){
     var el=document.getElementById(p[0]); if(!el) return;
     el.textContent=(zoneShow[p[1]]?'✓ ':'　')+zoneName(p[1]);
     el.className=zoneShow[p[1]]?'chip zone act':'chip zone';
@@ -4689,9 +4689,9 @@ html.fxin #out .r:not(.head){animation:fxup .5s cubic-bezier(.2,.8,.3,1) both;an
     {v:'2026-11-15q', d:'11/15', t:'開會文字可以改', it:[
       ['clock','yl','開會文字可以改、可以自訂','按「開會時間」後，表格下面多一個<em>可以直接改的文字框</em>，按「複製」就複製改過的內容。',
         '旁邊的「<em>自訂格式</em>」可以改標題、每一場怎麼寫、最後要加什麼（提醒、署名），存起來之後每次都照這個格式排；只記在這支手機。']]},
-    {v:'2026-11-29', d:'11/29', t:'第三航廈', it:[
-      ['plane','yl','三航標籤、三航篩選','第三航廈北廊廳（<em>D11～D18</em>）的班機，登機門下面多一個「<em>三航</em>」小標；「區域」多一顆「<em>三航</em>」可以單獨開關。',
-        '北廊廳的旅客下機後一樣走回二航辦'+(DEP?'報到、出境':'入境、領行李')+'，所以官方資料仍寫「二航」，看板改用登機門自動判斷。<br>D區鍵現在只管 D1～D10，D11 以後歸「三航」鍵。<br>之後南廊廳、主航廈啟用（預計 2027 年），官方改標三航或新登機門往後編號，看板都會自動歸到三航，不用更新。']]}
+    {v:'2026-11-30', d:'11/30', t:'第三航廈', it:[
+      ['plane','yl','三航標籤、三航篩選','第三航廈北廊廳（<em>D11～D18</em>）的班機，登機門下面多一個黃色「<em>第三航廈</em>」標籤；四個分類預設全部打勾。',
+        '北廊廳的旅客下機後一樣走回二航辦'+(DEP?'報到、出境':'入境、領行李')+'，所以官方資料仍寫「二航」，看板改用登機門自動判斷。<br>三航的 D 門照樣算在「D區」、C 門算在「C區」。<br>之後南廊廳、主航廈啟用（預計 2027 年），官方改標三航或新登機門往後編號，看板都會自動歸到三航，不用更新。']]}
   ];
   var K='news1', seen=''; try{ seen=localStorage.getItem(K)||''; }catch(e){}
   var list=NEWS.filter(function(n){ return n.v>seen; });
