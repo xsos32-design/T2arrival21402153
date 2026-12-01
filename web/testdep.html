@@ -6233,7 +6233,8 @@ html.tpx body:not(#_):not(#_v3) #out .r .c-time b{font-size:calc(22px * var(--fk
 html.tpx body:not(#_):not(#_v3) #out .r .c-fno b{font-size:calc(15px * var(--fk,1))!important;letter-spacing:0!important}
 html.tpx body:not(#_):not(#_v3) #out .r .c-fno{flex-wrap:wrap;row-gap:2px}
 html.tpx body:not(#_):not(#_v3) #out .r .c-gate .gn{font-size:calc(18px * var(--fk,1))!important}
-body:not(#_a):not(#_b) #catbox .catno{font-size:15px!important;line-height:1!important;padding:0!important;text-align:center!important;text-indent:0!important}
+body:not(#_a):not(#_b) #catbox .catno::before,body:not(#_a):not(#_b) #catbox .catno::after{display:none!important}
+body:not(#_a):not(#_b) #catbox .catno{font-size:15px!important;line-height:1!important;justify-content:center!important;grid-template-columns:1fr!important;padding:0!important;text-align:center!important;text-indent:0!important}
 </style>
 <script>
 (function(){
