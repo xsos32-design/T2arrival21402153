@@ -6107,7 +6107,8 @@ body:not(#_a):not(#_b) #out .r .dt>.acts>.mapb{background:rgba(255,255,255,.07)!
 body:not(#_a):not(#_b) #out .r .dt>.x{grid-column:1/-1}
 /* ── 設定 ── */
 body:not(#_a):not(#_b) #ctl{display:flex!important;flex-direction:column;gap:12px}
-body:not(#_a):not(#_b) #ctl>.ctl-row{position:relative;display:flex!important;flex-wrap:wrap;gap:6px;margin:0!important;padding:30px 10px 10px!important;border-radius:14px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:none!important;clip-path:none!important}
+body:not(#_a):not(#_b) #ctl>.ctl-row.throw{display:none!important}
+body:not(#_a):not(#_b) #ctl>.ctl-row:not(.throw){position:relative;display:flex!important;flex-wrap:wrap;gap:6px;margin:0!important;padding:30px 10px 10px!important;border-radius:14px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:none!important;clip-path:none!important}
 body:not(#_a):not(#_b) #ctl>.ctl-row>.v2lab{position:absolute;left:12px;top:9px;margin:0!important;padding:0!important;font-size:11.5px!important;letter-spacing:.14em;font-weight:900!important;opacity:.6;background:none!important;border:0!important}
 body:not(#_a):not(#_b) #ctl .ctl-row .chip{margin:0!important;border-radius:10px!important;clip-path:none!important;box-shadow:none!important;padding:8px 10px!important;font-weight:800!important;background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.09)!important;transform:none!important}
 body:not(#_a):not(#_b) #ctl .ctl-row .chip.act{background:#00f0ff!important;color:#00161a!important;border-color:#00f0ff!important}
