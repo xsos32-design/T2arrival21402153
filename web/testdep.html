@@ -6439,6 +6439,33 @@ html.fx2.tmin .nowline,html.fx2.matte .nowline{animation:none}
 .fx2num{display:inline-block;animation:fx2num .5s cubic-bezier(.2,1.4,.4,1)}
 @keyframes fx2num{0%{transform:translateY(-60%);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
 html.tpx .fx2num{animation-timing-function:steps(3)}
+
+/* ── 儀表板：開機像儀表跑一條進度、卡片從下往上刻度推進 ── */
+html.fx2.dash body::after{top:0;height:3px;background:linear-gradient(90deg,var(--fxc),#fff);box-shadow:0 0 14px var(--fxc);transform-origin:0 50%;animation:fx2load .9s cubic-bezier(.6,0,.2,1) .1s both}
+@keyframes fx2load{0%{transform:scaleX(0);opacity:1}85%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+html.fx2.dash #out .r.fx2in{animation-name:fx2gauge}
+@keyframes fx2gauge{0%{opacity:0;transform:translateY(14px);clip-path:inset(100% 0 0 0)}60%{opacity:1;clip-path:inset(0)}100%{transform:none}}
+html.fx2.dash #out .r.fx2in::before{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--fxc) 40%,transparent) 0 2px,transparent 2px 14px);background-size:auto;animation:fx2ticks .8s ease-out both;animation-delay:calc(var(--d,0ms) + 100ms);mix-blend-mode:screen}
+@keyframes fx2ticks{0%{opacity:.8;transform:translateX(-30%)}100%{opacity:0;transform:none}}
+/* ── 廢土科技：開機雜訊閃爍、卡片像舊螢幕通電 ── */
+html.fx2.wst body::after{top:0;height:100vh;background:repeating-radial-gradient(circle at 30% 40%,rgba(240,163,90,.18) 0 1px,transparent 1px 3px),rgba(30,20,10,.6);animation:fx2noise .8s steps(6) .05s both}
+@keyframes fx2noise{0%{opacity:1;background-position:0 0}50%{opacity:.7;background-position:13px 7px}70%{opacity:.9}100%{opacity:0;background-position:-9px 4px}}
+html.fx2.wst #out .r.fx2in{animation-name:fx2power}
+@keyframes fx2power{0%{opacity:0;filter:sepia(1) brightness(2)}20%{opacity:.8}30%{opacity:.2}45%{opacity:1;filter:sepia(.6) brightness(1.4)}55%{opacity:.6}100%{opacity:1;filter:none}}
+html.fx2.wst .fx2rip{border-style:dotted;border-width:3px}
+/* ── 戰情室：卡片左邊一條掃描線、「現在」線警示閃 ── */
+html.fx2.twar #out .r.fx2in::before{background:linear-gradient(90deg,color-mix(in srgb,var(--fxc) 50%,transparent) 0 3px,transparent 3px);background-size:auto;animation:fx2wipe .7s ease-out both;animation-delay:calc(var(--d,0ms) + 60ms)}
+@keyframes fx2wipe{0%{transform:translateX(0);opacity:1}100%{transform:translateX(100%);opacity:0}}
+html.fx2.twar .nowline{animation:fx2alert 1.2s steps(2) infinite}
+@keyframes fx2alert{50%{filter:drop-shadow(0 0 8px #ff5a36) brightness(1.4)}}
+html.fx2.twar .fx2rip{border-radius:0;transform-origin:center}
+/* ── 霧面：慢慢浮現、按下去像水波 ── */
+html.fx2.matte #out .r.fx2in{animation-name:fx2mist}
+@keyframes fx2mist{0%{opacity:0;filter:blur(8px);transform:scale(.99)}100%{opacity:1;filter:none;transform:none}}
+html.matte .fx2rip{background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);animation-duration:.8s}
+/* ── 霓虹：卡片進場多一層粉紅外暈 ── */
+html.fx2.fx2neon #out .r.fx2in{animation-name:fx2neonin}
+@keyframes fx2neonin{0%{opacity:0;transform:translateY(18px);filter:blur(4px) drop-shadow(0 0 12px #ff2a6d)}50%{filter:blur(0) drop-shadow(0 0 10px #00f0ff)}100%{opacity:1;transform:none;filter:none}}
 /* 10. 背景氛圍（很淡） */
 html.fx2.tgr body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147482000;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);animation:fx2flick 4s steps(1) infinite;opacity:.5}
 @keyframes fx2flick{0%,96%,100%{opacity:.5}97%{opacity:.25}}
