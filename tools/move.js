@@ -74,18 +74,20 @@
   /* 上方提醒條：舊網址＝黃色搬家＋粉紅手錶；tpeboard＝粉紅手錶。手錶頁只放一條，兩句輪流換 */
   function bar(){
     if(D.getElementById('fxwbar')||D.getElementById('fxmvbar')) return;
-    var first=D.body.firstChild;
+    /* 12/3：放在招牌（.mk）下面。放最上面會被 iPhone 頂端的時間、電量那條蓋住 */
+    var mk=D.querySelector('.mk'); if(mk&&!mk.offsetHeight) mk=null;   /* 招牌被藏起來（tpeboard.com）就照舊放最上面 */
+    var PB=mk?mk.parentNode:D.body, first=mk?mk.nextSibling:D.body.firstChild;
     if(WATCH){
       var a=D.createElement('a'); a.id=OLD?'fxmvbar':'fxwbar'; a.href=OLD?NEW:APP;
       var t=[['fxmvbar',NEW,'12/10 起搬家 <u>tpeboard.com</u>'],['fxwbar',APP,'手錶版 <u>App Store 訂閱</u>']];
       if(!OLD) t=[t[1]];
       var i=0; function sh(){ var x=t[i%t.length]; a.id=x[0]; a.href=x[1]; a.innerHTML=x[2]; i++; }
       sh(); if(t.length>1) setInterval(sh,4000);
-      D.body.insertBefore(a,first); return;
+      PB.insertBefore(a,first); return;
     }
-    if(OLD){ var m=D.createElement('a'); m.id='fxmvbar'; m.href=NEW; m.innerHTML='12/10 起網站搬到新網址 <u>tpeboard.com ›</u>'; D.body.insertBefore(m,first); }
+    if(OLD){ var m=D.createElement('a'); m.id='fxmvbar'; m.href=NEW; m.innerHTML='12/10 起網站搬到新網址 <u>tpeboard.com ›</u>'; PB.insertBefore(m,first); }
     var w=D.createElement('a'); w.id='fxwbar'; w.href=APP; w.innerHTML='Apple Watch 手錶版要在 App 裡訂閱 <u>App Store 下載 ›</u>';
-    D.body.insertBefore(w,OLD?D.getElementById('fxmvbar').nextSibling:first);
+    PB.insertBefore(w,OLD?D.getElementById('fxmvbar').nextSibling:first);
   }
 
   function watchBox(){
