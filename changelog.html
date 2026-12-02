@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><script>/* 11/25：12/10 00:00（台灣時間）起整個網站搬到 tpeboard.com，舊網址一打開就轉過去。出境頁→出境、更新日誌→更新日誌，其他→首頁。網址加 ?stay=1 可以留在舊網址（測試用） */(function(){try{if(Date.now()<Date.parse('2026-12-10T00:00:00+08:00')||/[?&]stay=1/.test(location.search))return;var p=(location.pathname.split('/').pop()||'').toLowerCase();var m=/^(dep|d-)/.test(p)?'depall.html':(/^changelog/.test(p)?'changelog.html':'');location.replace('https://tpeboard.com/'+m);}catch(e){}})();</script>
+<head><script>/* 12/2：12/10 00:00（台灣時間）起舊網址自動轉走：iPhone／iPad → App Store 下載 App；Apple Watch（小螢幕）→ moved.html 說明頁；其他（Android、電腦）→ tpeboard.com/test.html。網址加 ?stay=1 可以留在舊網址（測試用） */(function(){try{if(Date.now()<Date.parse('2026-12-10T00:00:00+08:00')||/[?&]stay=1/.test(location.search))return;if(/moved\.html$/.test(location.pathname))return;var u=navigator.userAgent,s=Math.min(screen.width||999,screen.height||999);if(/Watch/.test(u)||s<=340){location.replace('moved.html');return;}if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>0)){location.replace('https://apps.apple.com/tw/app/id6835178181');return;}location.replace('https://tpeboard.com/test.html');}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05070a">
@@ -62,7 +62,12 @@ a{color:var(--k40)}
   <a class="back" href="index.html">← 回班機看板</a>
 </div>
 
-<div class="day"><b>11/28</b><em>手錶不再跳成純文字畫面</em><i class="new">最新</i></div>
+<div class="day"><b>12/2</b><em>12/10 起舊網址自動轉走（iPhone → App Store）</em><i class="new">最新</i></div>
+<div class="card hi"><ul>
+  <li>12/10 起打開這個舊網址會自動轉走：<b>iPhone／iPad 直接帶到 App Store 下載 App</b>；Android、電腦帶到網頁版 tpeboard.com；Apple Watch 會看到搬家說明頁。</li>
+  <li><b>Apple Watch 手錶版一定要到 App Store 下載 iPhone App、在 App 裡購買訂閱才能用</b>，網頁版的訂閱不含手錶功能。</li>
+</ul></div>
+<div class="day"><b>11/28</b><em>手錶不再跳成純文字畫面</em></div>
 <div class="card hi"><ul>
   <li>半夜很多班還沒派門時，手錶頁的「尚未公布登機門」清單會變成一長串句子，Apple Watch 會把整頁當成文章，自動切成只有文字的閱讀畫面。現在改成「未派門 N 班」，下面一班一小行，不再有長句子。</li>
 </ul></div>
@@ -762,7 +767,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 (function(){
   var D=document, W=window;
   if(W.__fxmove) return; W.__fxmove=1;
-  var NEW='https://tpeboard.com', APP='https://apps.apple.com/tw/app/id6835178181';
+  var NEW='https://tpeboard.com/test.html', APP='https://apps.apple.com/tw/app/id6835178181';
   var Q=location.search, H=location.hostname;
   var OLD=/github\.io$/.test(H) || /[?&]mv=old/.test(Q);                 /* 舊網址（GitHub）：搬家＋手錶提醒 */
   var NEWS=!OLD && (/(^|\.)tpeboard\.com$/.test(H) || /[?&]mv=new/.test(Q)); /* tpeboard.com：只有手錶提醒 */
@@ -792,7 +797,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   function watchBox(){
     return '<div class="mv-ios"><b><i>!</i>Apple Watch 手錶版請注意</b>'
-      +'<p><em>網頁版的訂閱不含 Apple Watch 手錶功能。</em><br>想用手錶抬手看班機、落地通知，請用 iPhone 到 <strong>App Store 下載 App，在 App 裡訂閱</strong>。</p>'
+      +'<p><em>Apple Watch 一定要到 App Store 下載 App、在 App 裡購買訂閱才能用。</em><br>網頁版的訂閱不含 Apple Watch 手錶功能。</p>'
       +'<a href="'+APP+'">到 App Store 下載<small>下載後在 App 裡訂閱，手錶功能才會開通</small></a></div>';
   }
   /* 看板自己的視窗（更新資訊、訂閱頁、引導、設定）開著就先等，不要疊在一起 */
@@ -809,7 +814,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       title='看板要搬家了'; sm='NOTICE';
       h+='<p>感謝大家一路以來的支持！<br>這個網站 <b>12/10 起搬到新網址</b>，記得改存新網址、重新加到主畫面：</p>'
         +'<a class="mv-new" href="'+NEW+'">tpeboard.com<small>點這裡打開新網址</small></a>'
-        +'<p class="mv-sub">12/10 00:00 起，打開舊網址會自動轉到 tpeboard.com。</p>'
+        +'<p class="mv-sub">12/10 起打開舊網址：iPhone 會直接帶到 App Store 下載 App，其他手機、電腦會帶到網頁版 tpeboard.com。</p>'
         +watchBox();   /* 11/29：舊網址只留 12/10 轉址＋App Store／手錶資訊 */
     } else {
       title='手錶版請到 App Store'; sm='APPLE WATCH';
