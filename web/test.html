@@ -6754,5 +6754,92 @@ body:not(#_a):not(#_b):not(#_c) #ctl .ctl-row>#tdmore.act,body:not(#_a):not(#_b)
   setInterval(run,5000); run();
 })();
 </script>
+
+<!-- 12/2 試覽：操作動畫（科技感）。只在 test 頁開；設定 › 減少動態效果 的手機自動關掉 -->
+<style id="fx2css">
+@media (prefers-reduced-motion:no-preference){
+/* 1. 卡片進場：往上浮、去模糊、掃描光 */
+html.fx2 #out .r.fx2in{animation:fx2card .55s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0ms)}
+@keyframes fx2card{0%{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+html.fx2 #out .r.fx2in::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(100deg,transparent 30%,rgba(0,240,255,.22) 48%,rgba(255,255,255,.35) 50%,rgba(0,240,255,.22) 52%,transparent 70%);background-size:250% 100%;animation:fx2sweep .9s ease-out both;animation-delay:calc(var(--d,0ms) + 120ms);mix-blend-mode:screen}
+@keyframes fx2sweep{0%{background-position:120% 0;opacity:1}100%{background-position:-60% 0;opacity:0}}
+/* 2. 按下去：縮一下＋光圈擴散 */
+html.fx2 .fx2p{transition:transform .12s ease-out!important}
+html.fx2 .fx2p.fx2dn{transform:scale(.955)!important}
+.fx2rip{position:absolute;border-radius:50%;pointer-events:none;z-index:50;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid var(--acc,#00f0ff);box-shadow:0 0 14px var(--acc,#00f0ff),inset 0 0 10px var(--acc,#00f0ff);animation:fx2rip .55s ease-out forwards}
+@keyframes fx2rip{0%{transform:scale(1);opacity:.95}100%{transform:scale(14);opacity:0}}
+/* 3. 詳細展開：格子一格一格亮起來，雷達格掃描 */
+html.fx2 #out .r.open .dt>.kv,html.fx2 #out .r.open .dt>.acts{animation:fx2tile .42s cubic-bezier(.2,.9,.25,1) both}
+html.fx2 #out .r.open .dt>*:nth-child(1){animation-delay:30ms}html.fx2 #out .r.open .dt>*:nth-child(2){animation-delay:80ms}html.fx2 #out .r.open .dt>*:nth-child(3){animation-delay:120ms}html.fx2 #out .r.open .dt>*:nth-child(4){animation-delay:160ms}html.fx2 #out .r.open .dt>*:nth-child(5){animation-delay:200ms}html.fx2 #out .r.open .dt>*:nth-child(6){animation-delay:240ms}html.fx2 #out .r.open .dt>*:nth-child(7){animation-delay:280ms}html.fx2 #out .r.open .dt>*:nth-child(8){animation-delay:320ms}html.fx2 #out .r.open .dt>*:nth-child(n+9){animation-delay:360ms}
+@keyframes fx2tile{0%{opacity:0;transform:translateY(8px);box-shadow:0 0 0 1px var(--acc,#00f0ff),0 0 18px var(--acc,#00f0ff)}70%{opacity:1}100%{opacity:1;transform:none}}
+html.fx2 #out .r.open .dt>.kv.rdk{position:relative;overflow:hidden}
+html.fx2 #out .r.open .dt>.kv.rdk::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-40%;background:linear-gradient(90deg,transparent,rgba(61,255,154,.25),transparent);animation:fx2scan 2.6s ease-in-out infinite .5s;pointer-events:none}
+@keyframes fx2scan{0%{left:-40%}55%,100%{left:110%}}
+/* 4. 小視窗：彈上來＋上緣光條 */
+html.fx2 .tdsheet .tdin{animation:fx2sheet .46s cubic-bezier(.16,1.15,.3,1) both;position:relative}
+@keyframes fx2sheet{0%{transform:translateY(60%);opacity:0}100%{transform:none;opacity:1}}
+html.fx2 .tdsheet .tdin::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--acc,#00f0ff),#fff,var(--acc,#00f0ff),transparent);background-size:200% 100%;animation:fx2bar 1.6s linear infinite;z-index:3}
+@keyframes fx2bar{0%{background-position:200% 0}100%{background-position:-200% 0}}
+html.fx2 .tdsheet .tdgrid>*,html.fx2 .tdsheet .tdlist>*,html.fx2 .tdsheet #catbox>.catrow{animation:fx2tile .4s cubic-bezier(.2,.9,.25,1) both}
+html.fx2 .tdsheet .tdgrid>*:nth-child(2n),html.fx2 .tdsheet .tdlist>*:nth-child(2),html.fx2 .tdsheet #catbox>.catrow:nth-child(2){animation-delay:60ms}
+html.fx2 .tdsheet .tdgrid>*:nth-child(n+3),html.fx2 .tdsheet .tdlist>*:nth-child(3),html.fx2 .tdsheet #catbox>.catrow:nth-child(3){animation-delay:120ms}
+html.fx2 .tdsheet .tdgrid>*:nth-child(n+5),html.fx2 .tdsheet #catbox>.catrow:nth-child(4){animation-delay:180ms}
+/* 5. 設定卡片：展開時依序滑入 */
+html.fx2 #ctl.fx2open>.ctl-row:not(.throw){animation:fx2tile .4s cubic-bezier(.2,.9,.25,1) both}
+html.fx2 #ctl.fx2open>.ctl-row:nth-child(2){animation-delay:50ms}html.fx2 #ctl.fx2open>.ctl-row:nth-child(3){animation-delay:100ms}html.fx2 #ctl.fx2open>.ctl-row:nth-child(4){animation-delay:150ms}html.fx2 #ctl.fx2open>.ctl-row:nth-child(n+5){animation-delay:200ms}
+/* 6. 開關：滑動＋亮光 */
+html.fx2 #ctl .chip::after,html.fx2 #shopslot .chip::after,html.fx2 #hide::after{transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .28s,background .28s!important}
+/* 7. 「現在」紅線呼吸、選中的鍵外框流光 */
+html.fx2 .nowline{animation:fx2pulse 2.2s ease-in-out infinite}
+@keyframes fx2pulse{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 8px rgba(255,42,109,.9))}}
+html.fx2 .chip.act{position:relative}
+html.fx2 .chip.act:not(#tdmore)::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--fx2a,0deg),transparent 0 70%,rgba(255,255,255,.85) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1.5px;animation:fx2spin 2.8s linear infinite}
+@property --fx2a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes fx2spin{to{--fx2a:360deg}}
+/* 8. 數字跳動 */
+.fx2num{display:inline-block;animation:fx2num .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fx2num{0%{transform:translateY(-60%);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+/* 9. 開機畫面：一條掃描光從上掃到下 */
+html.fx2 body::after{content:"";position:fixed;left:0;right:0;top:-20vh;height:20vh;pointer-events:none;z-index:2147483000;background:linear-gradient(180deg,transparent,rgba(0,240,255,.10) 70%,rgba(0,240,255,.45) 98%,transparent);animation:fx2boot 1.1s cubic-bezier(.5,0,.3,1) .2s 1 both}
+@keyframes fx2boot{0%{transform:translateY(0)}100%{transform:translateY(125vh)}}
+}
+</style>
+<script>
+(function(){
+  if(window.__fx2) return; window.__fx2=1;
+  var D=document, R=D.documentElement;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  R.classList.add('fx2');
+  /* 卡片第一次出現在畫面上才播（之後自動更新不會一直跳） */
+  var seen=new WeakSet(), q=[], qt=0;
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting) return; var r=e.target; io.unobserve(r); if(seen.has(r)) return; seen.add(r); q.push(r); });
+    if(!qt) qt=requestAnimationFrame(function(){ qt=0; q.forEach(function(r,i){ r.style.setProperty('--d',Math.min(i,8)*55+'ms'); r.classList.add('fx2in'); setTimeout(function(){ r.classList.remove('fx2in'); },1500); }); q=[]; });
+  },{threshold:.08}):null;
+  var keys={};
+  function watch(){ if(!io) return; [].forEach.call(D.querySelectorAll('#out .r:not(.head)'),function(r){ var k=r.getAttribute('data-k')||''; if(r.__fx2) return; r.__fx2=1; if(keys[k]){ seen.add(r); return; } keys[k]=1; io.observe(r); }); }
+  /* 按下去回饋 */
+  var SEL='.chip,button,.fabb,[role=button],.tapmore,.lrow,.kv.rdk,#out .r:not(.head)';
+  D.addEventListener('pointerdown',function(e){
+    var t=e.target.closest&&e.target.closest(SEL); if(!t) return;
+    t.classList.add('fx2p','fx2dn');
+    var host=t.matches('#out .r')?t:t; var cs=getComputedStyle(host); if(cs.position==='static') host.style.position='relative';
+    if(cs.overflow!=='hidden'&&!t.matches('#out .r')) host.style.overflow='hidden';
+    var b=host.getBoundingClientRect(), s=D.createElement('span'); s.className='fx2rip'; s.style.left=(e.clientX-b.left)+'px'; s.style.top=(e.clientY-b.top)+'px'; host.appendChild(s); setTimeout(function(){ s.remove(); },600);
+    if(navigator.vibrate) try{ navigator.vibrate(6); }catch(_){}
+  },{passive:true,capture:true});
+  function up(){ [].forEach.call(D.querySelectorAll('.fx2dn'),function(x){ x.classList.remove('fx2dn'); }); }
+  D.addEventListener('pointerup',up,true); D.addEventListener('pointercancel',up,true); D.addEventListener('pointerleave',up,true);
+  /* 設定打開時卡片依序滑入 */
+  var ctlOpen=false;
+  function ctl(){ var c=D.getElementById('ctl'); if(!c) return; var vis=c.offsetParent!==null&&c.offsetHeight>40; if(vis&&!ctlOpen){ c.classList.remove('fx2open'); void c.offsetWidth; c.classList.add('fx2open'); setTimeout(function(){ c.classList.remove('fx2open'); },900); } ctlOpen=vis; }
+  /* 上方數字變了就跳一下 */
+  var last=new WeakMap();
+  function nums(){ [].forEach.call(D.querySelectorAll('#out ~ * b, .chip b, [class*=tab] b'),function(b){ if(b.children.length) return; var v=b.textContent; var o=last.get(b); if(o!=null&&o!==v){ b.classList.remove('fx2num'); void b.offsetWidth; b.classList.add('fx2num'); } last.set(b,v); }); }
+  var T=0; function run(){ T=0; try{ watch(); ctl(); nums(); }catch(e){} }
+  new MutationObserver(function(){ if(!T) T=setTimeout(run,30); }).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+  run();
+})();
+</script>
 </body>
 </html>
