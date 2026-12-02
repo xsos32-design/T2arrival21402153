@@ -765,7 +765,7 @@ html body:not(#_) .ctl-row .chip.cptime{flex:0 0 auto}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-02b';
+var PAGE_V='2026-12-02c';
 (function(){
   /* 網址已經帶版本號＝剛重載過，不再檢查（有些瀏覽器會擋 sessionStorage，
      所以用網址當第二道保險，確保絕對不會無限重整） */
@@ -4703,6 +4703,10 @@ html.fxin #out .r:not(.head){animation:fxup .5s cubic-bezier(.2,.8,.3,1) both;an
     {v:'2026-11-30', d:'11/30', t:'第三航廈', it:[
       ['plane','yl','三航標籤、三航篩選','第三航廈北廊廳（<em>D11～D18</em>）的班機，登機門下面多一個黃色「<em>第三航廈</em>」標籤；四個分類預設全部打勾。',
         '北廊廳的旅客下機後一樣走回二航辦'+(DEP?'報到、出境':'入境、領行李')+'，所以官方資料仍寫「二航」，看板改用登機門自動判斷。<br>三航的 D 門照樣算在「D區」、C 門算在「C區」。<br>之後南廊廳、主航廈啟用（預計 2027 年），官方改標三航或新登機門往後編號，看板都會自動歸到三航，不用更新。']]},
+    {v:'2026-12-02', d:'12/2', t:'操作動畫、三航 C 區', it:[
+      ['cog','yl','科技感操作動畫','卡片進場、按鍵光圈、詳細格子依序亮起、小視窗彈出都有動畫；<em>10 種外觀樣式各有自己的動畫風格</em>（綠色終端像舊螢幕開機、像素街機一格一格跳、藍圖用畫的…）。下一班的卡片外框會呼吸發光。','手機設定開了「減少動態效果」會自動關掉動畫。'],
+      ['plane','','C11～C18 歸分點一','三航北廊廳 C11～C18 跟 D11～D18 一樣照區分類，預設歸在分點一（第一個分類）。自己改過分類登機門的不會被動到。',''],
+      ['cog','','分類設定改成小視窗','點「分類設定」從下面跳出小視窗，不會再捲到最下面；選了自訂時段，「更多」會亮起來。','']]},
     {v:'2026-12-01b', d:'12/1', t:'詳細、設定改版', it:[
       ['cog','yl','班機卡片、詳細換新版面','卡片左邊一條分類色；點「詳細」後是兩欄格子，最上面一格是<em>雷達狀態</em>，下面兩顆大鍵「抵達時通知我」「看地圖」。',
         '雷達格跟桌面小工具同一套圖示：<em>雷達開啟</em>（綠色訊號）、<em>雷達關閉 N 分</em>（看到停好才關，10 分內綠字、10 分以上黃字）、<em>雷達應已關</em>（桃機已標抵達）；空中斷訊寫「斷訊 HH:MM」，還沒偵測到的不會當成關閉。'],
@@ -6752,6 +6756,184 @@ body:not(#_a):not(#_b):not(#_c) #ctl .ctl-row>#tdmore.act,body:not(#_a):not(#_b)
   function soon(){ if(!T) T=setTimeout(run,40); }
   new MutationObserver(soon).observe(D.body,{childList:true,subtree:true,characterData:true});
   setInterval(run,5000); run();
+})();
+</script>
+
+<!-- 12/2 試覽 v2：操作動畫（科技感），跟著外觀樣式換風格。設定 › 減少動態效果 的手機自動關掉 -->
+<style id="fx2css">
+html{--fxc:var(--acc,#00f0ff);--fxc2:#ff2a6d;--fxg:0 0 14px var(--fxc);--fxease:cubic-bezier(.2,.9,.25,1);--fxdur:.55s}
+html.fx2neon{--fxc:#00f0ff}
+html.dash{--fxc2:#00e5ff}
+html.twar{--fxc2:#ff5a36}
+html.wst{--fxc2:#c9732d}
+html.tgr{--fxc2:#39ff88}
+html.tmin{--fxc:#fff;--fxc2:#fff;--fxg:none;--fxdur:.4s}
+html.tbp{--fxc2:#ffffff}
+html.tpx{--fxc2:#ff2a6d;--fxease:steps(5,end);--fxdur:.45s}
+html.cyber{--fxc2:#ff2bd6}
+html.matte{--fxg:none;--fxdur:.7s;--fxease:cubic-bezier(.3,.7,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+/* 1. 開機 */
+html.fx2 body::after{content:"";position:fixed;left:0;right:0;top:-20vh;height:20vh;pointer-events:none;z-index:2147483000;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--fxc) 12%,transparent) 70%,color-mix(in srgb,var(--fxc) 55%,transparent) 98%,transparent);animation:fx2boot 1.1s cubic-bezier(.5,0,.3,1) .2s 1 both}
+@keyframes fx2boot{0%{transform:translateY(0)}100%{transform:translateY(125vh)}}
+html.fx2.tgr body::after{top:0;height:100vh;background:#39ff88;transform-origin:50% 50%;mix-blend-mode:screen;animation:fx2crt .7s ease-out .1s both}
+@keyframes fx2crt{0%{transform:scaleY(.004) scaleX(0);opacity:1}35%{transform:scaleY(.004) scaleX(1);opacity:1}70%{transform:scaleY(1);opacity:.25}100%{transform:scaleY(1);opacity:0}}
+html.fx2.tpx body::after{top:0;height:100vh;background:conic-gradient(#1a0f45 25%,transparent 0 50%,#1a0f45 0 75%,transparent 0) 0 0/24px 24px;animation:fx2pix .6s steps(6) .1s both}
+@keyframes fx2pix{0%{opacity:1;background-size:24px 24px}100%{opacity:0;background-size:2px 2px}}
+html.fx2.tmin body::after,html.fx2.matte body::after{top:0;height:100vh;background:#000;animation:fx2fade .5s ease-out both}
+@keyframes fx2fade{0%{opacity:.9}100%{opacity:0}}
+html.fx2.twar body::after{top:0;height:100vh;background:conic-gradient(from 0deg at 50% 40%,color-mix(in srgb,var(--fxc) 40%,transparent),transparent 25%);animation:fx2radar 1s linear both}
+@keyframes fx2radar{0%{transform:rotate(0);opacity:1}100%{transform:rotate(360deg);opacity:0}}
+/* 2. 卡片進場（各主題不同） */
+html.fx2 #out .r.fx2in{animation:fx2card var(--fxdur) var(--fxease) both;animation-delay:var(--d,0ms)}
+@keyframes fx2card{0%{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+html.fx2 #out .r.fx2in::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--fxc) 25%,transparent) 48%,rgba(255,255,255,.35) 50%,color-mix(in srgb,var(--fxc) 25%,transparent) 52%,transparent 70%);background-size:250% 100%;animation:fx2sweep .9s ease-out both;animation-delay:calc(var(--d,0ms) + 120ms);mix-blend-mode:screen}
+@keyframes fx2sweep{0%{background-position:120% 0;opacity:1}100%{background-position:-60% 0;opacity:0}}
+html.fx2.tgr #out .r.fx2in{animation-name:fx2type}
+@keyframes fx2type{0%{clip-path:inset(0 100% 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1}}
+html.fx2.tbp #out .r.fx2in{animation-name:fx2draw}
+@keyframes fx2draw{0%{clip-path:inset(0 0 100% 0);opacity:.2}40%{clip-path:inset(0 0 60% 0);opacity:.7}100%{clip-path:inset(0);opacity:1}}
+html.fx2.tpx #out .r.fx2in{animation-name:fx2pop}
+@keyframes fx2pop{0%{opacity:0;transform:scale(.6)}40%{opacity:1;transform:scale(1.06)}100%{transform:none}}
+html.fx2.cyber #out .r.fx2in{animation-name:fx2glitch}
+@keyframes fx2glitch{0%{opacity:0;transform:translateX(-10px) skewX(-8deg);filter:drop-shadow(-4px 0 #ff2bd6) drop-shadow(4px 0 #00ffd0)}30%{opacity:1;transform:translateX(6px) skewX(5deg)}50%{transform:translateX(-3px);filter:drop-shadow(-2px 0 #ff2bd6) drop-shadow(2px 0 #00ffd0)}100%{transform:none;filter:none}}
+html.fx2.twar #out .r.fx2in,html.fx2.wst #out .r.fx2in{animation-name:fx2slide}
+@keyframes fx2slide{0%{opacity:0;transform:translateX(-24px)}50%{opacity:.6}60%{opacity:1}70%{opacity:.7}100%{opacity:1;transform:none}}
+html.fx2.tmin #out .r.fx2in,html.fx2.matte #out .r.fx2in{animation-name:fx2soft}
+html.fx2.tmin #out .r.fx2in::before,html.fx2.matte #out .r.fx2in::before{display:none}
+@keyframes fx2soft{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+/* 3. 下一班外框呼吸光 */
+html.fx2 #out .r.fx2next{animation:fx2breath 2.4s ease-in-out infinite}
+@keyframes fx2breath{0%,100%{box-shadow:inset 4px 0 0 var(--strip,#5b6380),0 0 0 1px color-mix(in srgb,var(--fxc) 45%,transparent),0 0 8px -6px var(--fxc)}50%{box-shadow:inset 4px 0 0 var(--strip,#5b6380),0 0 0 1px var(--fxc),0 0 26px -2px var(--fxc)}}
+html.fx2.tpx #out .r.fx2next{animation-timing-function:steps(3)}
+html.fx2.tmin #out .r.fx2next,html.fx2.matte #out .r.fx2next{animation:none;box-shadow:inset 4px 0 0 var(--strip,#5b6380),0 0 0 1px color-mix(in srgb,var(--fxc) 60%,transparent)!important}
+html.fx2 #out .r .rdr .rd-sg{animation:fx2blink 1.6s steps(2) infinite}
+@keyframes fx2blink{50%{filter:brightness(1.5)}}
+/* 4. 按下去 */
+html.fx2 .fx2p{transition:transform .12s ease-out!important}
+html.fx2 .fx2p.fx2dn{transform:scale(.955)!important}
+html.fx2.tpx .fx2p.fx2dn{transform:translate(2px,2px)!important}
+.fx2rip{position:absolute;border-radius:50%;pointer-events:none;z-index:50;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid var(--fxc);box-shadow:var(--fxg),inset 0 0 10px var(--fxc);animation:fx2rip .55s ease-out forwards}
+@keyframes fx2rip{0%{transform:scale(1);opacity:.95}100%{transform:scale(14);opacity:0}}
+html.tpx .fx2rip{border-radius:0;animation:fx2rip .45s steps(4) forwards}
+html.tmin .fx2rip,html.matte .fx2rip{border:0;background:rgba(255,255,255,.18);box-shadow:none}
+html.tbp .fx2rip{border-style:dashed}
+html.tgr .fx2rip{border-radius:2px}
+/* 5. 詳細展開 */
+html.fx2 #out .r.open .dt>.kv,html.fx2 #out .r.open .dt>.acts{animation:fx2tile .42s var(--fxease) both}
+html.fx2 #out .r.open .dt>*:nth-child(1){animation-delay:30ms}html.fx2 #out .r.open .dt>*:nth-child(2){animation-delay:80ms}html.fx2 #out .r.open .dt>*:nth-child(3){animation-delay:120ms}html.fx2 #out .r.open .dt>*:nth-child(4){animation-delay:160ms}html.fx2 #out .r.open .dt>*:nth-child(5){animation-delay:200ms}html.fx2 #out .r.open .dt>*:nth-child(6){animation-delay:240ms}html.fx2 #out .r.open .dt>*:nth-child(7){animation-delay:280ms}html.fx2 #out .r.open .dt>*:nth-child(8){animation-delay:320ms}html.fx2 #out .r.open .dt>*:nth-child(n+9){animation-delay:360ms}
+@keyframes fx2tile{0%{opacity:0;transform:translateY(8px);box-shadow:0 0 0 1px var(--fxc),var(--fxg)}70%{opacity:1}100%{opacity:1;transform:none}}
+html.fx2.tgr #out .r.open .dt>.kv{animation-name:fx2type}
+html.fx2.tpx #out .r.open .dt>.kv{animation-name:fx2pop}
+html.fx2 #out .r.open .dt>.kv.rdk{position:relative;overflow:hidden}
+html.fx2 #out .r.open .dt>.kv.rdk::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-40%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fxc) 28%,transparent),transparent);animation:fx2scan 2.6s ease-in-out infinite .5s;pointer-events:none}
+@keyframes fx2scan{0%{left:-40%}55%,100%{left:110%}}
+html.fx2.tmin #out .r.open .dt>.kv.rdk::after{display:none}
+html.fx2 #out .r .tapmore b{display:inline-block;transition:transform .3s var(--fxease)}
+html.fx2 #out .r.open .tapmore b{transform:rotate(180deg)}
+/* 6. 小視窗 */
+html.fx2 .tdsheet .tdin{animation:fx2sheet .46s cubic-bezier(.16,1.15,.3,1) both;position:relative}
+@keyframes fx2sheet{0%{transform:translateY(60%);opacity:0}100%{transform:none;opacity:1}}
+html.fx2.tpx .tdsheet .tdin{animation-timing-function:steps(4)}
+html.fx2.tgr .tdsheet .tdin{animation-name:fx2crtin}
+@keyframes fx2crtin{0%{transform:scaleY(.02);opacity:1;filter:brightness(3)}60%{transform:scaleY(1);filter:brightness(1.4)}100%{transform:none;filter:none}}
+html.fx2 .tdsheet .tdin::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--fxc),#fff,var(--fxc),transparent);background-size:200% 100%;animation:fx2bar 1.6s linear infinite;z-index:3}
+@keyframes fx2bar{0%{background-position:200% 0}100%{background-position:-200% 0}}
+html.fx2.tmin .tdsheet .tdin::before,html.fx2.matte .tdsheet .tdin::before{animation:none;opacity:.5}
+html.fx2 .tdsheet .tdgrid>*,html.fx2 .tdsheet .tdlist>*,html.fx2 .tdsheet #catbox>.catrow{animation:fx2tile .4s var(--fxease) both}
+html.fx2 .tdsheet .tdgrid>*:nth-child(n+2),html.fx2 .tdsheet .tdlist>*:nth-child(2),html.fx2 .tdsheet #catbox>.catrow:nth-child(2){animation-delay:50ms}
+html.fx2 .tdsheet .tdgrid>*:nth-child(n+3),html.fx2 .tdsheet .tdlist>*:nth-child(3),html.fx2 .tdsheet #catbox>.catrow:nth-child(3){animation-delay:100ms}
+html.fx2 .tdsheet .tdgrid>*:nth-child(n+5),html.fx2 .tdsheet #catbox>.catrow:nth-child(4){animation-delay:150ms}
+html.fx2 .tdsheet .tdgrid>*:nth-child(n+7){animation-delay:200ms}html.fx2 .tdsheet .tdgrid>*:nth-child(n+9){animation-delay:250ms}
+/* 7. 設定卡片依序滑入 */
+html.fx2 #ctl.fx2open>.ctl-row:not(.throw){animation:fx2tile .4s var(--fxease) both}
+html.fx2 #ctl.fx2open>.ctl-row:nth-child(2){animation-delay:50ms}html.fx2 #ctl.fx2open>.ctl-row:nth-child(3){animation-delay:100ms}html.fx2 #ctl.fx2open>.ctl-row:nth-child(4){animation-delay:150ms}html.fx2 #ctl.fx2open>.ctl-row:nth-child(5){animation-delay:200ms}html.fx2 #ctl.fx2open>.ctl-row:nth-child(n+6){animation-delay:250ms}
+/* 8. 開關、選中的鍵外框流光 */
+html.fx2 #ctl .chip::after,html.fx2 #shopslot .chip::after,html.fx2 #hide::after{transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .28s,background .28s!important}
+html.fx2 .chip.act{position:relative}
+html.fx2 .chip.act:not(#tdmore)::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--fx2a,0deg),transparent 0 70%,var(--fxc) 78%,#fff 82%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1.5px;animation:fx2spin 2.8s linear infinite}
+html.fx2.tmin .chip.act:not(#tdmore)::before,html.fx2.matte .chip.act:not(#tdmore)::before{display:none}
+html.fx2.tpx .chip.act:not(#tdmore)::before{animation-timing-function:steps(8)}
+@property --fx2a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes fx2spin{to{--fx2a:360deg}}
+/* 9. 「現在」線、數字跳動 */
+html.fx2 .nowline{animation:fx2pulse 2.2s ease-in-out infinite}
+@keyframes fx2pulse{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 8px var(--fxc2))}}
+html.fx2.tmin .nowline,html.fx2.matte .nowline{animation:none}
+.fx2num{display:inline-block;animation:fx2num .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fx2num{0%{transform:translateY(-60%);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+html.tpx .fx2num{animation-timing-function:steps(3)}
+
+/* ── 儀表板：開機像儀表跑一條進度、卡片從下往上刻度推進 ── */
+html.fx2.dash body::after{top:0;height:3px;background:linear-gradient(90deg,var(--fxc),#fff);box-shadow:0 0 14px var(--fxc);transform-origin:0 50%;animation:fx2load .9s cubic-bezier(.6,0,.2,1) .1s both}
+@keyframes fx2load{0%{transform:scaleX(0);opacity:1}85%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+html.fx2.dash #out .r.fx2in{animation-name:fx2gauge}
+@keyframes fx2gauge{0%{opacity:0;transform:translateY(14px);clip-path:inset(100% 0 0 0)}60%{opacity:1;clip-path:inset(0)}100%{transform:none}}
+html.fx2.dash #out .r.fx2in::before{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--fxc) 40%,transparent) 0 2px,transparent 2px 14px);background-size:auto;animation:fx2ticks .8s ease-out both;animation-delay:calc(var(--d,0ms) + 100ms);mix-blend-mode:screen}
+@keyframes fx2ticks{0%{opacity:.8;transform:translateX(-30%)}100%{opacity:0;transform:none}}
+/* ── 廢土科技：開機雜訊閃爍、卡片像舊螢幕通電 ── */
+html.fx2.wst body::after{top:0;height:100vh;background:repeating-radial-gradient(circle at 30% 40%,rgba(240,163,90,.18) 0 1px,transparent 1px 3px),rgba(30,20,10,.6);animation:fx2noise .8s steps(6) .05s both}
+@keyframes fx2noise{0%{opacity:1;background-position:0 0}50%{opacity:.7;background-position:13px 7px}70%{opacity:.9}100%{opacity:0;background-position:-9px 4px}}
+html.fx2.wst #out .r.fx2in{animation-name:fx2power}
+@keyframes fx2power{0%{opacity:0;filter:sepia(1) brightness(2)}20%{opacity:.8}30%{opacity:.2}45%{opacity:1;filter:sepia(.6) brightness(1.4)}55%{opacity:.6}100%{opacity:1;filter:none}}
+html.fx2.wst .fx2rip{border-style:dotted;border-width:3px}
+/* ── 戰情室：卡片左邊一條掃描線、「現在」線警示閃 ── */
+html.fx2.twar #out .r.fx2in::before{background:linear-gradient(90deg,color-mix(in srgb,var(--fxc) 50%,transparent) 0 3px,transparent 3px);background-size:auto;animation:fx2wipe .7s ease-out both;animation-delay:calc(var(--d,0ms) + 60ms)}
+@keyframes fx2wipe{0%{transform:translateX(0);opacity:1}100%{transform:translateX(100%);opacity:0}}
+html.fx2.twar .nowline{animation:fx2alert 1.2s steps(2) infinite}
+@keyframes fx2alert{50%{filter:drop-shadow(0 0 8px #ff5a36) brightness(1.4)}}
+html.fx2.twar .fx2rip{border-radius:0;transform-origin:center}
+/* ── 霧面：慢慢浮現、按下去像水波 ── */
+html.fx2.matte #out .r.fx2in{animation-name:fx2mist}
+@keyframes fx2mist{0%{opacity:0;filter:blur(8px);transform:scale(.99)}100%{opacity:1;filter:none;transform:none}}
+html.matte .fx2rip{background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);animation-duration:.8s}
+/* ── 霓虹：卡片進場多一層粉紅外暈 ── */
+html.fx2.fx2neon #out .r.fx2in{animation-name:fx2neonin}
+@keyframes fx2neonin{0%{opacity:0;transform:translateY(18px);filter:blur(4px) drop-shadow(0 0 12px #ff2a6d)}50%{filter:blur(0) drop-shadow(0 0 10px #00f0ff)}100%{opacity:1;transform:none;filter:none}}
+/* 10. 背景氛圍（很淡） */
+html.fx2.tgr body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147482000;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);animation:fx2flick 4s steps(1) infinite;opacity:.5}
+@keyframes fx2flick{0%,96%,100%{opacity:.5}97%{opacity:.25}}
+html.fx2.tbp body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(rgba(159,211,255,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(159,211,255,.07) 1px,transparent 1px) 0 0/28px 28px;animation:fx2grid 20s linear infinite}
+@keyframes fx2grid{to{background-position:0 28px,28px 0}}
+html.fx2.fx2neon body::before,html.fx2.cyber body::before,html.fx2.dash body::before{content:"";position:fixed;left:0;right:0;top:0;height:2px;pointer-events:none;z-index:2147482000;background:linear-gradient(90deg,transparent,var(--fxc),transparent);box-shadow:0 0 12px var(--fxc);animation:fx2line 6s linear infinite;opacity:.45}
+@keyframes fx2line{0%{transform:translateY(0)}100%{transform:translateY(100vh)}}
+}
+</style>
+<script>
+(function(){
+  if(window.__fx2) return; window.__fx2=1;
+  var D=document, R=D.documentElement, TH=/\b(dash|twar|wst|tgr|tmin|tbp|tpx|cyber|matte)\b/;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  R.classList.add('fx2'); R.classList.toggle('fx2neon',!TH.test(R.className));
+  var seen=new WeakSet(), q=[], qt=0, keys={};
+  var lastTheme=(R.className.match(TH)||['0'])[0];
+  new MutationObserver(function(){ var t=(R.className.match(TH)||['0'])[0]; R.classList.toggle('fx2neon',t==='0'); if(t!==lastTheme){ lastTheme=t; replay(); } }).observe(R,{attributes:true,attributeFilter:['class']});
+  /* 換主題：重播開機＋卡片進場，馬上看得出風格 */
+  function replay(){ var st=D.createElement('style'); st.textContent='html.fx2 body::after{animation:none!important}'; D.head.appendChild(st); void D.body.offsetWidth; st.remove(); keys={}; seen=new WeakSet(); [].forEach.call(D.querySelectorAll('#out .r:not(.head)'),function(r){ r.__fx2=0; }); watch(); }
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting) return; var r=e.target; io.unobserve(r); if(seen.has(r)) return; seen.add(r); q.push(r); });
+    if(!qt) qt=requestAnimationFrame(function(){ qt=0; q.forEach(function(r,i){ r.style.setProperty('--d',Math.min(i,8)*60+'ms'); r.classList.remove('fx2in'); void r.offsetWidth; r.classList.add('fx2in'); setTimeout(function(){ r.classList.remove('fx2in'); },1600); }); q=[]; });
+  },{threshold:.08}):null;
+  function watch(){ if(!io) return; [].forEach.call(D.querySelectorAll('#out .r:not(.head)'),function(r){ var k=r.getAttribute('data-k')||''; if(r.__fx2) return; r.__fx2=1; if(keys[k]){ seen.add(r); return; } keys[k]=1; io.observe(r); }); }
+  function next(){ var all=D.querySelectorAll('#out .r:not(.head)'), f=null; for(var i=0;i<all.length;i++){ var r=all[i]; if(!r.classList.contains('done')&&r.offsetParent){ f=r; break; } } [].forEach.call(D.querySelectorAll('#out .r.fx2next'),function(x){ if(x!==f) x.classList.remove('fx2next'); }); if(f&&!f.classList.contains('fx2next')) f.classList.add('fx2next'); }
+  var SEL='.chip,button,.fabb,[role=button],.tapmore,.lrow,.kv.rdk,#out .r:not(.head)';
+  D.addEventListener('pointerdown',function(e){
+    var t=e.target.closest&&e.target.closest(SEL); if(!t) return;
+    t.classList.add('fx2p','fx2dn');
+    var cs=getComputedStyle(t); if(cs.position==='static') t.style.position='relative';
+    if(cs.overflow!=='hidden'&&!t.matches('#out .r')) t.style.overflow='hidden';
+    var b=t.getBoundingClientRect(), s=D.createElement('span'); s.className='fx2rip'; s.style.left=(e.clientX-b.left)+'px'; s.style.top=(e.clientY-b.top)+'px'; t.appendChild(s); setTimeout(function(){ s.remove(); },600);
+    if(navigator.vibrate) try{ navigator.vibrate(6); }catch(_){}
+  },{passive:true,capture:true});
+  function up(){ [].forEach.call(D.querySelectorAll('.fx2dn'),function(x){ x.classList.remove('fx2dn'); }); }
+  D.addEventListener('pointerup',up,true); D.addEventListener('pointercancel',up,true);
+  var ctlOpen=false;
+  function ctl(){ var c=D.getElementById('ctl'); if(!c) return; var vis=c.offsetParent!==null&&c.offsetHeight>40; if(vis&&!ctlOpen){ c.classList.remove('fx2open'); void c.offsetWidth; c.classList.add('fx2open'); setTimeout(function(){ c.classList.remove('fx2open'); },1000); } ctlOpen=vis; }
+  var last=new WeakMap();
+  function nums(){ [].forEach.call(D.querySelectorAll('.chip b'),function(b){ if(b.children.length) return; var v=b.textContent; var o=last.get(b); if(o!=null&&o!==v){ b.classList.remove('fx2num'); void b.offsetWidth; b.classList.add('fx2num'); } last.set(b,v); }); }
+  var T=0; function run(){ T=0; try{ watch(); next(); ctl(); nums(); }catch(e){} }
+  new MutationObserver(function(){ if(!T) T=setTimeout(run,40); }).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  run();
 })();
 </script>
 </body>
