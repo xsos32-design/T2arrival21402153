@@ -991,7 +991,7 @@ function renderPage(flights, preset, shopKey, hide, err, full) {
         : `<div class="msg">這個區間沒有符合的班機${hide ? '<br><small>（已隱藏抵達超過 30 分的班機）</small>' : ''}</div>`);
 
   return `<!DOCTYPE html>
-<html lang="zh-Hant"><head><script>/* 11/25：12/10 00:00（台灣時間）起整個網站搬到 tpeboard.com，舊網址一打開就轉過去。出境頁→出境、更新日誌→更新日誌，其他→首頁。網址加 ?stay=1 可以留在舊網址（測試用） */(function(){try{if(Date.now()<Date.parse('2026-12-10T00:00:00+08:00')||/[?&]stay=1/.test(location.search))return;var p=(location.pathname.split('/').pop()||'').toLowerCase();var m=/^(dep|d-)/.test(p)?'depall.html':(/^changelog/.test(p)?'changelog.html':'');location.replace('https://tpeboard.com/'+m);}catch(e){}})();</script>
+<html lang="zh-Hant"><head><script>/* 12/2：12/10 00:00（台灣時間）起舊網址自動轉走：iPhone／iPad → App Store 下載 App；Apple Watch（小螢幕）→ moved.html 說明頁；其他（Android、電腦）→ tpeboard.com/test.html。網址加 ?stay=1 可以留在舊網址（測試用） */(function(){try{if(Date.now()<Date.parse('2026-12-10T00:00:00+08:00')||/[?&]stay=1/.test(location.search))return;if(/moved\.html$/.test(location.pathname))return;var u=navigator.userAgent,s=Math.min(screen.width||999,screen.height||999);if(/Watch/.test(u)||s<=340){location.replace('moved.html');return;}if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>0)){location.replace('https://apps.apple.com/tw/app/id6835178181');return;}location.replace('https://tpeboard.com/test.html');}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon-192.png">
@@ -1607,7 +1607,7 @@ async function main() {
   } catch { console.log('讀不到 index.html，略過 ver.json'); }
 
   /* 把有 JavaScript 的手機／電腦版一起帶上（如果存在的話） */
-  for (const f of ['index.html', 'wtest.html', 'wtdx.html', 'changelog.html', 'fleet.txt', 'depart.html',
+  for (const f of ['index.html', 'wtest.html', 'wtdx.html', 'changelog.html', 'fleet.txt', 'depart.html', 'moved.html',
                    'icon-180.png', 'icon-192.png', 'icon-512.png',
                    'app.webmanifest', 'app-all.webmanifest',
                    'app-tdx.webmanifest', 'app-tdxall.webmanifest', 'app-dep.webmanifest', 'app-depall.webmanifest',
