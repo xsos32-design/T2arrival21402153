@@ -750,7 +750,7 @@
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-02a';
+var PAGE_V='2026-12-02b';
 (function(){
   /* 網址已經帶版本號＝剛重載過，不再檢查（有些瀏覽器會擋 sessionStorage，
      所以用網址當第二道保險，確保絕對不會無限重整） */
@@ -6251,6 +6251,16 @@ html body:not(#_):not(#_v3) #out .r .c-st{display:flex!important;flex-direction:
 html body:not(#_):not(#_v3) #out .r .c-st>*{margin:0!important}
 html body:not(#_):not(#_v3) #out .r .c-shop{align-self:center!important;margin-top:0!important}
 html body:not(#_):not(#_v3) #out .r .c-gate .ac{margin-top:1px!important}
+
+/* 12/2：分類設定小視窗 */
+.tdsheet.tdcatsheet .tdin{max-height:88vh}
+.tdsheet details.cfg.insheet{display:block!important;margin:10px 0 0!important;background:transparent!important;border:0!important;padding:0!important}
+body:not(#_a):not(#_b) .tdsheet details.cfg.insheet>summary,body:not(#_a):not(#_b) .tdsheet details.cfg.insheet>summary.cfgbtn{display:none!important}
+.tdsheet details.cfg.insheet #catbox{padding:0!important}
+.tdsheet details.cfg.insheet #colbox{margin:10px 0 0!important}
+.tdsheet details.cfg.insheet .cprow,.tdsheet details.cfg.insheet .status{margin-left:0!important;margin-right:0!important}
+/* 12/2：選了自訂時段，「更多」要亮起來，不是變黑 */
+body:not(#_a):not(#_b):not(#_c) #ctl .ctl-row>#tdmore.act,body:not(#_a):not(#_b):not(#_c) #ctl .ctl-row.seg5>#tdmore.act{flex:0 0 auto!important;margin-left:auto!important;padding:5px 12px!important;border-radius:999px!important;background:var(--acc,#00f0ff)!important;color:#00161a!important;opacity:1!important;-webkit-text-fill-color:#00161a!important;text-shadow:none!important}
 </style>
 <script>
 (function(){
@@ -6305,9 +6315,20 @@ html body:not(#_):not(#_v3) #out .r .c-gate .ac{margin-top:1px!important}
     var ms=D.getElementById('cpMset'); if(ms&&!ms.querySelector('.lb2')) lbv(ms,'開會設定',' ›');
     var ty=D.getElementById('tdsty'); if(ty&&!ty.querySelector('.lb2')){ var nm=(ty.textContent.match(/：\s*([^\s▾]+)/)||['',''])[1]; lbv(ty,'外觀樣式',nm+' ›'); }
   }
+  /* 12/2：「分類設定」改成跟其他一樣跳小視窗，不再捲到下面 */
+  function openCatSheet(e){ if(e){ e.preventDefault(); e.stopPropagation(); }
+    var cb=D.getElementById('catbox'), d=cb&&cb.closest('details'); if(!d) return;
+    var home=d.parentNode, next=d.nextSibling, wasOpen=d.open;
+    var el=D.createElement('div'); el.className='tdsheet tdcatsheet'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','分類設定');
+    el.innerHTML='<div class="tdin"><div class="tdtop"><h2>分類設定</h2><button type="button" class="tdx">完成</button></div></div>';
+    var box=el.querySelector('.tdin'); d.classList.add('insheet'); d.open=true; box.appendChild(d);
+    function close(){ d.classList.remove('insheet'); d.open=wasOpen&&false; if(next&&next.parentNode===home) home.insertBefore(d,next); else home.appendChild(d); el.remove(); }
+    el.addEventListener('click',function(ev){ if(ev.target===el) close(); }); el.querySelector('.tdx').onclick=close;
+    D.body.appendChild(el); fixCat(); }
+  function fixCatBtn(){ var t=D.getElementById('tdcatset'); if(t&&!t.__sheet){ t.__sheet=1; t.onclick=openCatSheet; } }
   function fixCat(){ [].forEach.call(D.querySelectorAll('#catbox .catrow'),function(r){ if(r.querySelector('.clab')) return; var a=D.createElement('span'); a.className='clab l1'; a.textContent='登機門'; var b=D.createElement('span'); b.className='clab l2'; b.textContent='航廈'; r.appendChild(a); r.appendChild(b); }); }
   function fixAn(){ [].forEach.call(D.querySelectorAll('#out .r .dt>.acts>.anbtn'),function(b){ var t=b.textContent; if(/^\s*✓/.test(t)&&t.length>8){ b.textContent='✓ 已設通知'; b.title=t; } }); }
-  function run(){ T=0; try{ fixCat(); fixAn(); [].forEach.call(D.querySelectorAll('#out .r.open'),fixDt); fixCtl(); fixRows(); }catch(e){} }
+  function run(){ T=0; try{ fixCat(); fixAn(); fixCatBtn(); [].forEach.call(D.querySelectorAll('#out .r.open'),fixDt); fixCtl(); fixRows(); }catch(e){} }
   function soon(){ if(!T) T=setTimeout(run,40); }
   new MutationObserver(soon).observe(D.body,{childList:true,subtree:true,characterData:true});
   setInterval(run,5000); run();
