@@ -60,7 +60,7 @@
 (function(){
   var D=document, W=window;
   if(W.__fxmove) return; W.__fxmove=1;
-  var NEW='https://tpeboard.com', APP='https://apps.apple.com/tw/app/id6835178181';
+  var NEW='https://tpeboard.com/test.html', APP='https://apps.apple.com/tw/app/id6835178181';
   var Q=location.search, H=location.hostname;
   var OLD=/github\.io$/.test(H) || /[?&]mv=old/.test(Q);                 /* 舊網址（GitHub）：搬家＋手錶提醒 */
   var NEWS=!OLD && (/(^|\.)tpeboard\.com$/.test(H) || /[?&]mv=new/.test(Q)); /* tpeboard.com：只有手錶提醒 */
@@ -90,7 +90,7 @@
 
   function watchBox(){
     return '<div class="mv-ios"><b><i>!</i>Apple Watch 手錶版請注意</b>'
-      +'<p><em>網頁版的訂閱不含 Apple Watch 手錶功能。</em><br>想用手錶抬手看班機、落地通知，請用 iPhone 到 <strong>App Store 下載 App，在 App 裡訂閱</strong>。</p>'
+      +'<p><em>Apple Watch 一定要到 App Store 下載 App、在 App 裡購買訂閱才能用。</em><br>網頁版的訂閱不含 Apple Watch 手錶功能。</p>'
       +'<a href="'+APP+'">到 App Store 下載<small>下載後在 App 裡訂閱，手錶功能才會開通</small></a></div>';
   }
   /* 看板自己的視窗（更新資訊、訂閱頁、引導、設定）開著就先等，不要疊在一起 */
@@ -107,7 +107,7 @@
       title='看板要搬家了'; sm='NOTICE';
       h+='<p>感謝大家一路以來的支持！<br>這個網站 <b>12/10 起搬到新網址</b>，記得改存新網址、重新加到主畫面：</p>'
         +'<a class="mv-new" href="'+NEW+'">tpeboard.com<small>點這裡打開新網址</small></a>'
-        +'<p class="mv-sub">12/10 00:00 起，打開舊網址會自動轉到 tpeboard.com。</p>'
+        +'<p class="mv-sub">12/10 起打開舊網址：iPhone 會直接帶到 App Store 下載 App，其他手機、電腦會帶到網頁版 tpeboard.com。</p>'
         +watchBox();   /* 11/29：舊網址只留 12/10 轉址＋App Store／手錶資訊 */
     } else {
       title='手錶版請到 App Store'; sm='APPLE WATCH';
