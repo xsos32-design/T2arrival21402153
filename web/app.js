@@ -1,5 +1,5 @@
 /* 桃機出入境看板 App 版
-   - 免費版：只看現在起 4 小時、陽春清單、登機門群組 2 組、回報文字只能看
+   - 免費版：只看現在起 3 小時、陽春清單、登機門群組 2 組、回報文字只能看
    - 訂閱版：時段隨意切換、狀態顏色、人數、提醒…（Apple App 內購買，自動續訂）
    - 兩版都有 AdMob 底部橫幅
    上架前要換掉的設定都在 CONFIG。 */
@@ -298,7 +298,7 @@
       + '<div id="pwhero" aria-hidden="true"></div>'
       + '<div class="pw-feat">' + FEAT.map(function (f, i) { return '<div>' + (f[2] ? '<em>' + f[2] + '</em>' : '') + '<i style="background-position:' + (i * 100 / 7).toFixed(4) + '% 0"></i><b>' + f[0] + '</b><small>' + f[1] + '</small></div>'; }).join('') + '</div>'
       + '<div class="pw-more"><b>還有：</b>' + MORE + '</div>'
-      + '<div class="pw-free">免費版：只看現在起 4 小時的班機清單、登機門群組 2 組，回報文字要自己複製' + (WEB ? '。' : '，有廣告（每 1 小時一則全螢幕廣告）。<b>訂閱完整版沒有任何廣告。</b>') + '</div>'
+      + '<div class="pw-free">免費版：只看現在起 3 小時的班機清單、登機門群組 2 組，回報文字要自己複製' + (WEB ? '。' : '，有廣告（每 1 小時一則全螢幕廣告）。<b>訂閱完整版沒有任何廣告。</b>') + '</div>'
       + (!WEB && NATIVE && !subPro ? '<button type="button" class="pw-plan pw-rw" id="pwRw"><span>看廣告，免費用 ' + CONFIG.rewardHours + ' 小時<small>' + (rewardActive() ? '試用中，剩 ' + rewardLabel().replace('試用 ', '') + '・' : '') + '今天還可以 ' + rewardLeft() + ' 次・不含手錶版</small></span><b>▶</b></button>'
         + '<div class="pw-rwinfo"><b>看廣告可以用：</b>' + RW_FEATURES + '<br><b>每天免費時間：</b>每天 ' + CONFIG.rewardPerDay + ' 次，每次 ' + CONFIG.rewardHours + ' 小時（一天最多 ' + (CONFIG.rewardPerDay * CONFIG.rewardHours) + ' 小時），每天 0 點重新計算。<br>Apple Watch 手錶版只限訂閱。</div>' : '')
       + '<div class="pw-watch">⚠ ' + (WEB ? '網頁啟用碼<b>不含 Apple Watch</b>。手錶版只能在 iPhone App 內用 App Store 訂閱開通' : '<b>Apple Watch 手錶版</b>只能用這裡的 App Store 訂閱開通（網頁版付費不含手錶）') + '</div>'
