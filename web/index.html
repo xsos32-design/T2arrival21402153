@@ -766,7 +766,7 @@ html body:not(#_) .ctl-row .chip.cptime{flex:0 0 auto}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-04b';
+var PAGE_V='2026-12-04c';
 (function(){
   /* 網址已經帶版本號＝剛重載過，不再檢查（有些瀏覽器會擋 sessionStorage，
      所以用網址當第二道保險，確保絕對不會無限重整） */
@@ -6383,7 +6383,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
 <script src="app.js?v=1204a"></script>
-<script src="web-news.js?v=1126a"></script>
+<script src="web-news.js?v=1204c"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
