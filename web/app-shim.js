@@ -1,5 +1,5 @@
 /* App 版：頁面最先執行。把網頁原本讀「同網站」的資料檔改成讀 GitHub Pages，
-   並擋掉網頁版的「有新版就重新整理」檢查（App 的更新走 App Store）。
+   App 裡擋掉「有新版就重新整理」檢查（App 的更新走 App Store）；12/6 起網頁版不擋，靠 ver.json 自動換新版。
    桃機 API、TDX、Cloudflare 中繼照常連；App 有開 CapacitorHttp，不會被 CORS 擋。 */
 (function () {
   // 11/15 起網頁版有「班機樣式」選單（設定裡，記在 cth1）。App 第一次開預設用「螢光」，之後照使用者自己選的
@@ -12,7 +12,7 @@
   window.__APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   window.fetch = function (u, o) {
     var s = String((u && u.url) || u);
-    if (/^ver\.json/.test(s)) return Promise.resolve(new Response('{}', { status: 404 }));
+    if (window.__APP && /^ver\.json/.test(s)) return Promise.resolve(new Response('{}', { status: 404 }));
     if (REMOTE.test(s)) return nf(BASE + s, o);
     return nf(u, o);
   };
