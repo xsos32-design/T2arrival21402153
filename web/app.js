@@ -232,13 +232,14 @@
     } catch (e) {}
     try {
       if (!pro) {
-        if (W.hideDone) clickQuiet(D.getElementById('hide'));
+        if (W.hideDone) { ls('hidePro', '1'); clickQuiet(D.getElementById('hide')); }   // 免費版不能隱藏；記著，之後訂閱／試用時換回來
         [].forEach.call(D.querySelectorAll('#shopslot .chip'), function (c) { var i = +c.getAttribute('data-i'), on = c.classList.contains('act'); if ((i >= 2 && on) || (i < 2 && !on)) clickQuiet(c); }); // 免費版固定看前 2 組
         try { W.CUST = null; } catch (e) {}
         try { W.FOLD_OPEN = true; } catch (e) {}
         if (W.setNow6 && W.runNow6) { W.setNow6(true); W.runNow6(); }
       } else {
         try { W.FOLD_OPEN = false; } catch (e) {}
+        if (ls('hidePro') === '1') { ls('hidePro', null); if (!W.hideDone) clickQuiet(D.getElementById('hide')); }   // 12/7：隱藏已抵達預設開啟
         if (W.now6Mode && W.runNow6) W.runNow6(); else if (W.render) W.render();
       }
     } catch (e) {}
