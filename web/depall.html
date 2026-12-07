@@ -651,13 +651,14 @@
 <style>html body div.mk.mk.mk{display:none!important}</style>
 <style id="audit1207">
 /* 12/7 巡檢：預估到店第二行、詳細標籤最小 11px、小螢幕大字不讓國家標籤壓到登機門、引導開著時不跳小提示 */
-html body #out .dt .eta3{display:block;font-size:.7em;font-weight:600;opacity:.72;margin-top:2px;white-space:nowrap}
+html body #out .dt .eta3{display:block;font-size:max(11px,.7em);font-weight:600;opacity:.72;margin-top:2px;white-space:nowrap}
 html body #out .dt .kv>i{font-size:max(11px,calc(11px*var(--fk,1)))!important}
 @media (max-width:400px){html body.fs3 #out .c-fno .cty,html body.fs4 #out .c-fno .cty{display:none!important}}
 html body:has(#setupg,#tourg,#paywall,#riOffer,#updSheet) :is(.btoast,.gtoast,.rmtoast,.app-tip){display:none!important}
 /* 一次只顯示一個大視窗：手錶提醒 → 設定引導／導覽 → 更新日誌，前一個關掉才出現下一個 */
 html body:has(#fxmv) :is(#setupg,#tourg,#fxnews){display:none!important}
 html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
+@media (max-width:429px){html.tpx body:is(.fs3,.fs4):not(#_):not(#_v3):not(#_a):not(#_b) #out .r .c-time b{font-size:min(28.6px,6.6vw)!important}}
 </style>
 </head>
 <body>
@@ -760,7 +761,7 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-07b';
+var PAGE_V='2026-12-07c';
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6542,5 +6543,22 @@ html.fx2.fx2neon body::before,html.fx2.cyber body::before,html.fx2.dash body::be
 <p style="margin:0"><a href="/pickup.html" style="color:#00efd4">接機怎麼抓時間</a>・<a href="/arrival.html" style="color:#00efd4">第二航廈入境流程</a>・<a href="/t3.html" style="color:#00efd4">第三航廈北廊廳</a>・<a href="/status.html" style="color:#00efd4">班機狀態怎麼看</a>・<a href="/crowd.html" style="color:#00efd4">入境尖峰與人數</a>・<a href="/howto.html" style="color:#00efd4">使用教學</a></p>
 <p style="margin:14px 0 0;font-size:13px;color:#8b96a6"><a href="/guides.html" style="color:#8b96a6">文章</a>｜<a href="/faq.html" style="color:#8b96a6">常見問題</a>｜<a href="/about.html" style="color:#8b96a6">關於／聯絡</a>｜<a href="/policy.html" style="color:#8b96a6">隱私權政策</a>｜<a href="/" style="color:#8b96a6">入境班機</a><br>個人開發的非官方工具，與桃園國際機場股份有限公司無關。班機資料來自桃園國際機場與交通部公開資料，一律以現場與官方公告為準。</p>
 </section>
+<script id="fnofit1207">
+/* 12/7 巡檢：班號太寬會被登機門擋住（像素街機＋大字體＋窄螢幕）→ 自動縮到放得下，最小 11px */
+(function(){var busy=0;
+function fit(){busy=0;var out=document.getElementById('out');if(!out)return;
+[].forEach.call(out.querySelectorAll('.r:not(.head)'),function(r){if(!r.offsetParent)return;var b=r.querySelector('.c-fno b'),g=r.querySelector('.c-gate .gn')||r.querySelector('.c-gate');if(!b||!g)return;
+ if(b.style.fontSize){b.style.removeProperty('font-size');b.style.removeProperty('white-space');}
+ var br=b.getBoundingClientRect(),gl=g.getBoundingClientRect().left;if(!br.width||br.right<=gl-4)return;
+ var f=parseFloat(getComputedStyle(b).fontSize),avail=gl-4-br.left;if(avail<=0)return;
+ var nf=Math.max(11,Math.floor(f*avail/br.width*10)/10);b.style.setProperty('font-size',nf+'px','important');b.style.setProperty('white-space','nowrap','important');});}
+function q(){if(!busy){busy=1;requestAnimationFrame(fit);}}
+function start(){var out=document.getElementById('out');if(!out)return setTimeout(start,500);
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.nodeType==1&&t.closest&&t.closest('.c-fno'))continue;return q();}}).observe(out,{childList:true,subtree:true});
+ new MutationObserver(q).observe(document.body,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ addEventListener('resize',q);q();}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+</script>
 </body>
 </html>
