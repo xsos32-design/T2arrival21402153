@@ -53,9 +53,21 @@
       ['cog', '', '分類設定改成小視窗', '點「分類設定」從下面跳出小視窗，不用再捲到最下面。', '']] },
     { v: '2026-12-04', d: '12/4', t: '使用說明文章', it: [
       ['check', '', '新增使用說明與機場資訊', '網站最下面多了接機、入境流程、第三航廈、班機狀態、人潮時段、看板使用教學等文章。', '免費版可以看<em>現在起 3 小時</em>的班機；訂閱完整版時段隨意切換。']] }
+,
+    { v: '2026-12-05', d: '12/5', t: '網頁自動換新版', it: [
+      ['cog', '', '網頁自動更新到最新版', '網頁開著也會定時檢查，有新版就<em>自動換成新畫面</em>，不用自己清快取或重開。', '']] },
+    { v: '2026-12-07', d: '12/7', t: 'App 1.4.7：新手體驗、看廣告解鎖', it: [
+      ['unlock', 'yl', '新安裝送 2 天完整版（App）', '第一次安裝 App 的前 2 天，可以用<em>完整版的功能</em>（Apple Watch、桌面小工具除外）。', ''],
+      ['unlock', '', '看廣告解鎖每次 1 小時（App）', '看一則廣告用進階功能 1 小時，每天 2 次。<em>預估人數、抵達通知</em>只限訂閱。', '群組回報文字免費版也能產生，看一則廣告可以一鍵複製一次。'],
+      ['clock', '', '免費版看現在起 3 小時', '網頁版、App 的免費版都改成看<em>現在起 3 小時</em>的班機；訂閱完整版時段隨意切換。', '']] },
+    { v: '2026-12-07b', d: '12/7', t: 'App 1.4.8：廣告時間送 30 分鐘、新版提醒', it: [
+      ['clock', 'yl', '廣告時間可以領 30 分鐘（App）', '每 30 分鐘的廣告時間，可以選「<em>看完送 30 分鐘進階功能</em>」；不要的話照常播一般廣告。已經在試用中的不會再問。', ''],
+      ['check', '', '有新版本會提醒（App）', 'App 有新版本時會提醒你更新，可以按「稍後」，每天最多提醒一次。', '']] }
   ];
   var K = 'tpenews1', seen = '';
   try { seen = localStorage.getItem(K) || ''; } catch (e) {}
+  /* 12/7：第一次來的人不跳更新日誌（還沒看過引導＝新使用者），直接記成看過最新版 */
+  try { if (!seen && !localStorage.getItem('guide1') && !/[?&]news=1/.test(location.search)) { localStorage.setItem(K, NEWS[NEWS.length - 1].v); seen = NEWS[NEWS.length - 1].v; } } catch (e) {}
   var list = NEWS.filter(function (n) { return n.v > seen; });
   if (/[?&]news=1/.test(location.search)) list = NEWS;
   window.__TPE_NEWS = NEWS;
@@ -63,6 +75,8 @@
   function ic(n) { return '<svg class="ic" viewBox="0 0 24 24"><use href="#i-' + n + '"/></svg>'; }
   function show() {
     if (D.getElementById('fxnews')) return;
+    /* 12/7：手錶提醒、設定引導、導覽、訂閱頁開著時先不跳，關掉後再跳（不疊在一起） */
+    if (D.getElementById('fxmv') || D.getElementById('setupg') || D.getElementById('tourg') || D.getElementById('paywall')) { setTimeout(show, 1500); return; }
     var n = 0, h = '', lastD = '';
     list.forEach(function (s) {
       if (s.d !== lastD) { lastD = s.d; h += '<div class="nw-d"><i>' + s.d + '</i><span>' + list.filter(function (x) { return x.d === s.d; }).map(function (x) { return x.t; }).join('、') + '</span></div>'; }
