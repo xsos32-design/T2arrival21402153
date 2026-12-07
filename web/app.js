@@ -1008,7 +1008,7 @@
   function addBrand() {
     if (D.getElementById('brand')) return;
     var n = D.createElement('div'); n.id = 'brand';
-    n.innerHTML = '<b>桃機出入境看板</b><i>非官方 · ' + (/出境/.test(D.title) ? '出境' : '入境') + '班機即時看板</i>';
+    n.innerHTML = '<b>桃機出入境看板</b><i>非官方 · 出入境班機即時看板</i>';
     var h = D.querySelector('header'); if (h) h.parentNode.insertBefore(n, h); else B.insertBefore(n, B.firstChild);
   }
   function boot() {
