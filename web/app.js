@@ -24,12 +24,12 @@
     // 1.3：免費版每 1 小時一則全螢幕廣告（看完繼續用免費版）；訂閱完整版完全沒有廣告
     interstitialId: 'ca-app-pub-7535692982479289/9311353460',
     interstitialEveryMin: 60,
-    privacyUrl: 'https://xsos32-design.github.io/T2arrival21402153/preview/privacy.html',
+    privacyUrl: 'https://tpeboard.com/policy.html',
     termsUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
     manageUrl: 'https://apps.apple.com/account/subscriptions',
     // 網頁版（綠界付款，單次買 30 天／365 天）：付款與啟用碼查詢都在這個 Cloudflare Worker
     payApi: 'https://tpe-pay.xsos32.workers.dev',
-    pricingUrl: 'https://xsos32-design.github.io/T2arrival21402153/preview/pricing.html'
+    pricingUrl: 'https://tpeboard.com/pricing.html'
   };
 
   var D = document, B = D.body, W = window;
@@ -236,10 +236,11 @@
         [].forEach.call(D.querySelectorAll('#shopslot .chip'), function (c) { var i = +c.getAttribute('data-i'), on = c.classList.contains('act'); if ((i >= 2 && on) || (i < 2 && !on)) clickQuiet(c); }); // 免費版固定看前 2 組
         try { W.CUST = null; } catch (e) {}
         try { W.FOLD_OPEN = true; } catch (e) {}
-        if (W.setNow6 && W.runNow6) { W.setNow6(true); W.runNow6(); }
+        if (W.setNow6 && W.runNow6) { ls('free3', '1'); W.setNow6(true); W.runNow6(); }
       } else {
         try { W.FOLD_OPEN = false; } catch (e) {}
         if (ls('hidePro') === '1') { ls('hidePro', null); if (!W.hideDone) clickQuiet(D.getElementById('hide')); }   // 12/7：隱藏已抵達預設開啟
+        if (ls('free3') === '1') { ls('free3', null); if (W.now6Mode) { var allc = D.querySelector('#ctl .chip[data-t="00:00"][data-e="23:59"]'); if (allc) { clickQuiet(allc); return; } } }   // 12/7：免費→訂閱／試用，換成整天
         if (W.now6Mode && W.runNow6) W.runNow6(); else if (W.render) W.render();
       }
     } catch (e) {}
@@ -283,7 +284,7 @@
   /* ───────── 訂閱頁 ───────── */
   var UNOFFICIAL = '本 App 為個人開發的非官方工具，與桃園國際機場股份有限公司無關。班機資料來自桃園機場與交通部公開資料，預估人數為估計值，一律以現場與官方公告為準。';
   var RW_FEATURES = '全時段與明天的班機、狀態顏色、每班預估人數、人潮波段、門改延誤取消提醒、雷達地圖、搜尋、隱藏已抵達、分類名稱／顏色／登機門自訂、回報文字一鍵複製、10 種外觀樣式。';
-  var FEAT = [['照實際落地時間排序', '提早、延誤後自動重排，下一班一眼看到'], ['每班預估人數', '人潮波段、到幾點前還有幾班幾人'],
+  var FEAT = [['照實際落地／起飛時間排序', '提早、延誤後自動重排，下一班一眼看到'], ['每班預估人數', '人潮波段、到幾點前還有幾班幾人'],
     ['提早延誤・班距空檔', '表定差幾分鐘、哪段時間有空檔'], ['雷達地圖', '飛機在哪、離桃園還有幾公里'],
     ['分類名稱、登機門自己設', '照你的工作區域分組'], ['分類顏色自己選', '卡片、登機門、標籤一起變色'],
     ['群組回報一鍵複製', '幾點後的班機整理好，直接貼 LINE'], ['Apple Watch 手錶版', '抬手就知道下一班', WEB ? 'iPhone App 訂閱限定' : '只限訂閱']];
@@ -299,7 +300,7 @@
       + '<div id="pwhero" aria-hidden="true"></div>'
       + '<div class="pw-feat">' + FEAT.map(function (f, i) { return '<div>' + (f[2] ? '<em>' + f[2] + '</em>' : '') + '<i style="background-position:' + (i * 100 / 7).toFixed(4) + '% 0"></i><b>' + f[0] + '</b><small>' + f[1] + '</small></div>'; }).join('') + '</div>'
       + '<div class="pw-more"><b>還有：</b>' + MORE + '</div>'
-      + '<div class="pw-free">免費版：只看現在起 3 小時的班機清單、登機門群組 2 組，回報文字要自己複製' + (WEB ? '。' : '，有廣告（每 1 小時一則全螢幕廣告）。<b>訂閱完整版沒有任何廣告。</b>') + '</div>'
+      + '<div class="pw-free">免費版：只看現在起 3 小時的班機、2 組分類，回報文字要自己複製' + (WEB ? '。' : '，有廣告（每 1 小時一則全螢幕廣告）。<b>訂閱完整版沒有任何廣告。</b>') + '</div>'
       + (!WEB && NATIVE && !subPro ? '<button type="button" class="pw-plan pw-rw" id="pwRw"><span>看廣告，免費用 ' + CONFIG.rewardHours + ' 小時<small>' + (rewardActive() ? '試用中，剩 ' + rewardLabel().replace('試用 ', '') + '・' : '') + '今天還可以 ' + rewardLeft() + ' 次・不含手錶版</small></span><b>▶</b></button>'
         + '<div class="pw-rwinfo"><b>看廣告可以用：</b>' + RW_FEATURES + '<br><b>每天免費時間：</b>每天 ' + CONFIG.rewardPerDay + ' 次，每次 ' + CONFIG.rewardHours + ' 小時（一天最多 ' + (CONFIG.rewardPerDay * CONFIG.rewardHours) + ' 小時），每天 0 點重新計算。<br>Apple Watch 手錶版只限訂閱。</div>' : '')
       + '<div class="pw-watch">⚠ ' + (WEB ? '網頁啟用碼<b>不含 Apple Watch</b>。手錶版只能在 iPhone App 內用 App Store 訂閱開通' : '<b>Apple Watch 手錶版</b>只能用這裡的 App Store 訂閱開通（網頁版付費不含手錶）') + '</div>'
@@ -790,7 +791,7 @@
     var cfg = applySlots();
     // 有自訂過，而且現在不是「現在 6 小時」或自訂區間：照新時段重新挑現在這一段
     // 照新時段重新挑現在這一段（原本頁面預設是舊的 13:30 分段）
-    if (!W.now6Mode && !W.CUST) setTimeout(function () { if ((pro || cachedPro()) && !W.now6Mode && !W.CUST) pickSlotNow(cfg); }, 1500);
+    if (!W.now6Mode && !W.CUST) setTimeout(function () { if ((pro || cachedPro()) && ls(SLOT_KEY) && !W.now6Mode && !W.CUST) pickSlotNow(cfg); }, 1500);   // 12/7：訂閱版預設看整天；自己設過時段鍵的才跳到現在這一段
     if (W.paintWin) W.paintWin();
   }
   function openSlotCfg() {

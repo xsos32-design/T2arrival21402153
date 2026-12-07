@@ -746,7 +746,7 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
       </div>
       <div class="status">登機門寫範圍 <b>C1-C4</b> 或單一門 <b>C5R</b>，逗號分隔；<b>留空＝該航廈其餘班機全歸這格</b>。<br>
         先比有填登機門的格子，再比留空的。<br>
-        B6～B9 一航二航同名，靠「航廈」欄才分得開。C5-C10 會包含 C5R，所以分點二要寫 C5, C6-C10。<br>
+        B6～B9 一航二航同名，靠「航廈」欄才分得開。C5-C10 會包含 C5R，所以第 2 組要寫 C5, C6-C10。<br>
         改完立即生效，存在這台裝置。</div>
     </details>
 
@@ -776,7 +776,7 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-07e';
+var PAGE_V='2026-12-07f';
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -1077,10 +1077,10 @@ function statusOf(f){
 var lastRows=[], lastPending=[], hideDone=true;  /* 12/7：預設開啟（自己關過的照舊） */
 /* ── 四個分類：名稱／登機門／航廈都可以自己改，存在這台裝置 ── */
 var CAT_DEFAULT=[
-  {name:'分點一',   spec:'C1-C4, C5R, B7-B9, C11-C18', term:'2'},   /* 12/2：三航北廊廳 C11～C18 先歸分點一（跟 D11～D18 一樣照區分） */
-  {name:'分點二',   spec:'B6, C5, C6-C10',    term:'2'},
-  {name:'大夜A／D', spec:'A1-A10, D1-D18',    term:'any'},
-  {name:'大夜B／C', spec:'B1-B9, C1-C10',     term:'any'}
+  {name:'第 1 組',  spec:'C1-C4, C5R, B7-B9, C11-C18', term:'2'},   /* 12/2：三航北廊廳 C11～C18 先歸分點一（跟 D11～D18 一樣照區分） */
+  {name:'第 2 組',  spec:'B6, C5, C6-C10',    term:'2'},
+  {name:'A、D 區',  spec:'A1-A10, D1-D18',    term:'any'},
+  {name:'B、C 區',  spec:'B1-B9, C1-C10',     term:'any'}
 ];
 var CAT_CLS=['t40','t53','tYA','tYB'];     /* 顏色固定跟著格子，改名字不會變色 */
 var CAT_KEY='tpeCats1';
@@ -1104,6 +1104,8 @@ function catsSave(){
     localStorage.setItem(CAT_ARR_KEY, JSON.stringify([CATS[2],CATS[3]])); }catch(e){}
 }
 var CATS=catsLoad();
+/* 12/7：公開版預設名稱改通用說法；名稱還是舊預設值（沒自己改過）的才換，自己改過的不碰 */
+try{ if(localStorage.getItem('catName1207a')!=='1'){ var NM={'分點一':'第 1 組','分點二':'第 2 組','大夜A／D':'A、D 區','大夜B／C':'B、C 區','大夜YA':'A、D 區','大夜YB':'B、C 區'}, ch=false; CATS.forEach(function(c){ if(NM[c.name]){ c.name=NM[c.name]; ch=true; } }); if(ch) catsSave(); localStorage.setItem('catName1207a','1'); } }catch(e){}
 /* 12/2：C11～C18 加進分點一；只改沒動過預設登機門的人，自己改過的不碰 */
 try{ if(localStorage.getItem('catC11v1')!=='1'){ if(String(CATS[0].spec).replace(/\s/g,'')==='C1-C4,C5R,B7-B9'){ CATS[0].spec='C1-C4, C5R, B7-B9, C11-C18'; catsSave(); } localStorage.setItem('catC11v1','1'); } }catch(e){}
 /* 一開啟只勾自己的兩家分點（2140／2153）；大夜YA／YB 要看再自己按 */
@@ -1677,7 +1679,7 @@ function reportText(kind){
       });
       /* 表格版（畫面顯示用） */
       var h='<div class="mth">'+IC('clock')+' '+md+' 開會時間（'+LO+'–'+HI+'，每場 '+DUR+' 分鐘）</div><table class="mt">'
-        +'<tr><th>分點</th><th>開會</th><th>散會後第一班</th></tr>';
+        +'<tr><th>分類</th><th>開會</th><th>散會後第一班</th></tr>';
       ord.forEach(function(r){
         h+='<tr class="'+r.cls+'"><td class="lb">'+esc(r.name)+'</td>'
           +'<td><b>'+r.slot.s+'–'+r.slot.e+'</b><br><small>空檔 '+(r.gp.pv===null?'—':toT(r.gp.pv))+'–'+(r.gp.nx===null?'—':toT(r.gp.nx))
@@ -1985,6 +1987,7 @@ document.getElementById('hide').addEventListener('click',function(){
         : (m<720) ? ['06:00','11:59']          /* 06–12 */
         : (m<1080) ? ['12:00','17:59']         /* 12–18 */
         : ['18:00','23:59'];                   /* 18–24 */
+  w=['00:00','23:59'];   /* 12/7：訂閱版預設看整天（免費版由 app.js 改成現在起 3 小時） */
   document.getElementById('t1').value=w[0];
   document.getElementById('t2').value=w[1];
   paintWin();
@@ -2820,7 +2823,7 @@ body.bigtxt .r .dt{font-size:15.5px!important}
     /* E2 點卡片展開裡也加「預估到店」 */
     if(!DEP) rows.forEach(function(r){ var dt=r.querySelector('.dt'); if(!dt||dt.querySelector('.eta2')) return;
       var t=hm((r.querySelector('.c-time b')||{}).textContent); if(t===null) return;
-      var i=document.createElement('i'); i.className='eta2'; i.textContent='預估到店';
+      var i=document.createElement('i'); i.className='eta2'; i.textContent='預估出關';
       var b=document.createElement('b'); b.innerHTML='約 '+fmt(t+SHOP_MIN)+'<small class="eta3">落地後約 '+SHOP_MIN+' 分</small>';
       var ref=dt.children[4]||null; dt.insertBefore(b,ref); dt.insertBefore(i,b); });
     /* E9 今日進度：放在「本時段還剩」下面 */
@@ -6239,7 +6242,7 @@ html.dock.dk-pax body:not(#_):not(#__) #infobox>#tdpaxmore{all:unset;box-sizing:
     var nh=D.querySelector('.wrap>details.nhelp'), cl2=D.querySelector('.wrap>.cllink a');
     if(nh&&cl2&&!D.getElementById('tdfoot')){ var f=D.createElement('div'); f.id='tdfoot';
       f.innerHTML='<button type="button" id="tdhelp">ⓘ 說明</button><a href="'+cl2.getAttribute('href')+'">'+ic('cal')+' 更新日誌</a>';
-      nh.parentNode.insertBefore(f,nh); D.getElementById('tdhelp').onclick=function(){ nh.open=!nh.open; this.classList.toggle('on',nh.open); if(nh.open) setTimeout(function(){ try{ nh.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },60); }; }
+      nh.parentNode.insertBefore(f,nh); try{ var vv=D.createElement('div'); vv.id='tdver'; var pv=(typeof PAGE_V!=='undefined'?PAGE_V:'').replace(/^2026-/,''); vv.textContent=W.__APPVER?('App '+W.__APPVER+'・畫面 '+pv):('網頁版 '+pv); vv.style.cssText='text-align:center;font-size:12px;color:#7d8794;margin:-2px 0 10px;letter-spacing:.03em'; nh.parentNode.insertBefore(vv,nh); }catch(e){} D.getElementById('tdhelp').onclick=function(){ nh.open=!nh.open; this.classList.toggle('on',nh.open); if(nh.open) setTimeout(function(){ try{ nh.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },60); }; }
     /* ⑧ */
     var ib=D.getElementById('infobox');
     if(ib&&!D.getElementById('tdpaxmore')){ var pm=D.createElement('button'); pm.type='button'; pm.id='tdpaxmore'; pm.textContent='看更多（國籍、每小時人數）▾';
@@ -6398,7 +6401,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="matte.css">
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
-<script src="app.js?v=1207e"></script>
+<script src="app.js?v=1207f"></script>
 <script src="web-news.js?v=1204c"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
