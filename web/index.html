@@ -776,7 +776,7 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-10b';
+var PAGE_V='2026-12-10c';
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -1032,12 +1032,14 @@ function txAgo(f){ var t=txMem()[txKey(f)]; return t?(Date.now()-t)/60000:null; 
 var DONE_KEEP=30;
 function doneOld(f){
   if(!statusOf(f).done) return false;
-  var d=new Date(), nowM=d.getHours()*60+d.getMinutes();
-  var t=mins(hhmm(f.RTime)||hhmm(f.OTime));
-  if(isNextDay(f)) t+=1440;
-  var ago=nowM-t;
-  if(ago<-720) ago+=1440;   /* 跨午夜：23:50 到、現在 00:10 ＝ 20 分前 */
-  else if(ago<0) ago=0;     /* 時刻在未來卻標成已到（資料怪）：當作剛到，留著 */
+  /* 12/10：改用「實際日期＋時間」算已經過幾分鐘。舊算法只看時刻，前一天表定、過午夜才到的班
+     （00:02 到、隔日 +12）會被當成「明天才到」，整天都不會被隱藏。 */
+  var t=hhmm(f.RTime)||hhmm(f.OTime), ds=String(effDate(f)||'').replace(/-/g,'/');
+  var at=(t&&/^\d{4}\/\d\d\/\d\d$/.test(ds))?new Date(ds+' '+t+':00').getTime():NaN;
+  var ago;
+  if(!isNaN(at)) ago=Math.round((Date.now()-at)/60000);
+  else { var nowM=new Date().getHours()*60+new Date().getMinutes(); ago=nowM-mins(t); if(ago<-720) ago+=1440; }
+  if(ago<0) ago=0;          /* 時刻在未來卻標成已到（資料怪）：當作剛到，留著 */
   var tx=txAgo(f); if(tx!==null&&tx<ago) ago=tx;   /* 11/8：滑行很久的，從最後看到滑行起算 */
   return ago>DONE_KEEP;
 }
@@ -1143,7 +1145,8 @@ function prefsLoad(){
     var p=JSON.parse(localStorage.getItem(PREF_KEY)||'null'); if(!p) return;
     if(p.show) ['c0','c1','c2','c3'].forEach(function(k){ if(typeof p.show[k]==='boolean') show[k]=p.show[k]; });
     if(p.zone) ['A','B','C','D','3'].forEach(function(k){ if(typeof p.zone[k]==='boolean') zoneShow[k]=p.zone[k]; });
-    if(typeof p.hide==='boolean') hideDone=p.hide;
+    /* 12/10：「隱藏已抵達」統一回到預設開啟一次（之前免費版切換時被關掉的也一起修正），之後自己關掉的照舊 */
+    if(typeof p.hide==='boolean'){ var mig=localStorage.getItem('hideMig1210'); if(mig) hideDone=p.hide; else { localStorage.setItem('hideMig1210','1'); hideDone=true; } }
   }catch(e){}
 }
 function prefsSave(){
