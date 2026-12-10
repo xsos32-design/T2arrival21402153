@@ -71,6 +71,41 @@ footer a{color:var(--mute);margin-right:12px}
 <h2>官方資料為什麼還寫「第二航廈」？</h2>
 <p>因為北廊廳的旅客是回到第二航廈辦入出境，機場公開資料裡這些班機的「航廈」欄位，目前仍可能標成第二航廈。光看航廈欄位分不出來，所以要看<b>登機門</b>。</p>
 
+<h2>今天停北廊廳的入境班機</h2>
+<div id="live" data-mode="t3"><p class="meta">讀取今天的班機中…</p></div>
+<noscript><p>請開啟 JavaScript，或直接打開<a href="/">即時看板</a>。</p></noscript>
+<script>
+/* 12/10：即時班機（每 10 分鐘更新的公開快照）。純前端，抓不到就顯示提示 */
+(function(){
+  var box=document.getElementById('live'); if(!box) return;
+  var mode=box.getAttribute('data-mode');
+  function tw(){ var d=new Date(Date.now()+(d0=new Date().getTimezoneOffset()+480)*60000); return d; } var d0;
+  function hm(s){ var m=String(s||'').match(/(\d\d):(\d\d)/); return m?(+m[1])*60+(+m[2]):NaN; }
+  function p2(n){ return (n<10?'0':'')+n; }
+  function fmt(m){ m=((m%1440)+1440)%1440; return p2(Math.floor(m/60))+':'+p2(m%60); }
+  function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  fetch('https://xsos32-design.github.io/T2arrival21402153/data.json?v='+Math.floor(Date.now()/600000)).then(function(r){return r.json();}).then(function(j){
+    var now=tw(), nm=now.getHours()*60+now.getMinutes();
+    var today=now.getFullYear()+'/'+p2(now.getMonth()+1)+'/'+p2(now.getDate());
+    var rows=(j.d||[]).filter(function(f){ return f.ODate===today && !/取消/.test(f.Memo||''); }).map(function(f){
+      var t=hm(f.RTime)||hm(f.OTime); return {f:f,t:t,s:hm(f.OTime)};
+    }).filter(function(x){ return !isNaN(x.t); });
+    var head, list;
+    if(mode==='t3'){
+      list=rows.filter(function(x){ return /^[CD]1[1-8]$/.test(String(x.f.Gate||'').trim()); }).sort(function(a,b){return a.t-b.t;});
+      head='<tr><th>預計落地</th><th>班號</th><th>出發地</th><th>登機門</th><th>狀態</th></tr>';
+      list=list.map(function(x){ return '<tr'+(x.t<nm?' style="opacity:.5"':'')+'><td>'+fmt(x.t)+'</td><td>'+esc(x.f.flightCode)+'</td><td>'+esc(x.f.CityName)+'</td><td>'+esc(x.f.Gate)+'</td><td>'+esc(x.f.Memo||'—')+'</td></tr>'; });
+      box.innerHTML=list.length?('<p class="meta">今天（'+today+'）停靠北廊廳登機門的入境班機，共 '+list.length+' 班；已過時間的變淡。資料：桃園機場公開資料快照（'+esc(j.t)+' 更新）。</p><table>'+head+list.join('')+'</table>'):'<p class="meta">今天的快照裡沒有停北廊廳登機門的入境班機（或資料還沒更新）。</p>';
+    } else {
+      list=rows.filter(function(x){ return x.t>=nm-20 && x.t<=nm+90; }).sort(function(a,b){return a.t-b.t;});
+      head='<tr><th>預計落地</th><th>班號</th><th>出發地</th><th>航廈／門</th><th>預估開始出關</th></tr>';
+      list=list.slice(0,25).map(function(x){ return '<tr><td>'+fmt(x.t)+'</td><td>'+esc(x.f.flightCode)+'</td><td>'+esc(x.f.CityName)+'</td><td>'+esc((x.f.BNO?('第'+x.f.BNO+'航廈 '):'')+(x.f.Gate||''))+'</td><td>約 '+fmt(x.t+20)+'</td></tr>'; });
+      box.innerHTML=list.length?('<p class="meta">現在 '+fmt(nm)+'，接下來 90 分鐘內落地的入境班機（含剛落地 20 分鐘內）。「預估開始出關」＝落地後約 20 分鐘，是現場經驗值。資料：桃園機場公開資料快照（'+esc(j.t)+' 更新）。</p><table>'+head+list.join('')+'</table>'):'<p class="meta">接下來 90 分鐘沒有入境班機（深夜時段常見），或資料還沒更新。</p>';
+    }
+  })['catch'](function(){ box.innerHTML='<p class="meta">即時資料暫時讀不到，請直接打開<a href="/">即時看板</a>。</p>'; });
+})();
+</script>
+
 <h2>即時看板怎麼標示？</h2>
 <ul>
 <li>登機門屬於第三航廈範圍的班機，登機門下方會多一個黃色的<b>「第三航廈」</b>標籤。</li>
