@@ -776,7 +776,7 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-10c';
+var PAGE_V='2026-12-11a';
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6990,6 +6990,31 @@ function start(){var out=document.getElementById('out');if(!out)return setTimeou
  new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  addEventListener('resize',q);q();}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+</script>
+<!-- 12/11：「回報」（今天幾點後／複製回報文字／開會時間／開會設定）從「設定」搬到「空檔」頁 -->
+<style>
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) .wrap>.card{display:block!important}
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) .wrap>.card>:not(#ctl){display:none!important}
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) #ctl{display:block!important}
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) #ctl>:not(.reprow):not(#copybox){display:none!important}
+html.dock.dk-set body:not(#_):not(#_v3):not(#_g) #ctl>.reprow,html.dock.dk-set body:not(#_):not(#_v3):not(#_g) #ctl>#copybox{display:none!important}
+</style>
+<script>
+(function(){
+  var D=document, H=D.documentElement, home=null;
+  function tick(){
+    var t=D.getElementById('cpT'), ctl=D.getElementById('ctl'), card=D.querySelector('.wrap>.card'), ib=D.getElementById('infobox');
+    if(!t||!ctl||!card) return;
+    var row=t.closest('.chips'); if(row&&row.parentNode===ctl) row.classList.add('reprow');
+    var gap=H.classList.contains('dk-gap');
+    if(!home&&card.parentNode) home={p:card.parentNode,n:card.nextSibling};
+    /* 空檔頁：回報放在空檔下面 */
+    if(gap&&ib&&ib.parentNode===card.parentNode&&card.previousElementSibling!==ib) ib.parentNode.insertBefore(card,ib.nextSibling);
+    if(!gap&&home&&card.previousElementSibling===ib&&home.n&&home.n!==card&&home.n.parentNode===home.p) home.p.insertBefore(card,home.n);
+  }
+  new MutationObserver(tick).observe(H,{attributes:true,attributeFilter:['class']});
+  var w=setInterval(function(){ if(D.getElementById('ctl')){ clearInterval(w); tick(); } },200);
+})();
 </script>
 </body>
 </html>
