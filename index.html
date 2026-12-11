@@ -6470,5 +6470,30 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 })();
 </script>
 
+<!-- 12/11：「回報」（今天幾點後／複製回報文字／開會時間／開會設定）從「設定」搬到「空檔」頁 -->
+<style>
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) .wrap>.card{display:block!important}
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) .wrap>.card>:not(#ctl){display:none!important}
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) #ctl{display:block!important}
+html.dock.dk-gap body:not(#_):not(#_v3):not(#_g) #ctl>:not(.reprow):not(#copybox){display:none!important}
+html.dock.dk-set body:not(#_):not(#_v3):not(#_g) #ctl>.reprow,html.dock.dk-set body:not(#_):not(#_v3):not(#_g) #ctl>#copybox{display:none!important}
+</style>
+<script>
+(function(){
+  var D=document, H=D.documentElement, home=null;
+  function tick(){
+    var t=D.getElementById('cpT'), ctl=D.getElementById('ctl'), card=D.querySelector('.wrap>.card'), ib=D.getElementById('infobox');
+    if(!t||!ctl||!card) return;
+    var row=t.closest('.chips'); if(row&&row.parentNode===ctl) row.classList.add('reprow');
+    var gap=H.classList.contains('dk-gap');
+    if(!home&&card.parentNode) home={p:card.parentNode,n:card.nextSibling};
+    /* 空檔頁：回報放在空檔下面 */
+    if(gap&&ib&&ib.parentNode===card.parentNode&&card.previousElementSibling!==ib) ib.parentNode.insertBefore(card,ib.nextSibling);
+    if(!gap&&home&&card.previousElementSibling===ib&&home.n&&home.n!==card&&home.n.parentNode===home.p) home.p.insertBefore(card,home.n);
+  }
+  new MutationObserver(tick).observe(H,{attributes:true,attributeFilter:['class']});
+  var w=setInterval(function(){ if(D.getElementById('ctl')){ clearInterval(w); tick(); } },200);
+})();
+</script>
 </body>
 </html>
