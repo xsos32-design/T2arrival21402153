@@ -761,7 +761,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-11a';
+var PAGE_V='2026-12-12a';
+var PAGE_NUM='1.5.0';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -5927,7 +5928,7 @@ html.dock.dk-pax body:not(#_):not(#__) #infobox>#tdpaxmore{all:unset;box-sizing:
     var nh=D.querySelector('.wrap>details.nhelp'), cl2=D.querySelector('.wrap>.cllink a');
     if(nh&&cl2&&!D.getElementById('tdfoot')){ var f=D.createElement('div'); f.id='tdfoot';
       f.innerHTML='<button type="button" id="tdhelp">ⓘ 說明</button><a href="'+cl2.getAttribute('href')+'">'+ic('cal')+' 更新日誌</a>';
-      nh.parentNode.insertBefore(f,nh); try{ var vv=D.createElement('div'); vv.id='tdver'; var pv=(typeof PAGE_V!=='undefined'?PAGE_V:'').replace(/^2026-/,''); vv.textContent=W.__APPVER?('App '+W.__APPVER+'・畫面 '+pv):('網頁版 '+pv); vv.style.cssText='text-align:center;font-size:12px;color:#7d8794;margin:-2px 0 10px;letter-spacing:.03em'; nh.parentNode.insertBefore(vv,nh); }catch(e){} D.getElementById('tdhelp').onclick=function(){ nh.open=!nh.open; this.classList.toggle('on',nh.open); if(nh.open) setTimeout(function(){ try{ nh.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },60); }; }
+      nh.parentNode.insertBefore(f,nh); try{ var vv=D.createElement('div'); vv.id='tdver'; var pv=(typeof PAGE_NUM!=='undefined'?PAGE_NUM:(typeof PAGE_V!=='undefined'?PAGE_V:'').replace(/^2026-/,'')); vv.textContent=W.__APPVER?('App '+W.__APPVER+'・畫面 '+pv):('網頁版 '+pv); vv.style.cssText='text-align:center;font-size:12px;color:#7d8794;margin:-2px 0 10px;letter-spacing:.03em'; nh.parentNode.insertBefore(vv,nh); }catch(e){} D.getElementById('tdhelp').onclick=function(){ nh.open=!nh.open; this.classList.toggle('on',nh.open); if(nh.open) setTimeout(function(){ try{ nh.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },60); }; }
     /* ⑧ */
     var ib=D.getElementById('infobox');
     if(ib&&!D.getElementById('tdpaxmore')){ var pm=D.createElement('button'); pm.type='button'; pm.id='tdpaxmore'; pm.textContent='看更多（國籍、每小時人數）▾';
