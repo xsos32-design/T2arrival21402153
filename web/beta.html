@@ -7042,7 +7042,8 @@ html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) .wrap>.card>:not(#ctl){display:
 html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) #ctl{display:block!important}
 html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) #ctl>:not(.reprow):not(#copybox){display:none!important}
 #dock{display:flex!important;overflow-x:auto;scrollbar-width:none}#dock::-webkit-scrollbar{display:none}#dock>button{flex:0 0 calc((100% - 30px)/5.5)!important}
-#hidetop{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:5px 9px;border:1px solid #2a3545;border-radius:8px;font-size:12.5px;font-weight:800;color:#8d99a9;cursor:pointer;white-space:nowrap}
+#hidebar{display:flex;justify-content:flex-end;margin:0 0 8px}
+#hidetop{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #2a3545;border-radius:8px;font-size:12.5px;font-weight:800;color:#8d99a9;cursor:pointer;white-space:nowrap}
 #hidetop i{width:26px;height:15px;border-radius:9px;background:#3a4452;position:relative;display:inline-block}
 #hidetop i:after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#c3cad4;transition:left .15s}
 #hidetop.on{color:#00efd4;border-color:#00efd4}#hidetop.on i{background:#00b39e}#hidetop.on i:after{left:13px;background:#fff}
@@ -7072,7 +7073,7 @@ html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) #ctl>:not(.reprow):not(#copybox
     if(!D.getElementById('hidetop')){ var hd=D.querySelector('header'), big=D.getElementById('bigbtn');
       var t=D.createElement('button'); t.type='button'; t.id='hidetop'; t.innerHTML='<i></i><span>隱藏已抵達</span>';
       t.onclick=function(){ var h=D.getElementById('hide'); if(h) h.click(); setTimeout(hideSync,60); };
-      if(hd&&big) hd.insertBefore(t,big.nextSibling); }
+      var hb=D.createElement('div'); hb.id='hidebar'; hb.appendChild(t); dock.parentNode.insertBefore(hb,dock); }
     hideSync();
     /* 3. 選日期 直接一顆 */
     var cust=D.getElementById('custchip');
