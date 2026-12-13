@@ -776,8 +776,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-12a';
-var PAGE_NUM='1.5.0';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-13a';
+var PAGE_NUM='1.5.1';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -1591,15 +1591,22 @@ function reportText(kind){
       var g=(f.Gate||'').trim().toUpperCase(); if(!g) return;
       if(kind==='M'&&String(f.BNO)!=='2') return;   /* 11/17：回報改成看勾選的分類（大夜YA 有一航 A 區），只有開會還限二航 */
       if(/取消/.test(f.Memo||'')) return;
-      var t=arrAt(f); if(t<cut) return;
+      var t=arrAt(f), td='';
+      /* 12/13：延誤的班也要報：①延到隔天（00:15）的時間排在最後；②過了表定還沒到、官網還沒給新時間的，照報並標「延誤」 */
+      if(kind!=='M'){
+        var rd=String(f.RDate||'').slice(0,10), nd=(hhmm(f.RTime)&&rd&&rd>want);
+        if(nd){ td=t; t=pad(24+(+t.slice(0,2)))+t.slice(2); }
+        else if(t<cut&&!/已到/.test(f.Memo||'')){ var _n=new Date(), nowT=pad(_n.getHours())+':'+pad(_n.getMinutes()); if(t<nowT){ td=t+'（延誤）'; t=nowT>cut?nowT:cut; } }
+      }
+      if(t<cut) return;
       var k=hhmm(f.OTime)+'|'+g+'|'+(f.CityName||'');
       if(seen[k]) return; seen[k]=1;
       /* （M＝開會用 18:00 起；D/S 回報維持 22:30 起，見上面 cut） */
-      list.push({f0:f,t:t,no:String(f.flightCode||((f.ACode||'')+(f.FlightNo||''))),
+      list.push({f0:f,t:t,td:td,no:String(f.flightCode||((f.ACode||'')+(f.FlightNo||''))),
                  city:String(f.CityName||'').replace(/市$/,''),g:g,ct:ctryOf(f)});
     });
     /* 所有回報共用同一行格式：時間 班號 國旗 出發地 登機門（國旗一律有，查不到給地球） */
-    var fline=function(x){ return fwColon(x.t)+' '+fno4(x.no)+' '+(flagOf(x.ct)||'\uD83C\uDF10')+' '+x.city+' '+x.g; };
+    var fline=function(x){ return fwColon(x.td||x.t)+' '+fno4(x.no)+' '+(flagOf(x.ct)||'\uD83C\uDF10')+' '+x.city+' '+x.g; };
     var EXr=catsExpand();
     var g40=EXr[0].set, g53=EXr[1].set;
 
