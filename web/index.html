@@ -776,8 +776,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-13a';
-var PAGE_NUM='1.5.1';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-13b';
+var PAGE_NUM='1.5.2';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -1003,7 +1003,14 @@ function txRatio(f){
 }
 
 /* 班機「實際」抵達的日期／時間：有預計（延誤）時間就用預計的，否則用表定 */
-function effTime(f){ return hhmm(f.RTime)||hhmm(f.OTime); }
+/* 12/13：延誤還沒落地、官網也還沒給新時間的班 → 各功能（時段、排序、空檔、下一班、還剩幾班、人數、異動提醒）都當成「現在還沒到」，不再當成已經過去。畫面上的時間照舊顯示 */
+function lateT(f){ var t=hhmm(f.RTime)||hhmm(f.OTime); if(!t) return '';
+  var memo=String(f.Memo||''), cur=String(f.CurrentStatus||'');
+  if(/取消|已到|出發/.test(memo)||/滑行|抵達|機坪|已飛|起飛|登機結束/.test(cur)) return '';
+  var n=new Date(), today=n.getFullYear()+'/'+pad(n.getMonth()+1)+'/'+pad(n.getDate());
+  if(String(effDate(f)).replace(/-/g,'/')!==today) return '';
+  var nowT=pad(n.getHours())+':'+pad(n.getMinutes()); return t<nowT?nowT:''; }
+function effTime(f){ return lateT(f)||hhmm(f.RTime)||hhmm(f.OTime); }
 /* 表定當天、實際落到隔天（延誤跨過午夜） */
 function isNextDay(f){ var rd=hhmm(f.RTime)?(f.RDate||f.ODate):f.ODate; return !!(f.ODate&&rd&&rd>f.ODate); }
 
@@ -1074,6 +1081,7 @@ function statusOf(f){
             : '預計';
   /* 不加表情符號：狀態靠顏色分級，看板上只留文字 */
   if(/提早/.test(memo)&&!taxi) cls='b-early';
+  if(!done&&!taxi&&!/取消/.test(memo)&&!/延遲|延誤/.test(text)&&lateT(f)){ text='延誤'; short='延誤'; cls='b-warn'; }   /* 12/13：過了表定還沒到 */
   return {text:text, short:short, cls:cls, done:done, taxi:taxi};
 }
 
@@ -2139,7 +2147,7 @@ function webPost(){
   var placed=false, old=[];
   [].forEach.call(out.querySelectorAll('.r:not(.head)'),function(r){
     var b=r.querySelector('.c-fno b'), f=b&&map[b.textContent.trim()]; if(!f||!today) return;
-    if(!placed&&(f._day||0)===0&&!f._nd&&mins(arrAt(f))>nowM){
+    if(!placed&&(f._day||0)===0&&!f._nd&&(mins(arrAt(f))>nowM||lateT(f))){
       var ln=document.createElement('div'); ln.className='nowline'; ln.textContent='現在 '+pad(d.getHours())+':'+pad(d.getMinutes());
       r.parentNode.insertBefore(ln,r); placed=true;
     }
@@ -2231,7 +2239,7 @@ function natPlan(lists,key){
   lists.forEach(function(list){ (list||[]).forEach(function(f){
     if(String(f.BNO)!=='2') return;
     if(String(f.ODate||'').replace(/\//g,'-').slice(0,10)!==day) return;
-    var h=+String(hhmm(f.OTime)||'').slice(0,2); if(isNaN(h)||h<h0||h>h0+2) return;
+    var h=+String(effTime(f)||'').slice(0,2); if(isNaN(h)||h<h0||h>h0+2) return;
     var p=paxOf(f).inn; if(!p) return;
     var c=ctryOf(f); if(!c) return;
     tot[c]=(tot[c]||0)+p; all+=p;
@@ -2939,7 +2947,7 @@ body.kbd #fab{display:none!important}
       cur[k]={g:g,t:tg};
       if(first||!GATES[k]) return;
       var old=GATES[k]; if(old.g===g||!g) return;
-      var tm=hhmm(f.RTime)||hhmm(f.OTime); if(!tm) return;
+      var tm=effTime(f); if(!tm) return;
       var eta=mins(tm)-nowM; if(eta<-720) eta+=1440; eta+=1440*(f._day||0);
       if(eta<-30||eta>360) return;                       /* 只提醒 6 小時內的 */
       var into=S.indexOf(tg)>=0, from=S.indexOf(old.t)>=0;
