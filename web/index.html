@@ -776,8 +776,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-13b';
-var PAGE_NUM='1.5.2';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-14a';
+var PAGE_NUM='1.5.3';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -7030,6 +7030,86 @@ html.dock.dk-set body:not(#_):not(#_v3):not(#_g) #ctl>.reprow,html.dock.dk-set b
   }
   new MutationObserver(tick).observe(H,{attributes:true,attributeFilter:['class']});
   var w=setInterval(function(){ if(D.getElementById('ctl')){ clearInterval(w); tick(); } },200);
+})();
+</script>
+<!-- 12/14（1.5.3）：常用功能拉到外面（回報鍵、隱藏已到開關、自訂／選日期直接顯示、分類直接改名） -->
+<style>
+#tdmore{display:none!important}
+html body:not(#_):not(#_c2) #ctl #custchip,html body:not(#_):not(#_c2) #ctl #datechip{display:inline-flex!important;align-items:center;justify-content:center}
+html body:not(#_):not(#_c2) #ctl #slotrow2{display:none!important}
+html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) .wrap>.card{display:block!important}
+html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) .wrap>.card>:not(#ctl){display:none!important}
+html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) #ctl{display:block!important}
+html.dock.dk-rep body:not(#_):not(#_v3):not(#_g) #ctl>:not(.reprow):not(#copybox){display:none!important}
+html,body{overflow-x:hidden!important;max-width:100%}
+html body:not(#_):not(#_d1):not(#_d2) #dock{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important}
+#dock>button{min-width:0!important;width:auto!important}
+html body:not(#_):not(#_d1):not(#_d2) #dock>#hidetop.on{background:#161e29!important;color:#00efd4!important;border-color:#00efd4!important}
+html body #dock>#hidetop::after,html body #dock>#hidetop::before{display:none!important}
+#dock>#hidetop{grid-column:span 2;justify-content:center;min-height:54px;border-radius:0;font-size:14px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#161e29}
+#hidebar{display:flex;justify-content:flex-end;margin:0 0 8px}
+#hidetop{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #2a3545;border-radius:8px;font-size:12.5px;font-weight:800;color:#8d99a9;cursor:pointer;white-space:nowrap}
+#hidetop i{width:26px;height:15px;border-radius:9px;background:#3a4452;position:relative;display:inline-block}
+#hidetop i:after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#c3cad4;transition:left .15s}
+#hidetop.on{color:#00efd4;border-color:#00efd4}#hidetop.on i{background:#00b39e}#hidetop.on i:after{left:13px;background:#fff}
+html body:not(#_):not(#_s1):not(#_s2) #shopslot .chip.shop::before{position:static!important;flex:0 0 12px!important;width:12px!important;height:12px!important;border-radius:4px!important;margin-right:12px!important;border:0!important;clip-path:none!important}
+html body:not(#_):not(#_s1):not(#_s2) #shopslot .chip.shop:not(.act)::before{opacity:.45}
+html body:not(#_):not(#_s1) #ctl .ctl-row.hidrow{display:none!important}
+html body:not(#_):not(#_s1):not(#_s3) #ctl #tmrow2{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:-6px 0 12px!important;padding:0 16px!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-content:center;align-items:center;min-height:42px;width:auto!important;flex:none!important}
+.rnb{all:unset;margin-left:auto;margin-right:14px;cursor:pointer;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:800;color:#ffc53d;border:1px solid #7a5c12;white-space:nowrap}
+.rnin{font:inherit;font-weight:800;width:7.5em;padding:2px 6px;border-radius:6px;border:1px solid #00efd4;background:#071016;color:#fff}
+</style>
+<script>
+(function(){
+  var D=document,H=D.documentElement;
+  function hideSync(){ var h=D.getElementById('hide'),t=D.getElementById('hidetop'); if(h&&t){ var on=h.classList.contains('act'); t.classList.toggle('on',on); t.querySelector('span').textContent=/起飛/.test(h.textContent)?'隱藏已起飛':'隱藏已抵達'; } }
+  function setup(){
+    var dock=D.getElementById('dock'), card=D.querySelector('.wrap>.card'), bar=D.getElementById('ctlbar');
+    if(!dock||!card) return false;
+    /* 1. 回報鍵 */
+    if(!D.getElementById('dkrep')&&D.getElementById('cpT')){
+      var b=D.createElement('button'); b.type='button'; b.id='dkrep'; b.innerHTML='<b>回報</b><small>'+((D.getElementById('cpT')||{}).value||'')+' 後</small>';
+      var gap=dock.querySelector('[data-k=gap]'); dock.insertBefore(b,gap?gap.nextSibling:null);
+      b.addEventListener('click',function(e){ e.stopPropagation(); var on=!H.classList.contains('dk-rep');
+        ['set','gap','chg','pax','search'].forEach(function(k){ H.classList.remove('dk-'+k); });
+        [].forEach.call(dock.querySelectorAll('button'),function(x){ x.classList.remove('on'); });
+        H.classList.toggle('dk-rep',on); b.classList.toggle('on',on);
+        var isOpen=card.classList.contains('open'); if(bar&&on!==isOpen) bar.click(); });
+      dock.addEventListener('click',function(e){ var x=e.target.closest('button'); if(x&&x!==b){ H.classList.remove('dk-rep'); b.classList.remove('on'); } },true);
+    }
+    /* 2. 隱藏已到 開關放上面 */
+    if(!D.getElementById('hidetop')){ var hd=D.querySelector('header'), big=D.getElementById('bigbtn');
+      var t=D.createElement('button'); t.type='button'; t.id='hidetop'; t.innerHTML='<i></i><span>隱藏已抵達</span><small style="display:none"></small>';
+      t.onclick=function(){ var h=D.getElementById('hide'); if(h) h.click(); setTimeout(hideSync,60); };
+      dock.appendChild(t); }
+    hideSync();
+    /* 3. 選日期 直接一顆 */
+    var cust=D.getElementById('custchip');
+    if(cust&&!D.getElementById('datechip')){ var dc=D.createElement('span'); dc.className='chip'; dc.id='datechip'; dc.textContent='選日期';
+      dc.onclick=function(){ var d=[].filter.call(D.querySelectorAll('details.cfg'),function(x){ return /選日期/.test(x.textContent); })[0]; if(d){ d.classList.remove('tdhide'); d.style.display='block'; d.open=!d.open; } };
+      cust.parentNode.insertBefore(dc,cust.nextSibling); }
+    /* 3b. 自訂時間／選日期 移到第二排；顯示那排（跟上面開關重複）收起來；按鍵名稱寫清楚 */
+    var cu=D.getElementById('custchip'), dt=D.getElementById('datechip');
+    if(cu&&dt&&!D.getElementById('tmrow2')){ var row=cu.closest('.ctl-row'); var r2=D.createElement('div'); r2.className='chips ctl-row'; r2.id='tmrow2'; r2.appendChild(cu); r2.appendChild(dt); row.parentNode.insertBefore(r2,row.nextSibling); }
+    var hrow=(D.getElementById('hide')||{}).closest&&D.getElementById('hide').closest('.ctl-row'); if(hrow) hrow.classList.add('hidrow');
+    var NM={custchip:'自訂時間',sall:'全部打開',snone:'全部關閉',tdcatset:'登機門／顏色'};
+    for(var id in NM){ var el=D.getElementById(id); if(el&&el.textContent.trim()!==NM[id]&&!el.querySelector('input,select')) el.textContent=NM[id]; }
+    /* 4. 分類直接改名 */
+    [].forEach.call(D.querySelectorAll('#shopslot .chip.shop'),function(ch){
+      if(ch.querySelector('.rnb')) return;
+      var rb=D.createElement('span'); rb.className='rnb'; rb.textContent='改名';
+      rb.onclick=function(e){ e.stopPropagation(); var i=+ch.dataset.i, lb=ch.querySelector('.lb'); if(!lb) return;
+        var inp=D.createElement('input'); inp.className='rnin'; inp.value=lb.textContent; inp.maxLength=12;
+        inp.onclick=function(ev){ ev.stopPropagation(); };
+        var done=function(){ var v=inp.value.trim(); if(v&&window.CATS&&CATS[i]){ CATS[i].name=v; try{ catsSave(); }catch(err){} } location.reload(); };
+        inp.onkeydown=function(ev){ if(ev.key==='Enter') done(); };
+        inp.onblur=done; lb.replaceWith(inp); inp.focus(); inp.select(); };
+      ch.appendChild(rb); });
+    return true;
+  }
+  var w=setInterval(function(){ if(setup()) { clearInterval(w); } },300);
+  setInterval(function(){ try{ setup(); var r=D.querySelector('#dkrep small'),t=D.getElementById('cpT'); if(r&&t) r.textContent=t.value+' 後'; }catch(e){} },2000);
 })();
 </script>
 </body>
