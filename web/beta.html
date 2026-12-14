@@ -7052,8 +7052,12 @@ html body #dock>#hidetop::after,html body #dock>#hidetop::before{display:none!im
 #hidetop i{width:26px;height:15px;border-radius:9px;background:#3a4452;position:relative;display:inline-block}
 #hidetop i:after{content:'';position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#c3cad4;transition:left .15s}
 #hidetop.on{color:#00efd4;border-color:#00efd4}#hidetop.on i{background:#00b39e}#hidetop.on i:after{left:13px;background:#fff}
-.chip.shop{position:relative}
-.rnb{all:unset;position:absolute;right:92px;top:50%;transform:translateY(-50%);z-index:3;cursor:pointer;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:800;color:#ffc53d;border:1px solid #7a5c12;white-space:nowrap}
+html body:not(#_):not(#_s1):not(#_s2) #shopslot .chip.shop::before{position:static!important;flex:0 0 12px!important;width:12px!important;height:12px!important;border-radius:4px!important;margin-right:12px!important;border:0!important;clip-path:none!important}
+html body:not(#_):not(#_s1):not(#_s2) #shopslot .chip.shop:not(.act)::before{opacity:.45}
+html body:not(#_):not(#_s1) #ctl .ctl-row.hidrow{display:none!important}
+html body:not(#_):not(#_s1):not(#_s3) #ctl #tmrow2{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:-6px 0 12px!important;padding:0 16px!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-content:center;align-items:center;min-height:42px;width:auto!important;flex:none!important}
+.rnb{all:unset;margin-left:auto;margin-right:14px;cursor:pointer;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:800;color:#ffc53d;border:1px solid #7a5c12;white-space:nowrap}
 .rnin{font:inherit;font-weight:800;width:7.5em;padding:2px 6px;border-radius:6px;border:1px solid #00efd4;background:#071016;color:#fff}
 </style>
 <script>
@@ -7076,7 +7080,7 @@ html body #dock>#hidetop::after,html body #dock>#hidetop::before{display:none!im
     }
     /* 2. 隱藏已到 開關放上面 */
     if(!D.getElementById('hidetop')){ var hd=D.querySelector('header'), big=D.getElementById('bigbtn');
-      var t=D.createElement('button'); t.type='button'; t.id='hidetop'; t.innerHTML='<i></i><span>隱藏已抵達</span>';
+      var t=D.createElement('button'); t.type='button'; t.id='hidetop'; t.innerHTML='<i></i><span>隱藏已抵達</span><small style="display:none"></small>';
       t.onclick=function(){ var h=D.getElementById('hide'); if(h) h.click(); setTimeout(hideSync,60); };
       dock.appendChild(t); }
     hideSync();
@@ -7085,6 +7089,12 @@ html body #dock>#hidetop::after,html body #dock>#hidetop::before{display:none!im
     if(cust&&!D.getElementById('datechip')){ var dc=D.createElement('span'); dc.className='chip'; dc.id='datechip'; dc.textContent='選日期';
       dc.onclick=function(){ var d=[].filter.call(D.querySelectorAll('details.cfg'),function(x){ return /選日期/.test(x.textContent); })[0]; if(d){ d.classList.remove('tdhide'); d.style.display='block'; d.open=!d.open; } };
       cust.parentNode.insertBefore(dc,cust.nextSibling); }
+    /* 3b. 自訂時間／選日期 移到第二排；顯示那排（跟上面開關重複）收起來；按鍵名稱寫清楚 */
+    var cu=D.getElementById('custchip'), dt=D.getElementById('datechip');
+    if(cu&&dt&&!D.getElementById('tmrow2')){ var row=cu.closest('.ctl-row'); var r2=D.createElement('div'); r2.className='chips ctl-row'; r2.id='tmrow2'; r2.appendChild(cu); r2.appendChild(dt); row.parentNode.insertBefore(r2,row.nextSibling); }
+    var hrow=(D.getElementById('hide')||{}).closest&&D.getElementById('hide').closest('.ctl-row'); if(hrow) hrow.classList.add('hidrow');
+    var NM={custchip:'自訂時間',sall:'全部打開',snone:'全部關閉',tdcatset:'登機門／顏色'};
+    for(var id in NM){ var el=D.getElementById(id); if(el&&el.textContent.trim()!==NM[id]&&!el.querySelector('input,select')) el.textContent=NM[id]; }
     /* 4. 分類直接改名 */
     [].forEach.call(D.querySelectorAll('#shopslot .chip.shop'),function(ch){
       if(ch.querySelector('.rnb')) return;
