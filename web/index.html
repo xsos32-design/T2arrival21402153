@@ -776,8 +776,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-14b';
-var PAGE_NUM='1.5.4';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-14c';
+var PAGE_NUM='1.5.5';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -7048,7 +7048,7 @@ html body:not(#_):not(#_d1):not(#_d2) #dock{display:grid!important;grid-template
 #dock>button{min-width:0!important;width:auto!important}
 html body:not(#_):not(#_d1):not(#_d2) #dock>#hidetop.on{background:#161e29!important;color:#00efd4!important;border-color:#00efd4!important}
 html body #dock>#hidetop::after,html body #dock>#hidetop::before{display:none!important}
-#dock>#hidetop{grid-column:span 2;justify-content:center;min-height:54px;border-radius:0;font-size:14px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#161e29}
+#dock>#hidetop{grid-column:span 3;justify-content:center;min-height:54px;border-radius:0;font-size:14px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);background:#161e29}
 #hidebar{display:flex;justify-content:flex-end;margin:0 0 8px}
 #hidetop{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #2a3545;border-radius:8px;font-size:12.5px;font-weight:800;color:#8d99a9;cursor:pointer;white-space:nowrap}
 #hidetop i{width:26px;height:15px;border-radius:9px;background:#3a4452;position:relative;display:inline-block}
@@ -7070,7 +7070,7 @@ html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-co
     var dock=D.getElementById('dock'), card=D.querySelector('.wrap>.card'), bar=D.getElementById('ctlbar');
     if(!dock||!card) return false;
     /* 1. 回報鍵 */
-    if(!D.getElementById('dkrep')&&D.getElementById('cpT')){
+    if(false){   /* 12/14b：回報併進「空檔」鍵（空檔頁本來就有回報），不再另外一顆 */
       var b=D.createElement('button'); b.type='button'; b.id='dkrep'; b.innerHTML='<b>回報</b><small>'+((D.getElementById('cpT')||{}).value||'')+' 後</small>';
       var gap=dock.querySelector('[data-k=gap]'); dock.insertBefore(b,gap?gap.nextSibling:null);
       b.addEventListener('click',function(e){ e.stopPropagation(); var on=!H.classList.contains('dk-rep');
@@ -7114,5 +7114,6 @@ html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-co
   setInterval(function(){ try{ setup(); var r=D.querySelector('#dkrep small'),t=D.getElementById('cpT'); if(r&&t) r.textContent=t.value+' 後'; }catch(e){} },2000);
 })();
 </script>
+<style>#dock button[data-k=gap] b{font-size:12.5px!important;letter-spacing:0!important;padding-right:10px}</style><script>/* 12/14c：空檔鍵改名「空檔・回報」 */(function(){var t=setInterval(function(){var b=document.querySelector('#dock button[data-k=gap] b');if(b){if(b.textContent!=='空檔・回報')b.textContent='空檔・回報';}},1000);})();</script>
 </body>
 </html>
