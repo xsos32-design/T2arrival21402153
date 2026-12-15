@@ -761,8 +761,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-15e';
-var PAGE_NUM='1.6.0';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-15f';
+var PAGE_NUM='1.6.1';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6724,5 +6724,29 @@ html body.tier-free:not(#_):not(#_r) #cpMset{opacity:.5}
 <script>(function(){var D=document;function lab(){var s=D.querySelector('#cpS .lb2'),t=((D.getElementById('cpT')||{}).value)||'';if(s&&!s.querySelector('.sub')){s.innerHTML='複製班機後續回報<span class="sub"></span>';}if(s){var u=s.querySelector('.sub'),w=t+' 後的班機，直接貼群組';if(u&&u.textContent!==w)u.textContent=w;}
 var m=D.querySelector('#cpM .lb2');if(m&&!m.querySelector('.sub')){m.innerHTML='複製開會時間<span class="sub">每組空檔排好，直接貼群組</span>';}}
 setInterval(function(){try{lab()}catch(e){}},800);window.addEventListener('click',function(e){if(!D.body.classList.contains('tier-free')||!e.target.closest||!e.target.closest('#cpM,#cpMset'))return;e.preventDefault();e.stopImmediatePropagation();var p=D.getElementById('probtn');if(p)p.click();},true);})();</script>
+<style>/* 12/15f：大按鍵內容改成自己畫（不靠原本的小字），回報時間做成明顯的一列 */
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>:is(#cpS,#cpM)>:not(.cpx):not(.ic){display:none!important}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>:is(#cpS,#cpM){overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>:is(#cpS,#cpM)>.cpx{display:flex!important;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+#ctl .cpx>.cpt{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+#ctl .cpx .t1{display:block;font-size:18px;font-weight:900;line-height:1.25;white-space:nowrap}
+#ctl .cpx .t2{display:block;font-size:12.5px;font-weight:700;opacity:.85;margin-top:3px;white-space:normal;line-height:1.3}
+#ctl .cpx .t3{flex:none;font-size:13px;font-weight:800;opacity:.9;white-space:nowrap}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>#cpS{order:1}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>.cptime{order:2;display:flex!important;align-items:center;gap:10px;min-height:56px;margin:-2px 0 4px;padding:8px 12px 8px 16px!important;border-radius:14px!important;border:1.5px dashed rgba(0,239,212,.6)!important;background:rgba(0,239,212,.06)!important;cursor:pointer}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>.cptime>span{flex:1 1 auto;font-size:15px!important;font-weight:900!important;color:#bff8f1!important;opacity:1!important}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>.cptime input{font-size:20px!important;font-weight:900!important;min-width:6.2em;max-width:none!important;width:auto!important;padding:6px 10px!important;border:1.5px solid #00efd4!important;border-radius:10px!important;background:#06181c!important;color:#00f0ff!important}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>#cpM{order:3}
+html.dock body:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>#cpMset{order:4}
+html body.tier-free:not(#_):not(#_r):not(#_x):not(#_y) #ctl .reprow>#cpM .t3{display:none}
+</style>
+<script>(function(){var D=document;
+function put(el,t1,t2,t3){if(!el)return;var x=el.querySelector(':scope>.cpx');if(!x){x=D.createElement('span');x.className='cpx';x.innerHTML='<span class="cpt"><b class="t1"></b><small class="t2"></small></span><span class="t3"></span>';el.appendChild(x);}
+var a=x.querySelector('.t1'),b=x.querySelector('.t2'),c=x.querySelector('.t3');if(a.textContent!==t1)a.textContent=t1;if(b.textContent!==t2)b.textContent=t2;if(c.textContent!==t3)c.textContent=t3;}
+function go(){var T=((D.getElementById('cpT')||{}).value)||'';var sn=D.getElementById('cpSn');var n=sn?sn.textContent.split('+').filter(function(x){return x.trim();}).length:0;
+put(D.getElementById('cpS'),'複製班機後續回報',T+' 以後的班機，直接貼群組',n?n+' 個分類 ›':'');
+var m=D.getElementById('cpM');if(m){var tm=(m.textContent.match(/\d\d:\d\d[–-]\d\d:\d\d/)||[''])[0];put(m,'複製開會時間','每組空檔排好，直接貼群組',tm?tm+' ›':'');}
+var lb=D.querySelector('.reprow>.cptime>span');if(lb&&lb.textContent!=='回報幾點以後的班機')lb.textContent='回報幾點以後的班機';}
+setInterval(function(){try{go()}catch(e){}},700);})();</script>
 </body>
 </html>
