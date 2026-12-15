@@ -761,8 +761,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-15b';
-var PAGE_NUM='1.5.7';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-15c';
+var PAGE_NUM='1.5.8';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6586,6 +6586,13 @@ html.dock.dk-set body:not(#_):not(#_v3):not(#_g) #ctl>.reprow,html.dock.dk-set b
 html body.tier-free:not(#_):not(#_f) #dock>button:is([data-k=gap],[data-k=chg],[data-k=pax],[data-k=radar]),html body.tier-free:not(#_):not(#_f) #dock>#hidetop{display:flex!important}
 html body.tier-free:not(#_):not(#_f) #dock>button:is([data-k=chg],[data-k=pax],[data-k=radar]),html body.tier-free:not(#_):not(#_f) #dock>#hidetop{background:#08090c!important;border-color:#1d222b!important;color:#566070!important;filter:grayscale(1)}
 html body.tier-free:not(#_):not(#_f) #dock>button:is([data-k=chg],[data-k=pax],[data-k=radar]) small{display:none!important}
+html body.tier-free:not(#_):not(#_f) #nalert{position:relative}
+html body.tier-free:not(#_):not(#_f) #nalert>.na{filter:blur(6px) grayscale(1);opacity:.35;pointer-events:none;user-select:none}
+#nalert>.nalk{display:none}
+html body.tier-free:not(#_):not(#_f) #nalert>.nalk{all:unset;box-sizing:border-box;position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;text-align:center}
+#nalert>.nalk b{font-size:15px;font-weight:800;color:#e8edf3}#nalert>.nalk small{font-size:13px;font-weight:800;color:#d9b24a}
+html body.tier-free:not(#_):not(#_f) #dock>button[data-k=gap] small{display:none!important}
+html body.tier-free:not(#_):not(#_f) #dock>button[data-k=gap] .sublk{color:#7ff3e6}
 #dock .sublk{display:none;text-decoration:none}
 html body.tier-free:not(#_):not(#_f) #dock .sublk{display:block;order:2;font-style:normal;font-size:13px;font-weight:800;color:#b8942e;white-space:nowrap;text-shadow:none;margin-top:2px}
 html body.tier-free:not(#_):not(#_f) #dock>#hidetop .sublk{display:inline;margin:0 0 0 8px;order:3;opacity:1}
@@ -6688,6 +6695,6 @@ html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-co
   setInterval(function(){ try{ setup(); var r=D.querySelector('#dkrep small'),t=D.getElementById('cpT'); if(r&&t) r.textContent=t.value+' 後'; }catch(e){} },2000);
 })();
 </script>
-<script>/* 12/15b：免費版點變暗的按鍵 → 開訂閱頁 */(function(){var D=document;window.addEventListener('click',function(e){if(!D.body.classList.contains('tier-free')||!e.target.closest)return;var b=e.target.closest('#dock>button[data-k=chg],#dock>button[data-k=pax],#dock>button[data-k=radar],#dock>#hidetop');if(!b)return;e.preventDefault();e.stopImmediatePropagation();var p=D.getElementById('probtn');if(p)p.click();},true);setInterval(function(){[].forEach.call(D.querySelectorAll('#dock>button[data-k=chg],#dock>button[data-k=pax],#dock>button[data-k=radar],#dock>#hidetop'),function(b){if(!b.querySelector('.sublk')){var i=D.createElement('u');i.className='sublk';i.textContent='訂閱開啟';b.appendChild(i);}});},700);})();</script>
+<script>/* 12/15b：免費版點變暗的按鍵 → 開訂閱頁 */(function(){var D=document;window.addEventListener('click',function(e){if(!D.body.classList.contains('tier-free')||!e.target.closest)return;var b=e.target.closest('#dock>button[data-k=chg],#dock>button[data-k=pax],#dock>button[data-k=radar],#dock>#hidetop');if(!b)return;e.preventDefault();e.stopImmediatePropagation();var p=D.getElementById('probtn');if(p)p.click();},true);window.addEventListener('click',function(e){if(!D.body.classList.contains('tier-free')||!e.target.closest||!e.target.closest('#nalert>.nalk'))return;e.preventDefault();e.stopImmediatePropagation();var p=D.getElementById('probtn');if(p)p.click();},true);setInterval(function(){[].forEach.call(D.querySelectorAll('#dock>button[data-k=chg],#dock>button[data-k=pax],#dock>button[data-k=radar],#dock>#hidetop'),function(b){if(!b.querySelector('.sublk')){var i=D.createElement('u');i.className='sublk';i.textContent='訂閱開啟';b.appendChild(i);}});var gk=D.querySelector('#dock>button[data-k=gap]');if(gk&&!gk.querySelector('.sublk')){var g=D.createElement('u');g.className='sublk';g.textContent='回報';gk.appendChild(g);}var na=D.getElementById('nalert');if(na&&!na.querySelector('.nalk')){var k=D.createElement('button');k.type='button';k.className='nalk';k.innerHTML='<i class="lkic"></i><b>空檔提醒</b><small>訂閱開啟</small>';na.appendChild(k);}},700);})();</script>
 </body>
 </html>
