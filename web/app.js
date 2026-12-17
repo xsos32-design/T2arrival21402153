@@ -29,7 +29,9 @@
     manageUrl: 'https://apps.apple.com/account/subscriptions',
     // 網頁版（綠界付款，單次買 30 天／365 天）：付款與啟用碼查詢都在這個 Cloudflare Worker
     payApi: 'https://tpe-pay.xsos32.workers.dev',
-    pricingUrl: 'https://tpeboard.com/pricing.html'
+    pricingUrl: 'https://tpeboard.com/pricing.html',
+    // 12/17：廣告總開關放在 tpeboard.com/app-ver.json 的 ads 欄位（false＝全部廣告暫停，不用改 App）
+    adsSwitchUrl: 'https://tpeboard.com/app-ver.json'
   };
 
   var D = document, B = D.body, W = window;
@@ -99,6 +101,9 @@
   /* ───────── 看廣告解鎖（1.2）───────── */
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function rewardUntil() { return +ls('rwUntil') || 0; }
+  /* 12/17：AdSense／AdMob 帳戶停權期間，遠端關掉所有廣告（不請求、不顯示） */
+  var ADSOFF = ls('adsOff') === '1';
+  var adsFlagP = (function () { try { return fetch(CONFIG.adsSwitchUrl + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { ADSOFF = !!(j && j.ads === false); ls('adsOff', ADSOFF ? '1' : null); })['catch'](function () {}); } catch (e) { return Promise.resolve(); } })();
   function rewardActive() { return rewardUntil() > Date.now(); }
   function rewardUsed() { var v = (ls('rwDay') || '').split('|'); return v[0] === today() ? (+v[1] || 0) : 0; }
   function rewardLeft() { return Math.max(0, CONFIG.rewardPerDay - rewardUsed()); }
@@ -111,6 +116,7 @@
   var rwBusy = false;
   function watchReward() {
     if (!NATIVE || !ADS) { msg('App 裡才能看廣告解鎖'); return; }
+    if (ADSOFF) { msg('看廣告解鎖暫停中，可以直接訂閱完整版'); return; }
     if (rwBusy) return;
     if (!rewardLeft()) { msg('今天的 ' + CONFIG.rewardPerDay + ' 次已經用完，明天再來，或直接訂閱'); return; }
     rwBusy = true; msg('廣告載入中…');
@@ -260,7 +266,7 @@
 
   /* ───────── 標題列：訂閱鍵 ───────── */
   function addRewardBar() {   // 免費版：清單上方一條「看廣告免費用」
-    if (!NATIVE || D.getElementById('rwbar')) return;
+    if (!NATIVE || ADSOFF || D.getElementById('rwbar')) return;
     var hd = D.querySelector('header'); if (!hd) return;
     var b = D.createElement('button'); b.type = 'button'; b.id = 'rwbar';
     b.onclick = openPaywall;
@@ -301,7 +307,7 @@
       + '<div class="pw-feat">' + FEAT.map(function (f, i) { return '<div>' + (f[2] ? '<em>' + f[2] + '</em>' : '') + '<i style="background-position:' + (i * 100 / 7).toFixed(4) + '% 0"></i><b>' + f[0] + '</b><small>' + f[1] + '</small></div>'; }).join('') + '</div>'
       + '<div class="pw-more"><b>還有：</b>' + MORE + '</div>'
       + '<div class="pw-free">免費版：只看現在起 3 小時的班機、2 組分類，回報文字要自己複製' + (WEB ? '。' : '，有廣告（每 1 小時一則全螢幕廣告）。<b>訂閱完整版沒有任何廣告。</b>') + '</div>'
-      + (!WEB && NATIVE && !subPro ? '<button type="button" class="pw-plan pw-rw" id="pwRw"><span>看廣告，免費用 ' + CONFIG.rewardHours + ' 小時<small>' + (rewardActive() ? '試用中，剩 ' + rewardLabel().replace('試用 ', '') + '・' : '') + '今天還可以 ' + rewardLeft() + ' 次・不含手錶版</small></span><b>▶</b></button>'
+      + (!WEB && NATIVE && !subPro && !ADSOFF ? '<button type="button" class="pw-plan pw-rw" id="pwRw"><span>看廣告，免費用 ' + CONFIG.rewardHours + ' 小時<small>' + (rewardActive() ? '試用中，剩 ' + rewardLabel().replace('試用 ', '') + '・' : '') + '今天還可以 ' + rewardLeft() + ' 次・不含手錶版</small></span><b>▶</b></button>'
         + '<div class="pw-rwinfo"><b>看廣告可以用：</b>' + RW_FEATURES + '<br><b>每天免費時間：</b>每天 ' + CONFIG.rewardPerDay + ' 次，每次 ' + CONFIG.rewardHours + ' 小時（一天最多 ' + (CONFIG.rewardPerDay * CONFIG.rewardHours) + ' 小時），每天 0 點重新計算。<br>Apple Watch 手錶版只限訂閱。</div>' : '')
       + '<div class="pw-watch">⚠ ' + (WEB ? '網頁啟用碼<b>不含 Apple Watch</b>。手錶版只能在 iPhone App 內用 App Store 訂閱開通' : '<b>Apple Watch 手錶版</b>只能用這裡的 App Store 訂閱開通（網頁版付費不含手錶）') + '</div>'
       + (WEB ? webPlans() : (subPro ? '' : '<button type="button" class="pw-plan pw-best" id="pwY" disabled><em class="pw-badge" id="pwYbadge">最划算・年繳更省</em><span>年繳<small id="pwYsub">每年自動續訂</small></span><b id="pwYp">讀取中…</b></button>'
@@ -409,9 +415,12 @@
   /* ───────── 廣告（兩版都有）───────── */
   var adsReady = false, bannerOn = false, bannerBusy = false, tierKnown = false;
   // 11/26：橫幅和按鈕之間多留 12px，避免誤觸
-  function setAdH(px) { var n = parseFloat(px) || 0; D.documentElement.style.setProperty('--ad-h', n ? (n + 12) + 'px' : '0px'); }
+  function setAdH(px) { var n = parseFloat(px) || 0; D.documentElement.style.setProperty('--ad-h', n ? (n + 28) + 'px' : '0px'); }   // 12/17：留 28px，避免誤觸
   function startAds() {
     if (!NATIVE || !ADS) return;
+    adsFlagP.then(function () { if (ADSOFF) { var rb = D.getElementById('rwbar'); if (rb) rb.remove(); return; } startAds2(); });
+  }
+  function startAds2() {
     var ask = ADS.trackingAuthorizationStatus().then(function (s) {
       return s && s.status === 'notDetermined' ? ADS.requestTrackingAuthorization() : null;
     })['catch'](function () {});
@@ -423,7 +432,7 @@
   }
   // 訂閱完整版：拿掉橫幅廣告；免費版／看廣告試用中：顯示橫幅
   function syncBanner() {
-    if (!adsReady || !tierKnown || bannerBusy) return;
+    if (!adsReady || !tierKnown || bannerBusy || ADSOFF) return;
     var want = !subPro;
     if (want === bannerOn) return;
     bannerBusy = true;
@@ -440,7 +449,7 @@
       })['catch'](function () { bannerBusy = false; });
   }
   // 免費版：每 1 小時跳一則全螢幕廣告，看完（或關掉）就繼續用免費版
-  var itBusy = false;
+  var itBusy = false, itFront = Date.now();
   function itDue() {
     var last = +ls('itLast') || 0;
     if (!last) { ls('itLast', String(Date.now())); return false; }   // 第一次打開不跳
@@ -448,7 +457,8 @@
   }
   function itBlocked() { return D.getElementById('paywall') || D.getElementById('setupg') || D.getElementById('tourg') || D.getElementById('fxnews') || D.querySelector('.sheet'); }
   function maybeInterstitial() {
-    if (!NATIVE || !ADS || !adsReady || subPro || itBusy || D.hidden || itBlocked() || !itDue()) return;
+    if (ADSOFF || !NATIVE || !ADS || !adsReady || subPro || itBusy || D.hidden || itBlocked() || !itDue()) return;
+    if (Date.now() - itFront < 3 * 60000) return;   // 12/17：剛打開或剛切回 App 的 3 分鐘內不跳全螢幕廣告（避免誤觸）
     if (!CONFIG.interstitialId || /INTERSTITIAL/.test(CONFIG.interstitialId)) return;
     itBusy = true;
     ADS.prepareInterstitial({ adId: CONFIG.interstitialId, isTesting: CONFIG.adTesting })
@@ -457,7 +467,7 @@
       ['catch'](function () { ls('itLast', String(Date.now() - (CONFIG.interstitialEveryMin - 10) * 60000)); itBusy = false; });   // 沒廣告可播：10 分鐘後再試
   }
   setInterval(maybeInterstitial, 60000);
-  D.addEventListener('visibilitychange', function () { if (!D.hidden) setTimeout(maybeInterstitial, 3000); });
+  D.addEventListener('visibilitychange', function () { if (!D.hidden) itFront = Date.now(); });   // 12/17：切回 App 不再馬上跳廣告
 
   /* ───────── 字級 5 段（兩版都有）───────── */
   // 11/14 起網頁版自己有「字體」選單（小／標準／大／特大／超大，tools/fontsz.js），App 直接用它，不再另做一套。
