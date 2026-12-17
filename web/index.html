@@ -674,7 +674,7 @@ html body:not(#_) .ctl-row .chip.cptime{flex:0 0 auto}
 <meta name="google-site-verification" content="iFaSKnyqX4hMFL8TX27m8vQPGwLtJWtuk5J5Fw8ocD0" />
 <link rel="canonical" href="https://tpeboard.com/">
 <meta name="google-adsense-account" content="ca-pub-7535692982479289">
-<script>/* 11/26：網頁版付費客人（啟用碼有效）不載入 AdSense 廣告 */(function(){var u=0;try{u=+localStorage.getItem('proUntil')||0}catch(e){}if(u>Date.now()&&(localStorage.getItem('webCode')||'')){document.documentElement.classList.add('paid-noads');return}var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7535692982479289';document.head.appendChild(s)})();</script><style>body:not(.tier-free) ins.adsbygoogle,body:not(.tier-free) .google-auto-placed{display:none!important}</style>
+<script>/* 11/26：網頁版付費客人（啟用碼有效）不載入 AdSense 廣告 */(function(){var u=0;try{u=+localStorage.getItem('proUntil')||0}catch(e){}if(u>Date.now()&&(localStorage.getItem('webCode')||'')){document.documentElement.classList.add('paid-noads');return}/* 12/17：看板頁不放 Google 自動廣告（按鍵多、容易誤觸，曾被判無效流量）；廣告只放在文章頁 */return;var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7535692982479289';document.head.appendChild(s)})();</script><style>body:not(.tier-free) ins.adsbygoogle,body:not(.tier-free) .google-auto-placed{display:none!important}</style>
 <style>html body div.mk.mk.mk{display:none!important}</style>
 <style id="audit1207">
 /* 12/7 巡檢：預估到店第二行、詳細標籤最小 11px、小螢幕大字不讓國家標籤壓到登機門、引導開著時不跳小提示 */
@@ -795,14 +795,15 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-17a';
-var PAGE_NUM='1.6.3';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-17b';
+var PAGE_NUM='1.6.4';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
   function tried(){ var m=/[?&]v=([^&]+)/.exec(location.search); var t=m?decodeURIComponent(m[1]):''; try{ t=sessionStorage.getItem('vtry')||t; }catch(e){} return t; }
   var busy=false;
   function chk(){
+    if(/bot|crawl|spider|slurp|Google-InspectionTool|Mediapartners|AdsBot|Lighthouse|HeadlessChrome/i.test(navigator.userAgent||'')) return;   /* 12/17：搜尋引擎、AdSense 審查機器人不重載，避免被當成「重新導向」 */
     if(busy||document.hidden) return; busy=true;
     try{
       fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
@@ -6440,7 +6441,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="matte.css">
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
-<script src="app.js?v=1217a"></script>
+<script src="app.js?v=1217b"></script>
 <script src="web-news.js?v=1204c"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗

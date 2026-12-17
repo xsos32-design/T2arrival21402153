@@ -457,6 +457,7 @@
   }
   function itBlocked() { return D.getElementById('paywall') || D.getElementById('setupg') || D.getElementById('tourg') || D.getElementById('fxnews') || D.querySelector('.sheet'); }
   function maybeInterstitial() {
+    return;   // 12/17：不再用計時器跳全螢幕廣告，只在入境／出境切換時出現（見下方）
     if (ADSOFF || !NATIVE || !ADS || !adsReady || subPro || itBusy || D.hidden || itBlocked() || !itDue()) return;
     if (Date.now() - itFront < 3 * 60000) return;   // 12/17：剛打開或剛切回 App 的 3 分鐘內不跳全螢幕廣告（避免誤觸）
     if (!CONFIG.interstitialId || /INTERSTITIAL/.test(CONFIG.interstitialId)) return;
@@ -466,8 +467,23 @@
       .then(function () { ls('itLast', String(Date.now())); itBusy = false; })
       ['catch'](function () { ls('itLast', String(Date.now() - (CONFIG.interstitialEveryMin - 10) * 60000)); itBusy = false; });   // 沒廣告可播：10 分鐘後再試
   }
-  setInterval(maybeInterstitial, 60000);
   D.addEventListener('visibilitychange', function () { if (!D.hidden) itFront = Date.now(); });   // 12/17：切回 App 不再馬上跳廣告
+  /* 12/17：全螢幕廣告只在「自然的轉換點」出現＝使用者自己按入境／出境切換時（AdMob 政策：不可在使用中突然跳出）。
+     廣告關掉後才換頁；沒廣告可播就直接換頁。每小時最多一次，剛打開或切回 3 分鐘內不出現。 */
+  D.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('#iosw a'); if (!a || a.classList.contains('on')) return;
+    if (ADSOFF || !NATIVE || !ADS || !adsReady || subPro || rewardActive() || itBusy || itBlocked() || !itDue() || Date.now() - itFront < 3 * 60000) return;
+    if (!CONFIG.interstitialId) return;
+    e.preventDefault(); e.stopPropagation();
+    var href = a.getAttribute('href'), gone = false;
+    function go() { if (gone) return; gone = true; itBusy = false; location.href = href; }
+    itBusy = true;
+    ADS.prepareInterstitial({ adId: CONFIG.interstitialId, isTesting: CONFIG.adTesting })
+      .then(function () { return ADS.showInterstitial(); })
+      .then(function () { ls('itLast', String(Date.now())); go(); })
+      ['catch'](go);
+    setTimeout(go, 15000);   // 保險：廣告卡住也一定換頁
+  }, true);
 
   /* ───────── 字級 5 段（兩版都有）───────── */
   // 11/14 起網頁版自己有「字體」選單（小／標準／大／特大／超大，tools/fontsz.js），App 直接用它，不再另做一套。
