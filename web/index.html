@@ -795,8 +795,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-17b';
-var PAGE_NUM='1.6.4';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-22a';
+var PAGE_NUM='1.6.5';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -1027,6 +1027,7 @@ function txRatio(f){
 function lateT(f){ var t=hhmm(f.RTime)||hhmm(f.OTime); if(!t) return '';
   var memo=String(f.Memo||''), cur=String(f.CurrentStatus||'');
   if(/取消|已到|出發/.test(memo)||/滑行|抵達|機坪|已飛|起飛|登機結束/.test(cur)) return '';
+  if(typeof stuckDly==='function'&&stuckDly(f)) return '';   /* 12/22：延遲未定已收起來的，不再當成「現在要到」 */
   var n=new Date(), today=n.getFullYear()+'/'+pad(n.getMonth()+1)+'/'+pad(n.getDate());
   if(String(effDate(f)).replace(/-/g,'/')!==today) return '';
   var nowT=pad(n.getHours())+':'+pad(n.getMinutes()); return t<nowT?nowT:''; }
@@ -1255,12 +1256,17 @@ function delayOf(f){
   var d=mins(f.RTime)-mins(f.OTime); if(isNextDay(f)) d+=1440; return d;
 }
 var BIGDLY_MIN=180, BIGDLY_OPEN=false, bigDly=[];
+/* 12/22：官網只寫「延遲」、沒給新時間、也沒派門，已經過表定 2 小時以上（例：西雅圖大雪）→ 一樣收進大延誤，不擋在最上面 */
+function stuckDly(f){ try{ if(!/延遲|延誤/.test(String(f.Memo||''))) return false; if((f.Gate||'').trim()) return false;
+  if(hhmm(f.RTime)&&hhmm(f.RTime)!==hhmm(f.OTime)) return false; if(isNextDay(f)) return false;
+  var n=new Date(), today=n.getFullYear()+'/'+pad(n.getMonth()+1)+'/'+pad(n.getDate()); if(String(f.ODate||'').replace(/-/g,'/')!==today) return false;
+  return (n.getHours()*60+n.getMinutes())-mins(f.OTime)>=120; }catch(e){ return false; } }
 function bigDlyLine(){
   var old=document.getElementById('bigdly'); if(old) old.remove();
   if(!bigDly.length) return;
   var out=document.getElementById('out'), list=out&&out.querySelector('.list'); 
   var d=document.createElement('div'); d.id='bigdly'; d.className='foldline';
-  d.innerHTML=IC('clock')+' 大延誤 '+bigDly.length+' 班・晚 3 小時以上<i style="white-space:nowrap">'+(BIGDLY_OPEN?'▾ 收起':'▸ 展開')+'</i>';
+  d.innerHTML=IC('clock')+' 大延誤 '+bigDly.length+' 班・晚 3 小時以上或延遲未定<i style="white-space:nowrap">'+(BIGDLY_OPEN?'▾ 收起':'▸ 展開')+'</i>';
   d.onclick=function(){ BIGDLY_OPEN=!BIGDLY_OPEN; render(); };
   if(list) list.appendChild(d); else if(out) out.appendChild(d);
 }
@@ -1282,7 +1288,7 @@ function render(){
       /* 還沒派登機門（隔日班機幾乎都是）：照樣顯示，分類標「待定」，不吃分類／區域篩選 */
       if(hideDone && doneOld(f)) return;
       /* 大延誤（晚 3 小時以上）又還沒派門：多半是前一天的班改到今天，先收起來（10/15） */
-      if(delayOf(f)>=BIGDLY_MIN){ bigDly.push(f); if(!BIGDLY_OPEN) return; }
+      if(delayOf(f)>=BIGDLY_MIN||stuckDly(f)){ bigDly.push(f); if(!BIGDLY_OPEN) return; }
       rows.push({f:f, shop:null});
     }
   });
