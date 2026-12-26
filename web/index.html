@@ -795,8 +795,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-25a';
-var PAGE_NUM='1.6.8';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-26a';
+var PAGE_NUM='1.6.9';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -7224,21 +7224,21 @@ setInterval(function(){try{go()}catch(e){}},700);})();</script>
 #bvpin .pi{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #1b2431;cursor:pointer}
 #bvpin .pi b{font-size:22px;color:#00f0ff;font-weight:900;font-variant-numeric:tabular-nums}#bvpin .pi .f{font-weight:900;font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bvpin .pi .g{font-weight:900;background:#00f0ff;color:#04202a;border-radius:8px;padding:1px 8px}#bvpin .pi .x{color:#ffcf73;font-size:20px;padding:0 4px}
-.bvstar{all:unset;cursor:pointer;font-size:24px;line-height:24px;color:#566070;position:relative;display:inline-block;width:0;height:24px;overflow:visible!important;margin-left:12px;vertical-align:middle;white-space:nowrap}.bvstar::after{content:'';position:absolute;left:-8px;top:-10px;width:44px;height:44px}.bvstar.bvon{animation:none!important;transform:none!important;opacity:1!important;color:#ffcf73;text-shadow:0 0 8px rgba(255,190,80,.7)}
+.bvstar{all:unset;cursor:pointer;font-size:24px;line-height:24px;color:#566070;position:relative;display:inline-block;width:0;height:24px;overflow:visible!important;margin-left:12px;vertical-align:middle;white-space:nowrap}.bvstar::after{content:'';position:absolute;left:-8px;top:-10px;width:82px;height:44px}.bvstar>em{all:unset;position:absolute;left:25px;top:0;line-height:25px;font-size:13px;font-weight:900;letter-spacing:.02em;color:#9fb0c4;white-space:nowrap;text-shadow:none}.bvstar.bvon>em{color:#ffcf73}.bvstar.bvon{animation:none!important;transform:none!important;opacity:1!important;color:#ffcf73;text-shadow:0 0 8px rgba(255,190,80,.7)}
 .bvout{display:inline-block;margin-left:8px;background:rgba(166,255,61,.1);border:1px solid rgba(166,255,61,.45);color:#c8ff8a;font-weight:800;padding:0 7px;border-radius:999px;font-size:12px;font-style:normal;white-space:nowrap;vertical-align:middle}
 </style>
 <script>(function(){var D=document,W=window,PK='bvPin1';
 function pins(){try{return JSON.parse(localStorage.getItem(PK)||'[]')}catch(e){return[]}}
 function setPins(a){try{localStorage.setItem(PK,JSON.stringify(a))}catch(e){}}
 function p2(n){return (n<10?'0':'')+n}
-function toast(t){var m=D.createElement('div');m.textContent=t;m.style.cssText='position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:9999;background:#00efd4;color:#04201c;font-weight:900;padding:10px 16px;border-radius:10px';D.body.appendChild(m);setTimeout(function(){m.remove()},1800)}
+function toast(t){var m=D.createElement('div');m.textContent=t;m.style.cssText='position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:9999;background:#00efd4;color:#04201c;font-weight:900;padding:10px 16px;border-radius:10px;white-space:nowrap';D.body.appendChild(m);setTimeout(function(){m.remove()},1800)}
 function cardTime(r){var t=(r.querySelector('.c-time b')||{}).textContent||'';var m=t.match(/(\d\d):(\d\d)/);return m?[+m[1],+m[2]]:null}
 function cardKey(r){var b=r.querySelector('.c-fno b');return b?b.textContent.trim():''}
 function paintCards(){var P=pins(),rs=D.querySelectorAll('#out .r:not(.head)'),list=[];
  [].forEach.call(rs,function(r){var k=cardKey(r);if(!k)return;var fn=r.querySelector('.c-shop')||r.querySelector('.c-fno');
-  var s=r.querySelector('.bvstar');if(!s&&fn){s=D.createElement('span');s.setAttribute('role','button');s.className='bvstar';s.textContent='★';s.setAttribute('aria-label','釘選這班');fn.appendChild(s);
+  var s=r.querySelector('.bvstar');if(!s&&fn){s=D.createElement('span');s.setAttribute('role','button');s.className='bvstar';s.innerHTML='★<em>釘選</em>';fn.appendChild(s);
    }
-  if(s){s.classList.remove('fx2p');s.classList.toggle('bvon',P.indexOf(k)>=0);}
+  if(s){s.classList.remove('fx2p');var on=P.indexOf(k)>=0,em=s.querySelector('em'),tx=on?'已釘選':'釘選';s.classList.toggle('bvon',on);if(em&&em.textContent!==tx){em.textContent=tx}s.setAttribute('aria-label',on?'取消釘選這班':'釘選這班');}
   var t=cardTime(r),ci=r.querySelector('.c-city');
   if(t&&ci&&!r.classList.contains('done')&&!/出境/.test(D.title)){var o=ci.querySelector('.bvout');var m=t[0]*60+t[1]+20,txt='預估出關 '+p2(Math.floor(m/60)%24)+':'+p2(m%60);if(!o){o=D.createElement('i');o.className='bvout';ci.appendChild(o)}if(o.textContent!==txt)o.textContent=txt}
   else{var o2=ci&&ci.querySelector('.bvout');if(o2)o2.remove()}
@@ -7253,8 +7253,8 @@ function paintCards(){var P=pins(),rs=D.querySelectorAll('#out .r:not(.head)'),l
  var h='<div class="ph"><span>★ 我釘選的 '+P.length+' 班</span><span>點一下跳到那班</span></div>'+list.map(function(x){return '<div class="pi" data-k="'+x.k+'"><b>'+(x.t?p2(x.t[0])+':'+p2(x.t[1]):'--:--')+'</b><span class="f">'+x.k+' '+x.city+'</span>'+(x.g?'<span class="g">'+x.g+'</span>':'')+'<span class="x">✕</span></div>'}).join('')
   +P.filter(function(k){return !seen[k]}).map(function(k){return '<div class="pi" data-k="'+k+'"><b>--:--</b><span class="f">'+k+'（不在目前時段）</span><span class="x">✕</span></div>'}).join('');
  if(box.__h!==h){box.innerHTML=h;box.__h=h}}
-D.addEventListener('click',function(e){var r=e.target&&e.target.closest&&e.target.closest('#out .r');if(!r)return;var st=r.querySelector('.bvstar');if(!st)return;var b=st.getBoundingClientRect();
- if(e.clientX<b.left-10||e.clientX>b.left+38||e.clientY<b.top-12||e.clientY>b.bottom+12)return;e.preventDefault();e.stopImmediatePropagation();var k=cardKey(r),a=pins(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);setPins(a);paintCards()},true);
+D.addEventListener('click',function(e){var r=e.target&&e.target.closest&&e.target.closest('#out .r');if(!r)return;var st=r.querySelector('.bvstar');if(!st)return;var b=st.getBoundingClientRect(),em=st.querySelector('em'),R=em?em.getBoundingClientRect().right+6:b.left+38;
+ if(e.clientX<b.left-10||e.clientX>R||e.clientY<b.top-12||e.clientY>b.bottom+12)return;e.preventDefault();e.stopImmediatePropagation();var k=cardKey(r),a=pins(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);setPins(a);paintCards();toast(i<0?k+' 已釘選，固定在最上面':k+' 已取消釘選')},true);
 setInterval(function(){try{paintCards()}catch(e){}},1500);
 })();</script>
 </body>
