@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼｜桃機出入境看板</title>
-<meta name="description" content="看懂桃園機場入境班機的各種狀態：表定與實際時間的差別、提早延誤怎麼算、滑行中與已抵達、雷達開啟關閉的意思，以及看板的顏色規則。">
+<meta name="description" content="班機狀態怎麼看？輸入班號就有白話說明：準時、時間更改、延遲、延誤、滑行、已到、雷達關閉各代表什麼，附真實看板畫面、桃園機場一天 688 班的準點統計與延誤旅客權益。">
 <link rel="canonical" href="https://tpeboard.com/status.html">
 <meta property="og:type" content="article"><meta property="og:site_name" content="桃機出入境看板">
-<meta property="og:title" content="班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼"><meta property="og:description" content="看懂桃園機場入境班機的各種狀態：表定與實際時間的差別、提早延誤怎麼算、滑行中與已抵達、雷達開啟關閉的意思，以及看板的顏色規則。">
+<meta property="og:title" content="班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼"><meta property="og:description" content="班機狀態怎麼看？輸入班號就有白話說明：準時、時間更改、延遲、延誤、滑行、已到、雷達關閉各代表什麼，附真實看板畫面、桃園機場一天 688 班的準點統計與延誤旅客權益。">
 <meta property="og:image" content="https://tpeboard.com/og-tpe.jpg"><meta property="og:url" content="https://tpeboard.com/status.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="img/icon-arr-180.png">
@@ -49,80 +49,164 @@ th{background:#1b1433;color:#fff}
 .rel{margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
 footer{max-width:760px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--mute);margin-right:12px}
+.tool{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px 16px;margin:16px 0}
+.tool b.h{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.tool input{width:100%;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0a0614;color:#fff}
+.tool .r{margin-top:10px}.tool .r div{padding:7px 0;border-top:1px solid var(--line)}
+.tool small{color:var(--mute);font-size:13px;display:block;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two div{background:#0a0614;border-radius:10px;padding:10px;text-align:center}.two strong{display:block;font-size:24px;color:var(--acc);line-height:1.3}.two span{font-size:14px;color:var(--mute)}
+.tg{display:inline-block;font-size:13px;font-weight:900;border-radius:6px;padding:1px 8px;white-space:nowrap}.ok{background:#0f3d2e;color:#5ff0b0}.de,.se{background:#453408;color:#ffd166}.no{background:#4a1024;color:#ff8fb0}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼","description":"看懂桃園機場入境班機的各種狀態：表定與實際時間的差別、提早延誤怎麼算、滑行中與已抵達、雷達開啟關閉的意思，以及看板的顏色規則。","inLanguage":"zh-Hant","dateModified":"2026-12-22","author":{"@type":"Person","name":"桃機出入境看板"},"publisher":{"@type":"Organization","name":"桃機出入境看板","url":"https://tpeboard.com/"},"mainEntityOfPage":"https://tpeboard.com/status.html"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "桃機出入境看板", "item": "https://tpeboard.com/"}, {"@type": "ListItem", "position": 2, "name": "接機與入境實用文章", "item": "https://tpeboard.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼", "item": "https://tpeboard.com/status.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "看板顯示「抵達」了，為什麼人還沒出來？", "acceptedAnswer": {"@type": "Answer", "text": "「抵達」是機場資料記錄飛機到了，旅客還要下機、入境查驗、領行李、過海關，才會走到入境大廳。"}}, {"@type": "Question", "name": "「雷達關閉」是什麼意思？", "acceptedAnswer": {"@type": "Answer", "text": "飛機停妥後通常會關掉訊號，看板會寫「關閉 N 分」，代表已經停好幾分鐘，可以開始抓旅客出來的時間。"}}, {"@type": "Question", "name": "「斷訊」是不是出事了？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。還沒落地或還沒停好就收不到訊號，可能只是接收站沒收到；雷達資料只能當參考，以機場公告為準。"}}, {"@type": "Question", "name": "表定時間和看板上的大字時間為什麼不一樣？", "acceptedAnswer": {"@type": "Answer", "text": "表定時間是原本排定的時間，不會變；看板大字是依當天動態重新估算或實際記錄的時間，下方小字會寫比表定早或晚幾分鐘。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼","description":"班機狀態怎麼看？輸入班號就有白話說明：準時、時間更改、延遲、延誤、滑行、已到、雷達關閉各代表什麼，附真實看板畫面、桃園機場一天 688 班的準點統計與延誤旅客權益。","inLanguage":"zh-Hant","dateModified":"2026-12-28","author":{"@type":"Person","name":"桃機出入境看板"},"publisher":{"@type":"Organization","name":"桃機出入境看板","url":"https://tpeboard.com/"},"mainEntityOfPage":"https://tpeboard.com/status.html"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "桃機出入境看板", "item": "https://tpeboard.com/"}, {"@type": "ListItem", "position": 2, "name": "接機與入境實用文章", "item": "https://tpeboard.com/guides.html"}, {"@type": "ListItem", "position": 3, "name": "班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼", "item": "https://tpeboard.com/status.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "看板顯示「抵達」了，為什麼人還沒出來？", "acceptedAnswer": {"@type": "Answer", "text": "「抵達」是飛機到了。旅客還要下機、走到查驗區、入境查驗、領行李、過海關，通常落地後約 20 分鐘才開始有人走出來，行李多或人多時更久。"}}, {"@type": "Question", "name": "「延遲」和「延誤」差在哪？", "acceptedAnswer": {"@type": "Answer", "text": "在本站看板上，「延遲」是預計會比表定晚到；「延誤」是預計時間已經過了，飛機卻還沒落地。其他網站不一定這樣區分。"}}, {"@type": "Question", "name": "「雷達關閉」是什麼意思？", "acceptedAnswer": {"@type": "Answer", "text": "飛機停妥後通常會關掉訊號，看板寫「關閉 N 分」就是大約停好 N 分鐘了，可以開始往大廳移動。"}}, {"@type": "Question", "name": "「斷訊」是不是出事了？", "acceptedAnswer": {"@type": "Answer", "text": "通常不是。多半是接收站沒收到訊號，尤其飛機靠近地面時。請以機場公告為準。"}}, {"@type": "Question", "name": "班機取消了，看板會怎麼顯示？", "acceptedAnswer": {"@type": "Answer", "text": "會標「取消」。請直接聯絡旅客或航空公司，確認改搭哪一班，新的班機要用新的班號查。"}}, {"@type": "Question", "name": "班機延誤多久可以退票？", "acceptedAnswer": {"@type": "Answer", "text": "依現行規定，延誤超過 5 小時，而且你沒有接受航空公司的安排，可以向原售票單位退票，不能收退票手續費。"}}, {"@type": "Question", "name": "為什麼看板的順序跟機場官網不一樣？", "acceptedAnswer": {"@type": "Answer", "text": "本站照實際（預計）落地時間排，延誤的會往後、提早的會往前，最上面就是下一班真正會到的飛機。"}}]}</script>
 </head>
 <body>
 <div class="top"><div class="in"><a class="brand" href="/">桃機<span>出入境</span>看板</a><nav><a href="/">看板</a><a href="/guides.html">文章</a><a href="/howto.html">使用教學</a><a href="/faq.html">常見問題</a><a href="/about.html">關於／聯絡</a></nav></div></div>
 <main>
 <h1>班機狀態怎麼看？提早、延誤、滑行、抵達、雷達關閉代表什麼</h1>
-<p class="meta">桃機出入境看板・更新於 2026 年 12 月 22 日</p>
+<p class="meta">桃機出入境看板・更新於 2026 年 12 月 28 日</p>
 
-<p class="lead">班機表上常常出現「預計」「延遲」「提早」「抵達」，還有雷達地圖上的「進場中」「滑行中」。這篇一次說明每個狀態代表什麼，以及在即時看板上怎麼看。</p>
+<p class="lead">班機表寫「已到」，人卻等了半小時還沒出來；寫「準時」，結果晚了一小時。因為每個狀態講的是<b>飛機</b>，不是旅客。這篇用真實的看板畫面，把每個狀態翻成白話，再告訴你該不該出門。</p>
+<div class="tool"><b class="h">查今天的入境班機，直接看白話說明</b><input id="q" type="search" autocapitalize="characters" autocomplete="off" placeholder="輸入班號，例如 BR868、CI101" aria-label="輸入班號"><div class="r" id="r"></div><small id="u">資料：桃園機場公開資料。只有今天的入境班機。</small></div>
+<div class="box warn"><b>以機場和航空公司公告為準。</b>班機資料來自<a href="https://www.taoyuan-airport.com/flight_arrival" rel="nofollow">桃園機場航班資訊</a>，飛機位置來自 adsb.lol 公開資料，旅客權益依<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=K0090047" rel="nofollow">全國法規資料庫</a>。查證日期 2026 年 12 月 28 日。</div>
 
-<h2>表定時間 vs 實際（預計）時間</h2>
-<ul>
-<li><b>表定時間</b>：航班原本排定的抵達時間，不會因為當天狀況改變。</li>
-<li><b>預計／實際時間</b>：依航機當天動態重新估算或實際記錄的時間。</li>
-</ul>
-<p>看板卡片最大的時間，就是實際（預計）時間，下面小字的「表定 +15」代表比表定晚 15 分鐘，「表定 −10」代表提早 10 分鐘。看板也照這個時間排序，所以最上面永遠是下一班真正會到的飛機。</p>
-
-<h2>常見狀態</h2>
+<h2>狀態速查表</h2>
 <table>
-<tr><th>狀態</th><th>意思</th><th>對接機的影響</th></tr>
-<tr><td>準時</td><td>實際（預計）時間跟表定差不多</td><td>照原本時間準備</td></tr>
-<tr><td>提早</td><td>比表定早到</td><td>要提早出門</td></tr>
-<tr><td>延誤</td><td>比表定晚到；或已經過了表定時間、還沒落地，機場也還沒給新時間</td><td>可以晚點出發，但要持續看更新</td></tr>
-<tr><td>門改</td><td>登機門換了</td><td>影響下機後走到入境的距離</td></tr>
-<tr><td>抵達</td><td>機場資料標記已抵達</td><td>旅客還在下機或入境途中</td></tr>
-<tr><td>取消</td><td>航班取消</td><td>聯絡旅客確認改搭哪班</td></tr>
+<tr><th>看到這個</th><th>白話意思</th><th>接機的人該做什麼</th></tr>
+<tr><td>準時、預計</td><td>目前沒有更改時間，<b>不代表</b>保證準時</td><td>出門前再看一次</td></tr>
+<tr><td>時間更改</td><td>機場給了新的預計時間</td><td>改看新時間，不要看表定</td></tr>
+<tr><td>提早</td><td>會比表定早到</td><td>提早出門</td></tr>
+<tr><td>延遲</td><td>會比表定晚到。看板只要晚於表定就會標，晚 2 分鐘也算</td><td>看晚幾分鐘再決定</td></tr>
+<tr><td>延誤</td><td>預計時間已經過了，但還沒落地</td><td>看雷達還有幾分鐘落地</td></tr>
+<tr><td>滑行</td><td>已經落地，正開往停機位</td><td>可以準備出發去大廳</td></tr>
+<tr><td>已到、抵達</td><td>機場已記錄飛機到了，旅客還在機上或查驗中</td><td>再等約 20 分鐘以上</td></tr>
+<tr><td>取消</td><td>這班不飛了</td><td>聯絡旅客問改搭哪班</td></tr>
 </table>
 
-<h2>雷達狀態</h2>
-<svg viewBox="0 0 360 290" role="img" aria-label="雷達狀態的順序" style="width:100%;max-width:420px;height:auto;display:block;margin:14px auto;background:#140f26;border:1px solid #2a3545;border-radius:12px"><rect x="14" y="14" width="332" height="50" rx="10" fill="#1b1433" stroke="#00efd4"/><circle cx="40" cy="39" r="14" fill="#00efd4"/><text x="40" y="44" fill="#00161a" font-size="15" font-weight="800" text-anchor="middle">1</text><text x="64" y="36" fill="#fff" font-size="16" font-weight="700">航路中</text><text x="64" y="55" fill="#9aa6b8" font-size="13">還在巡航，離桃園有一段距離</text><path d="M180 74 l-6 -7 h12 z" fill="#00efd4"/><rect x="14" y="76" width="332" height="50" rx="10" fill="#1b1433" stroke="#00efd4"/><circle cx="40" cy="101" r="14" fill="#00efd4"/><text x="40" y="106" fill="#00161a" font-size="15" font-weight="800" text-anchor="middle">2</text><text x="64" y="98" fill="#fff" font-size="16" font-weight="700">進場中</text><text x="64" y="117" fill="#9aa6b8" font-size="13">開始下降，通常幾分鐘內落地</text><path d="M180 136 l-6 -7 h12 z" fill="#00efd4"/><rect x="14" y="138" width="332" height="50" rx="10" fill="#1b1433" stroke="#00efd4"/><circle cx="40" cy="163" r="14" fill="#00efd4"/><text x="40" y="168" fill="#00161a" font-size="15" font-weight="800" text-anchor="middle">3</text><text x="64" y="160" fill="#fff" font-size="16" font-weight="700">滑行中</text><text x="64" y="179" fill="#9aa6b8" font-size="13">已落地，在地面滑行到機位</text><path d="M180 198 l-6 -7 h12 z" fill="#00efd4"/><rect x="14" y="200" width="332" height="50" rx="10" fill="#1b1433" stroke="#ffc53d"/><circle cx="40" cy="225" r="14" fill="#ffc53d"/><text x="40" y="230" fill="#00161a" font-size="15" font-weight="800" text-anchor="middle">4</text><text x="64" y="222" fill="#fff" font-size="16" font-weight="700">雷達關閉</text><text x="64" y="241" fill="#9aa6b8" font-size="13">停妥後關掉訊號，旅客準備下機</text><text x="180" y="282" fill="#9aa6b8" font-size="11" text-anchor="middle">桃機出入境看板製圖</text></svg>
-<p>看板的雷達資料來自 adsb.lol 的公開飛機位置資料（飛機自己廣播的訊號），可以看出飛機在空中的位置和高度。</p>
-<ul>
-<li><b>航路中</b>：還在巡航，離桃園有一段距離。</li>
-<li><b>進場中</b>：開始下降準備落地，通常幾分鐘內就會落地，看板會寫「約 N 分落地」。</li>
-<li><b>滑行中</b>：已經落地，在地面滑行到機位。</li>
-<li><b>雷達關閉</b>：飛機停妥後通常會關掉訊號，看板會寫「關閉 N 分」，代表已經停好幾分鐘。</li>
-<li><b>斷訊</b>：還沒落地或還沒停好就收不到訊號，可能是接收站沒收到，不一定代表異常。</li>
-<li><b>還沒偵測到</b>：飛機還沒進到接收範圍。</li>
-</ul>
-<div class="box warn"><b>提醒：</b>雷達資料由志工接收站提供，地面附近或部分區域可能收不到，只能當參考，一律以機場公告為準。</div>
+<h2>看板的一張卡片怎麼讀？</h2>
+<figure style="margin:16px 0"><img src="/status-num.webp" alt="班機卡片說明圖，標示時間、表定差、班號、登機門、預估出關、狀態、雷達七個位置" width="846" height="402" style="width:100%;height:auto;display:block;border-radius:10px"><figcaption style="color:var(--mute);font-size:13px;margin-top:4px">實際畫面，2026 年 12 月 25 日 15:08。完整版畫面，部分欄位要訂閱才會顯示。</figcaption></figure>
+<ol>
+<li><b>大字時間：</b>預計（或實際）落地時間。看板照這個時間排序，不照表定。</li>
+<li><b>表定 +26：</b>比原本排定的時間晚 26 分鐘。減號就是提早。</li>
+<li><b>班號：</b>實際飛行的航空公司班號。</li>
+<li><b>登機門：</b>D11～D18 屬於第三航廈北廊廳，旅客要走回第二航廈入境，見<a href="/t3.html">北廊廳說明</a>。</li>
+<li><b>預估出關：</b>落地後加約 20 分鐘，是現場經驗值，不是官方數字。</li>
+<li><b>狀態：</b>就是上面速查表的那些字。</li>
+<li><b>雷達：</b>飛機現在的位置，和約幾分鐘落地。</li>
+</ol>
 
-<h2>看板的顏色</h2>
+<h2>一班飛機從天上到停妥，會經過哪些狀態？</h2>
+<h3>1. 航路中：還在巡航</h3>
+<img src="/status-fly.webp" alt="航路中的班機卡片，寫著約 14 分落地、距離 123 公里" width="846" height="348" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;margin:8px 0">
+<p>離桃園還有一段距離。這班還有 123 公里，約 14 分鐘落地。</p>
+<h3>2. 進場中：正在下降</h3>
+<img src="/status-app.webp" alt="進場中的班機卡片，寫著約 3 分落地、距離 13 公里" width="846" height="402" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;margin:8px 0">
+<p>通常幾分鐘內落地。跑道忙的時候，飛機會在空中繞一下，所以分鐘數可能先變少又變多。</p>
+<h3>3. 滑行中：已經在地面</h3>
+<img src="/status-taxi.webp" alt="滑行中的班機卡片，寫著時速 9 節" width="846" height="348" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;margin:8px 0">
+<p>落地了，正在開往登機門。「9 節」是滑行速度，大約每小時 17 公里。</p>
+<h3>4. 雷達關閉：停妥了</h3>
+<p>飛機停好後通常會關掉訊號，看板會寫「關閉 N 分」，表示大約 N 分鐘前停妥。<b>這是抓接機時間最準的一刻</b>：從這裡再抓 15～20 分鐘，旅客會陸續走出來。</p>
+<h3>5. 已抵達：可以收起來了</h3>
+<img src="/status-done.webp" alt="已抵達的班機卡片，變暗並蓋上已抵達印章" width="846" height="260" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;margin:8px 0">
+<p>卡片變暗、蓋上「已抵達」章。這班比表定晚 46 分鐘才到。</p>
+
+<h2>兩種最容易看錯的情況</h2>
+<h3>寫著「−23」，旁邊卻標「延誤」？</h3>
+<img src="/status-over.webp" alt="預計時間 14:57、現在 15:08 還沒落地的班機，標示延誤" width="846" height="400" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;margin:8px 0">
+<p>兩個都對。這班原本預計比表定<b>早</b> 23 分鐘，在 14:57 落地；但截圖時已經 15:08，它還在空中。所以對照「預計時間」是延誤，對照「表定時間」還是提早。這時看雷達最準：約 2 分鐘後落地。</p>
+<h3>寫著「準時」，就一定準時嗎？</h3>
+<p>不一定。飛機還沒起飛時，機場資料多半先寫「準時」，等到航空公司給了新時間才會改。如果出發地起飛就晚了，「準時」可能到很後面才變。長程線出門前一定要再看一次。</p>
+
+<h2>桃園機場的班機到底多準？</h2>
+<p>我們統計了 2026 年 12 月 27 日（星期日）一整天的班機，拿機場記錄的實際時間跟表定比：</p>
+<svg viewBox="0 0 360 214" role="img" aria-label="入境：346 班實際抵達" style="width:100%;max-width:420px;height:auto;display:block;margin:14px auto;background:#140f26;border:1px solid #2a3545;border-radius:12px"><text x="14" y="24" fill="#00efd4" font-size="15" font-weight="700">入境：346 班實際抵達</text><text x="14" y="48" fill="#e6edf5" font-size="14">提早 10 分鐘以上</text><rect x="14" y="55" width="25" height="16" rx="4" fill="#4fc3f7"/><text x="47" y="68" fill="#fff" font-size="14" font-weight="700">34 班（10%）</text><text x="14" y="89" fill="#e6edf5" font-size="14">差不多準時（早 10 分內～晚 15 分內）</text><rect x="14" y="96" width="106" height="16" rx="4" fill="#00c9a7"/><text x="128" y="109" fill="#fff" font-size="14" font-weight="700">147 班（42%）</text><text x="14" y="130" fill="#e6edf5" font-size="14">晚 15～59 分鐘</text><rect x="14" y="137" width="94" height="16" rx="4" fill="#ffc53d"/><text x="116" y="150" fill="#fff" font-size="14" font-weight="700">130 班（38%）</text><text x="14" y="171" fill="#e6edf5" font-size="14">晚 1 小時以上</text><rect x="14" y="178" width="25" height="16" rx="4" fill="#ff5c7a"/><text x="47" y="191" fill="#fff" font-size="14" font-weight="700">35 班（10%）</text></svg>
+<svg viewBox="0 0 360 214" role="img" aria-label="出境：342 班實際出發" style="width:100%;max-width:420px;height:auto;display:block;margin:14px auto;background:#140f26;border:1px solid #2a3545;border-radius:12px"><text x="14" y="24" fill="#00efd4" font-size="15" font-weight="700">出境：342 班實際出發</text><text x="14" y="48" fill="#e6edf5" font-size="14">提早 10 分鐘以上</text><rect x="14" y="55" width="8" height="16" rx="4" fill="#4fc3f7"/><text x="30" y="68" fill="#fff" font-size="14" font-weight="700">11 班（3%）</text><text x="14" y="89" fill="#e6edf5" font-size="14">差不多準時（早 10 分內～晚 15 分內）</text><rect x="14" y="96" width="144" height="16" rx="4" fill="#00c9a7"/><text x="166" y="109" fill="#fff" font-size="14" font-weight="700">197 班（58%）</text><text x="14" y="130" fill="#e6edf5" font-size="14">晚 15～59 分鐘</text><rect x="14" y="137" width="85" height="16" rx="4" fill="#ffc53d"/><text x="107" y="150" fill="#fff" font-size="14" font-weight="700">116 班（34%）</text><text x="14" y="171" fill="#e6edf5" font-size="14">晚 1 小時以上</text><rect x="14" y="178" width="13" height="16" rx="4" fill="#ff5c7a"/><text x="35" y="191" fill="#fff" font-size="14" font-weight="700">18 班（5%）</text></svg>
 <ul>
-<li>時間顏色：提早、延誤、準時用不同顏色，一眼分得出來。</li>
-<li>卡片左邊的色條：代表你自己設定的分類（例如負責的登機門區域）。</li>
-<li>變暗的卡片加「已抵達」章：已經抵達的班機，30 分鐘後可以自動收起。</li>
-<li>外框發光的卡片：下一班還沒到的班機。</li>
+<li>入境班機<b>將近一半（48%）晚 15 分鐘以上</b>，每 10 班有 1 班晚超過 1 小時。</li>
+<li>也有 10% 提早 10 分鐘以上到，照表定時間出門會讓人等你。</li>
+<li>入境的中間值是晚 13 分鐘，出境是晚 10 分鐘。</li>
 </ul>
-<h2>「抵達」之後還要等多久？</h2>
-<p>「抵達」是機場資料記錄飛機到了，不是旅客已經出來。旅客還要下機、入境查驗、領行李、過海關。最實用的判斷方式是看雷達：從「滑行中」變成「雷達關閉」，代表飛機大致已經停好，再抓一段時間給旅客走出來。詳細可以看<a href="/pickup.html">接機怎麼抓時間</a>。</p>
+<p>這只是年底旅遊旺季的一天，不代表整年平均，但足夠說明一件事：<b>接機不要只看表定時間。</b></p>
+
+<h2>不同狀況，什麼時候出門？</h2>
+<table>
+<tr><th>你在哪裡</th><th>看到什麼再出發</th></tr>
+<tr><td>桃園市區，車程約 30 分鐘</td><td>看到「進場中」或「滑行中」</td></tr>
+<tr><td>台北、新北，車程約 1 小時</td><td>預計落地前 30～40 分鐘</td></tr>
+<tr><td>已經在機場停車場</td><td>看到「雷達關閉」再走去大廳</td></tr>
+<tr><td>要搭捷運去接</td><td>先看<a href="/transport.html">捷運時刻</a>，再倒推</td></tr>
+</table>
+<p>這是用「落地後約 20 分鐘開始有人出來」倒推的估計，車程請以當天路況為準。詳細算法見<a href="/pickup.html">接機怎麼抓時間</a>。</p>
+
+<h2>延誤或取消，旅客有什麼權利？</h2>
+<p>依交通部《民用航空乘客與航空器運送人運送糾紛調處辦法》：</p>
+<table>
+<tr><th>情況</th><th>航空公司要做的事</th></tr>
+<tr><td>國際線延誤 30 分鐘以上<br>國內線延誤 15 分鐘以上</td><td>立刻向乘客說明原因和處理方式（第 3 條）</td></tr>
+<tr><td>延誤影響到旅客權益</td><td>視情況免費提供必要的通訊、飲食或住宿、禦寒或急救用品、轉機或其他交通工具（第 4 條）</td></tr>
+<tr><td>延誤超過 5 小時，且你不接受航空公司的安排</td><td>可以向原售票單位退票，不能收退票手續費（第 3 條）</td></tr>
+<tr><td>跟航空公司談不攏</td><td>可以請民航局協助調處（第 9 條）</td></tr>
+</table>
+<p>買了旅遊不便險的人，記得在機場<b>向航空公司拿延誤證明</b>，並留下登機證和收據，理賠時數要看自己的保單。這裡是整理法規，不是法律意見；從歐盟等地出發的班機，當地可能另有規定。</p>
 
 <h2>出境班機的狀態</h2>
-<p>出境頁的邏輯一樣，只是看的是起飛：時間照實際（預計）起飛時間排序，狀態會出現「登機中」「已起飛」「延誤」等。訂閱 App 的話，出境班機也可以設定起飛時通知。</p>
+<table>
+<tr><th>狀態</th><th>意思</th></tr>
+<tr><td>開始登機</td><td>可以排隊上飛機了</td></tr>
+<tr><td>最後登機</td><td>最後召集，還沒到登機門要用跑的</td></tr>
+<tr><td>登機結束</td><td>登機門關了，趕不上了</td></tr>
+<tr><td>出發、已飛</td><td>飛機已經離開</td></tr>
+</table>
+<p>送機後想知道飛機飛了沒，看<a href="/depall.html">出境看板</a>。</p>
 
-<h2>資料為什麼偶爾跟現場不同？</h2>
-<p>官方資料本身有更新間隔，現場廣播、航空公司櫃檯的資訊有時會比公開資料快幾分鐘；雷達資料也可能因為接收站範圍而短暫收不到。遇到不一致時，請以現場與官方公告為準。</p>
-<p>想知道怎麼設定分類和顏色，可以看<a href="/howto.html">看板使用教學</a>。</p>
+<h2>資料為什麼跟現場不一樣？</h2>
+<ul>
+<li><b>機場資料有時間差：</b>現場廣播和航空公司櫃檯有時會快幾分鐘。</li>
+<li><b>雷達有死角：</b>位置資料由志工接收站提供，靠近地面時可能收不到，會顯示「斷訊」。這通常只是收不到訊號，不代表出事。</li>
+<li><b>還沒偵測到：</b>飛機還在接收範圍外，或還沒起飛。</li>
+<li><b>共掛班號：</b>同一架飛機可能有好幾個班號。查不到時，請看機票上寫的「實際承運」航空公司班號。</li>
+</ul>
 
 <h2>常見問題</h2>
 <h3>看板顯示「抵達」了，為什麼人還沒出來？</h3>
-<p>「抵達」是機場資料記錄飛機到了，旅客還要下機、入境查驗、領行李、過海關，才會走到入境大廳。</p>
+<p>「抵達」是飛機到了。旅客還要下機、走到查驗區、入境查驗、領行李、過海關，通常落地後約 20 分鐘才開始有人走出來，行李多或人多時更久。</p>
+<h3>「延遲」和「延誤」差在哪？</h3>
+<p>在本站看板上，「延遲」是預計會比表定晚到；「延誤」是預計時間已經過了，飛機卻還沒落地。其他網站不一定這樣區分。</p>
 <h3>「雷達關閉」是什麼意思？</h3>
-<p>飛機停妥後通常會關掉訊號，看板會寫「關閉 N 分」，代表已經停好幾分鐘，可以開始抓旅客出來的時間。</p>
+<p>飛機停妥後通常會關掉訊號，看板寫「關閉 N 分」就是大約停好 N 分鐘了，可以開始往大廳移動。</p>
 <h3>「斷訊」是不是出事了？</h3>
-<p>不一定。還沒落地或還沒停好就收不到訊號，可能只是接收站沒收到；雷達資料只能當參考，以機場公告為準。</p>
-<h3>表定時間和看板上的大字時間為什麼不一樣？</h3>
-<p>表定時間是原本排定的時間，不會變；看板大字是依當天動態重新估算或實際記錄的時間，下方小字會寫比表定早或晚幾分鐘。</p>
+<p>通常不是。多半是接收站沒收到訊號，尤其飛機靠近地面時。請以機場公告為準。</p>
+<h3>班機取消了，看板會怎麼顯示？</h3>
+<p>會標「取消」。請直接聯絡旅客或航空公司，確認改搭哪一班，新的班機要用新的班號查。</p>
+<h3>班機延誤多久可以退票？</h3>
+<p>依現行規定，延誤超過 5 小時，而且你沒有接受航空公司的安排，可以向原售票單位退票，不能收退票手續費。</p>
+<h3>為什麼看板的順序跟機場官網不一樣？</h3>
+<p>本站照實際（預計）落地時間排，延誤的會往後、提早的會往前，最上面就是下一班真正會到的飛機。</p>
 <div class="rel"><h2>延伸閱讀</h2><div class="cards"><a href="/pickup.html"><b>接機怎麼抓時間？從飛機落地到旅客走出入境大廳</b><span>班機顯示「抵達」不代表旅客馬上出來。整理落地、滑行、停妥、入境查驗、領行李到走出大廳的每一段，教你看即時看板抓接機時間。</span></a><a href="/customs.html"><b>入境可以帶多少菸酒？2026 免稅額度、紅線申報與罰則整理</b><span>入境台灣免稅菸酒：酒 1.5 公升、捲菸 200 支，年齡門檻菸 20 歲、酒 18 歲；超過要走紅線申報，上限酒 5 公升、捲菸 1,000 支。免稅店和飛機上買的也要算進去。</span></a><a href="/transport.html"><b>桃園機場到台北怎麼走？機場捷運首末班、客運路線、計程車車資整理（含深夜）</b><span>桃園機場第一航廈 A12、第二航廈 A13 機場捷運首末班車、直達車與普通車差別、160 元票價；國光 1819、大有 1960/1961A/1962/1968 等客運路線票價；機場排班計程車計費方式；幾點落地該選哪種交通。</span></a></div></div>
 </main>
 <footer>
 <a href="/">即時看板</a><a href="/guides.html">文章</a><a href="/about.html">關於／聯絡</a><a href="/policy.html">隱私權政策</a><a href="/faq.html">常見問題</a>
 <p>桃機出入境看板是個人開發的非官方工具，與桃園國際機場股份有限公司無關。班機資料來自桃園國際機場與交通部公開資料，一律以現場與官方公告為準。</p>
 </footer>
+<script src="/flt-src.js"></script>
+<script>(function(){var q=document.getElementById('q'),r=document.getElementById('r'),u=document.getElementById('u'),J=null,E=0;
+function n(s){s=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return s.slice(0,2)+s.slice(2).replace(/^0+/,'')}
+function m(s){var x=String(s||'').match(/(\d\d):(\d\d)/);return x?x[1]*60+ +x[2]:NaN}function f(t){t=(t+1440)%1440;return('0'+Math.floor(t/60)).slice(-2)+':'+('0'+t%60).slice(-2)}
+function tw(){return new Date(Date.now()+288e5)}
+function line(t,b){var d=document.createElement('div');if(b){var e=document.createElement('b');e.textContent=b;d.appendChild(e)}d.appendChild(document.createTextNode(t));r.appendChild(d)}
+function go(){var v=n(q.value);r.textContent='';if(v.length<3)return;if(E)return line('現在抓不到班機資料，請直接看即時看板。');if(!J)return line('讀取中…');
+var t=tw(),day=t.toISOString().slice(0,10).replace(/-/g,'/'),now=t.getUTCHours()*60+t.getUTCMinutes();
+var h=(J.d||[]).filter(function(x){return x.ODate===day&&n(x.flightCode)===v})[0];
+if(!h)return line('今天的入境班機裡沒有這個班號。可能是出境班機、明天的班機，或是共掛班號，請用實際飛行的航空公司班號再查一次。');
+var o=m(h.OTime),e=m(h.RTime);if(isNaN(e))e=o;var g=e-o;if(h.RDate&&h.RDate>h.ODate)g+=1440;else if(h.RDate&&h.RDate<h.ODate)g-=1440;var s=(h.Memo||'').trim(),gt=g?'比表定'+(g>0?'晚 ':'早 ')+Math.abs(g)+' 分鐘':'和表定一樣',a;
+line('　'+(h.CityName||'')+(h.BNO?'・第'+(h.BNO=='1'?'一':'二')+'航廈':'')+(h.Gate?'・登機門 '+h.Gate:''),h.flightCode);
+if(/取消/.test(s))return line('這班今天取消了。請聯絡旅客，確認改搭哪一班。');
+if(/已到/.test(s)){a='飛機已經在 '+f(e)+' 到了（'+gt+'）。旅客大約 '+f(e+20)+' 起陸續走出來，行李多會更久。'}
+else if(/滑行/.test(s)){a='飛機已經落地，正在滑行到登機門。旅客大約 '+f(e+20)+' 起陸續走出來。'}
+else if(e<now&&!(h.RDate>day)){a='預計 '+f(e)+' 落地，時間已經過了，但資料還沒記錄抵達。請到即時看板看最新狀態。'}
+else{a='還沒到。預計 '+f(e)+' 落地（'+gt+'），旅客大約 '+f(e+20)+' 起走出來。'+(g>=15?'晚了不少，可以晚點出門。':g<=-10?'會提早到，記得早點出門。':'出門前再看一次。')}
+line(a);if(s)line('機場目前寫的是「'+s+'」。')}
+q.addEventListener('input',go);fltSrc().then(function(j){J=j;u.textContent='資料：桃園機場公開資料（'+j.t+' 更新）。只有今天的入境班機；「走出來」的時間是落地加約 20 分鐘的估計。';go()})['catch'](function(){E=1;go()})})();</script>
 </body>
 </html>

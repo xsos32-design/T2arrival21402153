@@ -88,6 +88,7 @@ footer a{color:var(--mute);margin-right:12px}
 <h2>現在接下來要落地的班機</h2>
 <div id="live" data-mode="pickup"><p class="meta">讀取即時班機中…</p></div>
 <noscript><p>請開啟 JavaScript，或直接打開<a href="/">即時看板</a>。</p></noscript>
+<script src="/flt-src.js"></script>
 <script>
 /* 12/10：即時班機（每 10 分鐘更新的公開快照）。純前端，抓不到就顯示提示 */
 (function(){
@@ -98,7 +99,7 @@ footer a{color:var(--mute);margin-right:12px}
   function p2(n){ return (n<10?'0':'')+n; }
   function fmt(m){ m=((m%1440)+1440)%1440; return p2(Math.floor(m/60))+':'+p2(m%60); }
   function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  fetch('https://xsos32-design.github.io/T2arrival21402153/data.json?v='+Math.floor(Date.now()/600000)).then(function(r){return r.json();}).then(function(j){
+  fltSrc().then(function(j){
     var now=tw(), nm=now.getHours()*60+now.getMinutes();
     var today=now.getFullYear()+'/'+p2(now.getMonth()+1)+'/'+p2(now.getDate());
     var rows=(j.d||[]).filter(function(f){ return f.ODate===today && !/取消/.test(f.Memo||''); }).map(function(f){
