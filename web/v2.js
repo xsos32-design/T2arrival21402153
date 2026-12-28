@@ -81,43 +81,43 @@
     /* ── 接機查詢 ── */
     '#v2pick{display:none;position:fixed;inset:0;z-index:90;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#e6edf5;font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:radial-gradient(ellipse 90% 36% at 0 0,#0b3a40,transparent 70%),radial-gradient(ellipse 80% 36% at 100% 100%,#3a0f3a,transparent 70%),#05070c;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}',
     'html.v2pick #v2pick{display:block}html.v2pick,html.v2pick body{overflow:hidden!important}',
-    '#v2pick *{box-sizing:border-box}#v2pick .in{max-width:560px;margin:0 auto}',
-    '#v2pick .tp{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}',
-    '#v2pick .tp b{font-size:15px;letter-spacing:.05em}#v2pick .tp b span{color:#00efd4}#v2pick .tp small{color:#8d99a9;font-size:12px;margin-left:6px;font-weight:500}',
+    '#v2pick *{box-sizing:border-box}#v2pick .v2-in{max-width:560px;margin:0 auto}',
+    '#v2pick .v2-tp{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}',
+    '#v2pick .v2-tp b{font-size:15px;letter-spacing:.05em}#v2pick .v2-tp b span{color:#00efd4}#v2pick .v2-tp small{color:#8d99a9;font-size:12px;margin-left:6px;font-weight:500}',
     '#v2pick button{all:unset;box-sizing:border-box;cursor:pointer;font:inherit}',
-    '#v2pick .lnk{color:#00efd4;font-weight:800;font-size:15px;padding:8px 2px}',
+    '#v2pick .v2-lnk{color:#00efd4;font-weight:800;font-size:15px;padding:8px 2px}',
     '#v2pick h2{font-size:27px;line-height:1.3;margin:14px 0 12px;color:#fff}',
     '#v2pick form{display:flex;border:2px solid #00efd4;box-shadow:0 0 18px rgba(0,239,212,.35);background:#0a0e15;height:58px}',
     '#v2pick input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:800 20px/1 system-ui,-apple-system,sans-serif;padding:0 14px;letter-spacing:.04em;text-transform:uppercase}',
     '#v2pick input::placeholder{color:#5d6675;font-weight:500;letter-spacing:0;text-transform:none;font-size:16px}',
     '#v2pick form button{background:#00efd4;color:#04201c;font-weight:900;font-size:18px;padding:0 20px;display:flex;align-items:center}',
-    '#v2pick .rc{font-size:13.5px;color:#8d99a9;margin:10px 0 4px;line-height:1.9}',
-    '#v2pick .rc button{border:1px solid #00efd4;color:#00efd4;font-weight:800;padding:0 10px;font-size:14px;margin-left:6px;line-height:1.7}',
-    '#v2pick .msg{margin-top:10px;border-left:4px solid #ffc53d;background:#1c1606;color:#ffe9a8;padding:9px 12px;font-size:15px}',
-    '#v2pick .en{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;background:#0d1424;border:1px solid #2a3545;padding:13px 14px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}',
-    '#v2pick .en b{display:block;font-size:19px;color:#fff}#v2pick .en small{display:block;font-size:14px;color:#9aa6b8;line-height:1.45}#v2pick .en u{margin-left:auto;text-decoration:none;color:#00efd4;font-size:24px;font-weight:900}',
+    '#v2pick .v2-rc{font-size:13.5px;color:#8d99a9;margin:10px 0 4px;line-height:1.9}',
+    '#v2pick .v2-rc button{border:1px solid #00efd4;color:#00efd4;font-weight:800;padding:0 10px;font-size:14px;margin-left:6px;line-height:1.7}',
+    '#v2pick .v2-msg{margin-top:10px;border-left:4px solid #ffc53d;background:#1c1606;color:#ffe9a8;padding:9px 12px;font-size:15px}',
+    '#v2pick .v2-en{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;background:#0d1424;border:1px solid #2a3545;padding:13px 14px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}',
+    '#v2pick .v2-en b{display:block;font-size:19px;color:#fff}#v2pick .v2-en small{display:block;font-size:14px;color:#9aa6b8;line-height:1.45}#v2pick .v2-en u{margin-left:auto;text-decoration:none;color:#00efd4;font-size:24px;font-weight:900}',
     '#v2pick h3{font-size:13.5px;color:#00efd4;letter-spacing:.08em;margin:20px 0 8px}',
-    '#v2pick .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#v2pick .st div{background:#140f26;border:1px solid #2a3545;padding:9px 6px;text-align:center}#v2pick .st b{display:block;font-size:23px;line-height:1.3;color:#fff}#v2pick .st small{font-size:12.5px;color:#9aa6b8}',
-    '#v2pick .lk a{display:flex;justify-content:space-between;padding:11px 14px;background:#0d1424;border:1px solid #2a3545;border-bottom:0;color:#e6edf5;text-decoration:none;font-size:15.5px}#v2pick .lk a:last-child{border-bottom:1px solid #2a3545}#v2pick .lk a u{text-decoration:none;color:#5d6675}',
-    '#v2pick .ft{margin-top:18px;font-size:12.5px;color:#6b7686;line-height:1.6}',
+    '#v2pick .v2-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#v2pick .v2-st div{background:#140f26;border:1px solid #2a3545;padding:9px 6px;text-align:center}#v2pick .v2-st b{display:block;font-size:23px;line-height:1.3;color:#fff}#v2pick .v2-st small{font-size:12.5px;color:#9aa6b8}',
+    '#v2pick .v2-lk a{display:flex;justify-content:space-between;padding:11px 14px;background:#0d1424;border:1px solid #2a3545;border-bottom:0;color:#e6edf5;text-decoration:none;font-size:15.5px}#v2pick .v2-lk a:last-child{border-bottom:1px solid #2a3545}#v2pick .v2-lk a u{text-decoration:none;color:#5d6675}',
+    '#v2pick .v2-ft{margin-top:18px;font-size:12.5px;color:#6b7686;line-height:1.6}',
     /* 查到班機後 */
-    '#v2pick .hero{margin-top:10px;border:1.5px solid #00efd4;box-shadow:0 0 20px rgba(0,239,212,.35),inset 0 0 26px rgba(0,239,212,.08);background:#0d1424;padding:14px 16px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}',
-    '#v2pick .hero.bad{border-color:#ff2a6d;box-shadow:0 0 20px rgba(255,42,109,.35)}',
-    '#v2pick .hero .k{font-size:14px;color:#00efd4;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center}',
-    '#v2pick .hero .k em{font-style:normal;background:#9be15d;color:#0a1400;font-weight:900;font-size:17px;padding:0 9px;white-space:nowrap}',
-    '#v2pick .hero .big{font-size:31px;font-weight:900;line-height:1.3;color:#fff;margin:4px 0 2px}',
-    '#v2pick .hero .sub{font-size:15px;color:#cfd8e3}#v2pick .hero .sub b{color:#ffc53d}#v2pick .hero .rdl{font-size:13.5px;color:#ffc53d;font-weight:800;margin-top:4px}',
-    '#v2pick .stp{display:flex;margin-top:12px;font-size:12px;text-align:center;color:#6b7686}#v2pick .stp div{flex:1;position:relative}#v2pick .stp div:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#2a3545;margin:0 auto 4px;position:relative;z-index:1}#v2pick .stp div:after{content:"";position:absolute;top:5px;left:-50%;width:100%;height:2px;background:#2a3545}#v2pick .stp div:first-child:after{display:none}',
-    '#v2pick .stp .dn{color:#9ff5ea}#v2pick .stp .dn:before,#v2pick .stp .dn:after{background:#00efd4}#v2pick .stp .nw{color:#fff;font-weight:900}#v2pick .stp .nw:before{box-shadow:0 0 0 4px rgba(0,239,212,.35),0 0 12px #00efd4}',
-    '#v2pick .bx{margin-top:10px;background:#140f26;border:1px solid #2a3545;padding:12px 14px}',
-    '#v2pick .bx .o{font-size:20px;font-weight:900;color:#fff;line-height:1.4}#v2pick .bx .o em{font-style:normal;color:#00efd4;font-size:27px}',
-    '#v2pick .bx p{margin:3px 0 0;font-size:14.5px;color:#a9b8c6;line-height:1.55}',
-    '#v2pick .bx h4{margin:0 0 4px;font-size:16.5px;color:#fff}',
-    '#v2pick .go{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #232a3a;font-size:15px}#v2pick .go b{white-space:nowrap}#v2pick .ok{color:#5ff0b0}#v2pick .lt{color:#ff8a5c}#v2pick .mu{color:#8d99a9}',
-    '#v2pick .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}',
-    '#v2pick .bt button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:900;font-size:15.5px;padding:6px 8px;line-height:1.3}',
-    '#v2pick .b1{background:#00efd4;color:#04201c}#v2pick .b1.on{background:#0d1424;color:#00efd4;border:1.5px solid #00efd4}#v2pick .b2{border:1.5px solid #06c755;color:#3fe07f}#v2pick .b3{grid-column:1/-1;border:1.5px solid #2a3545;color:#e6edf5}',
-    '#v2pick .b0{border:1.5px dashed #ffc53d;color:#ffc53d}#v2pick .lk2{background:#ffc53d;color:#1a1200;font-size:11.5px;font-weight:900;padding:1px 6px;white-space:nowrap}',
+    '#v2pick .v2-hero{margin-top:10px;border:1.5px solid #00efd4;box-shadow:0 0 20px rgba(0,239,212,.35),inset 0 0 26px rgba(0,239,212,.08);background:#0d1424;padding:14px 16px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}',
+    '#v2pick .v2-hero.v2-bad{border-color:#ff2a6d;box-shadow:0 0 20px rgba(255,42,109,.35)}',
+    '#v2pick .v2-hero .v2-k{font-size:14px;color:#00efd4;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center}',
+    '#v2pick .v2-hero .v2-k em{font-style:normal;background:#9be15d;color:#0a1400;font-weight:900;font-size:17px;padding:0 9px;white-space:nowrap}',
+    '#v2pick .v2-hero .v2-big{font-size:31px;font-weight:900;line-height:1.3;color:#fff;margin:4px 0 2px}',
+    '#v2pick .v2-hero .v2-sub{font-size:15px;color:#cfd8e3}#v2pick .v2-hero .v2-sub b{color:#ffc53d}#v2pick .v2-hero .v2-rdl{font-size:13.5px;color:#ffc53d;font-weight:800;margin-top:4px}',
+    '#v2pick .v2-stp{display:flex;margin-top:12px;font-size:12px;text-align:center;color:#6b7686}#v2pick .v2-stp div{flex:1;position:relative}#v2pick .v2-stp div:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#2a3545;margin:0 auto 4px;position:relative;z-index:1}#v2pick .v2-stp div:after{content:"";position:absolute;top:5px;left:-50%;width:100%;height:2px;background:#2a3545}#v2pick .v2-stp div:first-child:after{display:none}',
+    '#v2pick .v2-stp .v2-dn{color:#9ff5ea}#v2pick .v2-stp .v2-dn:before,#v2pick .v2-stp .v2-dn:after{background:#00efd4}#v2pick .v2-stp .v2-nw{color:#fff;font-weight:900}#v2pick .v2-stp .v2-nw:before{box-shadow:0 0 0 4px rgba(0,239,212,.35),0 0 12px #00efd4}',
+    '#v2pick .v2-bx{margin-top:10px;background:#140f26;border:1px solid #2a3545;padding:12px 14px}',
+    '#v2pick .v2-bx .v2-o{font-size:20px;font-weight:900;color:#fff;line-height:1.4}#v2pick .v2-bx .v2-o em{font-style:normal;color:#00efd4;font-size:27px}',
+    '#v2pick .v2-bx p{margin:3px 0 0;font-size:14.5px;color:#a9b8c6;line-height:1.55}',
+    '#v2pick .v2-bx h4{margin:0 0 4px;font-size:16.5px;color:#fff}',
+    '#v2pick .v2-go{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #232a3a;font-size:15px}#v2pick .v2-go b{white-space:nowrap}#v2pick .v2-ok{color:#5ff0b0}#v2pick .v2-lt{color:#ff8a5c}#v2pick .v2-mu{color:#8d99a9}',
+    '#v2pick .v2-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}',
+    '#v2pick .v2-bt button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:900;font-size:15.5px;padding:6px 8px;line-height:1.3}',
+    '#v2pick .v2-b1{background:#00efd4;color:#04201c}#v2pick .v2-b1.v2-on{background:#0d1424;color:#00efd4;border:1.5px solid #00efd4}#v2pick .v2-b2{border:1.5px solid #06c755;color:#3fe07f}#v2pick .v2-b3{grid-column:1/-1;border:1.5px solid #2a3545;color:#e6edf5}',
+    '#v2pick .v2-b0{border:1.5px dashed #ffc53d;color:#ffc53d}#v2pick .v2-lk2{background:#ffc53d;color:#1a1200;font-size:11.5px;font-weight:900;padding:1px 6px;white-space:nowrap}',
     '.v2flash{animation:v2fl 1.6s ease-out 1}@keyframes v2fl{0%,60%{box-shadow:0 0 0 3px #ffc53d,0 0 26px #ffc53d}100%{box-shadow:none}}'
   ].join('\n');
   var st = D.createElement('style'); st.id = 'v2css'; st.textContent = css; (D.head || H).appendChild(st);
@@ -168,7 +168,7 @@
   function ensure() {
     if (pick) return pick;
     pick = D.createElement('div'); pick.id = 'v2pick'; pick.setAttribute('role', 'dialog'); pick.setAttribute('aria-label', '接機查詢');
-    pick.innerHTML = '<div class="in" id="v2in"></div>';
+    pick.innerHTML = '<div class="v2-in" id="v2in"></div>';
     D.body.appendChild(pick);
     pick.addEventListener('click', onClick);
     pick.addEventListener('submit', function (e) { e.preventDefault(); var i = $('v2q'); if (i) search(i.value); });
@@ -182,20 +182,21 @@
   }
   function hold(on) { var x = $('v2hold'); if (on && !x) { x = D.createElement('i'); x.id = 'v2hold'; x.className = 'sheet mfsheet'; x.setAttribute('style', 'display:none!important'); D.body.appendChild(x); } else if (!on && x) x.remove(); }
   function closePick() { hold(false); H.classList.remove('v2pick'); clearInterval(tick); curCode = ''; if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
-  function top() { return '<div class="tp"><b>桃機<span>出入境</span>看板<small>非官方</small></b><button type="button" class="lnk" data-a="board">看板 ›</button></div>'; }
+  function top() { return '<div class="v2-tp"><b>桃機<span>出入境</span>看板<small>非官方</small></b><button type="button" class="v2-lnk" data-a="board">看板 ›</button></div>'; }
   function home(msg) {
     curCode = '';
     var rc = recent();
     $('v2in').innerHTML = top()
       + '<h2>要接哪一班飛機？</h2>'
       + '<form><input id="v2q" type="search" inputmode="text" enterkeyhint="search" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="輸入班號，例如 BR868" aria-label="輸入班號"><button type="submit">查詢</button></form>'
-      + '<div class="rc">' + (rc.length ? '最近查過' + rc.map(function (c) { return '<button type="button" data-a="q" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') : '共用班號也查得到，例如機票上寫 JL5113 也可以') + '</div>'
-      + (msg ? '<div class="msg">' + msg + '</div>' : '')
-      + '<button type="button" class="en" data-a="board"><div><b>我在機場工作</b><small>照登機門分組的即時看板、人數、空檔、回報</small></div><u>›</u></button>'
-      + '<h3>現在的桃園機場・接下來 1 小時</h3><div class="st" id="v2st"></div>'
-      + '<h3>常用</h3><div class="lk"><a href="/pickup.html">接機怎麼抓時間<u>›</u></a><a href="/terminal.html">第一、第二航廈怎麼往返<u>›</u></a><a href="/parking.html">機場停車怎麼停<u>›</u></a><a href="/transport.html">機場到台北怎麼走<u>›</u></a><a href="/quarantine.html">入境不能帶什麼食物<u>›</u></a></div>'
-      + '<div class="ft">個人開發的非官方工具，班機資料來自桃園國際機場公開資料。「人幾點出來」是用落地後約 20 分鐘估的，請以現場為準。</div>';
+      + '<div class="v2-rc">' + (rc.length ? '最近查過' + rc.map(function (c) { return '<button type="button" data-a="q" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') : '共用班號也查得到，例如機票上寫 JL5113 也可以') + '</div>'
+      + (msg ? '<div class="v2-msg">' + msg + '</div>' : '')
+      + '<button type="button" class="v2-en" data-a="board"><div><b>我在機場工作</b><small>照登機門分組的即時看板、人數、空檔、回報</small></div><u>›</u></button>'
+      + '<h3>現在的桃園機場・接下來 1 小時</h3><div class="v2-st" id="v2st"></div>'
+      + '<h3>常用</h3><div class="v2-lk"><a href="/pickup.html">接機怎麼抓時間<u>›</u></a><a href="/terminal.html">第一、第二航廈怎麼往返<u>›</u></a><a href="/parking.html">機場停車怎麼停<u>›</u></a><a href="/transport.html">機場到台北怎麼走<u>›</u></a><a href="/quarantine.html">入境不能帶什麼食物<u>›</u></a></div>'
+      + '<div class="v2-ft">個人開發的非官方工具，班機資料來自桃園國際機場公開資料。「人幾點出來」是用落地後約 20 分鐘估的，請以現場為準。</div>';
     stats();
+    if (!rows().length) { var n = 0, w = setInterval(function () { n++; if (rows().length || n > 60 || curCode) { clearInterval(w); stats(); } }, 1000); }
   }
   function stats() {
     var el = $('v2st'); if (!el) return;
@@ -245,31 +246,31 @@
     else if (o.d > 0) { big = '約 ' + o.d + ' 分鐘後落地'; sub = '預計 ' + fmt(o.t.e) + '，<b>' + o.gt + '</b>'; step = o.d <= 20 ? 1 : 0; }
     else { big = '快落地了'; sub = '預計 ' + fmt(o.t.e) + ' 已經過了，還沒看到落地紀錄'; step = 1; }
     var rdl = '';
-    if (!free && card && !o.arr && !o.cancel) { var sg = card.querySelector('.rdr .rd-sg'), dtl = card.querySelector('.rdr .rd-dt'); if (sg && dtl) rdl = '<div class="rdl">雷達：' + esc(sg.textContent) + '・' + esc(dtl.textContent) + '</div>'; }
+    if (!free && card && !o.arr && !o.cancel) { var sg = card.querySelector('.rdr .rd-sg'), dtl = card.querySelector('.rdr .rd-dt'); if (sg && dtl) rdl = '<div class="v2-rdl">雷達：' + esc(sg.textContent) + '・' + esc(dtl.textContent) + '</div>'; }
     var steps = ['等待中', '快到了', '已落地', '開始出關'];
-    var stp = step < 0 ? '' : '<div class="stp">' + steps.map(function (s, i) { return '<div class="' + (i < step ? 'dn' : i === step ? 'dn nw' : '') + '">' + s + '</div>'; }).join('') + '</div>';
+    var stp = step < 0 ? '' : '<div class="v2-stp">' + steps.map(function (s, i) { return '<div class="' + (i < step ? 'v2-dn' : i === step ? 'v2-dn v2-nw' : '') + '">' + s + '</div>'; }).join('') + '</div>';
     var where = (o.term ? o.term + ' 1 樓入境大廳' : '入境大廳') + '等。' + (o.t3 ? '這班停第三航廈北廊廳，旅客要走回第二航廈入境，會多走一段。' : '') + '行李多、人多時會更久。';
-    var outBox = o.cancel ? '' : '<div class="bx"><div class="o">' + (o.arr && o.n >= o.out ? '人應該已經陸續走出來了' : '人大約 <em>' + fmt(o.out) + '</em> 開始走出來') + '</div><p>' + (o.arr && o.n >= o.out ? '大約 ' + fmt(o.out) + ' 起。' : '') + '在' + where + '</p></div>';
+    var outBox = o.cancel ? '' : '<div class="v2-bx"><div class="v2-o">' + (o.arr && o.n >= o.out ? '人應該已經陸續走出來了' : '人大約 <em>' + fmt(o.out) + '</em> 開始走出來') + '</div><p>' + (o.arr && o.n >= o.out ? '大約 ' + fmt(o.out) + ' 起。' : '') + '在' + where + '</p></div>';
     var goBox = '';
     if (!o.cancel && !(o.arr && o.n >= o.out) && o.d <= 600) {
-      goBox = '<div class="bx"><h4>現在出門來得及嗎？</h4>' + [['已經在機場停車場', 10, '再走去大廳'], ['桃園市區（車程約 30 分鐘）', 30, '出門'], ['台北、新北（車程約 1 小時）', 60, '出門']].map(function (x) {
+      goBox = '<div class="v2-bx"><h4>現在出門來得及嗎？</h4>' + [['已經在機場停車場', 10, '再走去大廳'], ['桃園市區（車程約 30 分鐘）', 30, '出門'], ['台北、新北（車程約 1 小時）', 60, '出門']].map(function (x) {
         var leave = o.out - x[1], gap = leave - o.n, tx, cl;
-        if (gap > 5) { tx = fmt(leave) + ' ' + x[2]; cl = 'ok'; } else if (gap >= -5) { tx = '現在' + (x[1] === 10 ? '走過去' : '出門') + '剛好'; cl = 'ok'; } else { tx = '會晚約 ' + (-gap) + ' 分鐘'; cl = 'lt'; }
-        return '<div class="go"><span>' + x[0] + '</span><b class="' + cl + '">' + tx + '</b></div>';
-      }).join('') + '<p class="mu" style="font-size:12.5px">車程是粗估，請照當天路況調整。</p></div>';
+        if (gap > 5) { tx = fmt(leave) + ' ' + x[2]; cl = 'v2-ok'; } else if (gap >= -5) { tx = '現在' + (x[1] === 10 ? '走過去' : '出門') + '剛好'; cl = 'v2-ok'; } else { tx = '會晚約 ' + (-gap) + ' 分鐘'; cl = 'v2-lt'; }
+        return '<div class="v2-go"><span>' + x[0] + '</span><b class="' + cl + '">' + tx + '</b></div>';
+      }).join('') + '<p class="v2-mu" style="font-size:12.5px">車程是粗估，請照當天路況調整。</p></div>';
     }
     var nb = '';
     if (!o.cancel && !o.arr) {
-      if (free) nb = '<button type="button" class="b0" data-a="pay">落地通知<span class="lk2">訂閱開啟</span></button>';
-      else { var rm = card && card.querySelector('.dt .remind'); nb = '<button type="button" class="b1' + (rm && /✓|取消/.test(rm.textContent) ? ' on' : '') + '" data-a="remind">' + (rm ? esc(rm.textContent) : '落地時通知我') + '</button>'; }
+      if (free) nb = '<button type="button" class="v2-b0" data-a="pay">落地通知<span class="v2-lk2">訂閱開啟</span></button>';
+      else { var rm = card && card.querySelector('.dt .remind'); nb = '<button type="button" class="v2-b1' + (rm && /✓|取消/.test(rm.textContent) ? ' v2-on' : '') + '" data-a="remind">' + (rm ? esc(rm.textContent) : '落地時通知我') + '</button>'; }
     }
-    var html = '<div class="tp"><button type="button" class="lnk" data-a="home">‹ 重新查詢</button><button type="button" class="lnk" data-a="board">看板 ›</button></div>'
-      + '<div class="hero' + (bad ? ' bad' : '') + '"><div class="k"><span>' + esc(c) + (via || hit.via ? '（' + esc(via || hit.via) + ' 共用班號）' : '') + '　' + esc(f.CityName || '') + ' → 桃園' + '</span>' + (o.gate ? '<em>' + esc(o.gate) + '</em>' : '') + '</div>'
-      + '<div class="big">' + big + '</div><div class="sub">' + sub + '</div>' + rdl + stp + '</div>'
+    var html = '<div class="v2-tp"><button type="button" class="v2-lnk" data-a="home">‹ 重新查詢</button><button type="button" class="v2-lnk" data-a="board">看板 ›</button></div>'
+      + '<div class="v2-hero' + (bad ? ' v2-bad' : '') + '"><div class="v2-k"><span>' + esc(c) + (via || hit.via ? '（' + esc(via || hit.via) + ' 共用班號）' : '') + '　' + esc(f.CityName || '') + ' → 桃園' + '</span>' + (o.gate ? '<em>' + esc(o.gate) + '</em>' : '') + '</div>'
+      + '<div class="v2-big">' + big + '</div><div class="v2-sub">' + sub + '</div>' + rdl + stp + '</div>'
       + outBox + goBox
-      + '<div class="bt">' + nb + (o.cancel ? '' : '<button type="button" class="b2" data-a="share">傳給家人（LINE）</button>') + (card ? '<button type="button" class="b3" data-a="card">在看板看這班（詳細、雷達地圖）</button>' : '') + '</div>'
-      + '<h3>接機會用到</h3><div class="lk"><a href="/parking.html">機場停車：前 30 分鐘免費<u>›</u></a><a href="/pickup.html">接機怎麼抓時間<u>›</u></a>' + (o.t3 ? '<a href="/t3.html">第三航廈北廊廳是什麼<u>›</u></a>' : '') + '</div>'
-      + '<div class="ft">資料每 20 秒自動更新一次。「人幾點出來」是落地後約 20 分鐘的估計，不是官方數字。</div>';
+      + '<div class="v2-bt">' + nb + (o.cancel ? '' : '<button type="button" class="v2-b2" data-a="share">傳給家人（LINE）</button>') + (card ? '<button type="button" class="v2-b3" data-a="card">在看板看這班（詳細、雷達地圖）</button>' : '') + '</div>'
+      + '<h3>接機會用到</h3><div class="v2-lk"><a href="/parking.html">機場停車：前 30 分鐘免費<u>›</u></a><a href="/pickup.html">接機怎麼抓時間<u>›</u></a>' + (o.t3 ? '<a href="/t3.html">第三航廈北廊廳是什麼<u>›</u></a>' : '') + '</div>'
+      + '<div class="v2-ft">資料每 20 秒自動更新一次。「人幾點出來」是落地後約 20 分鐘的估計，不是官方數字。</div>';
     var y = pick.scrollTop; $('v2in').innerHTML = html; if (keep) pick.scrollTop = y; else pick.scrollTop = 0;
   }
   function shareText() {
