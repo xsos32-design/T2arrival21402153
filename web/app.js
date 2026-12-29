@@ -1015,6 +1015,15 @@
     D.getElementById('gSetup').onclick = function () { openSetup(0); };
     D.getElementById('gTour').onclick = function () { try { W.scrollTo(0, 0); } catch (e) {} var dk = D.querySelector('#dock button'); if (dk && card.offsetParent) dk.click(); setTimeout(openTour, 400); };
   }
+  function guideLine() {   // 網頁版第一次打開：一行提示，不擋班機
+    if (D.getElementById('gline') || ls(GUIDE_KEY)) return;
+    var out = D.getElementById('out'); if (!out || !out.parentNode) return;
+    var g = D.createElement('div'); g.id = 'gline';
+    g.innerHTML = '<button type="button" class="gl-go">第一次用？設定你的登機門和組名 ›</button><button type="button" class="gl-x" aria-label="不用了">×</button>';
+    out.parentNode.insertBefore(g, out);
+    g.querySelector('.gl-go').onclick = function () { g.remove(); openSetup(0); };
+    g.querySelector('.gl-x').onclick = function () { g.remove(); ls(GUIDE_KEY, 'skip'); };
+  }
   function guideBoot() {
     addGuideEntry();
     if (ls(GUIDE_KEY)) return;
@@ -1022,7 +1031,9 @@
       n++;
       if (n > 240) { clearInterval(iv); return; }
       if (!D.querySelector('#out .r:not(.head)') || gBusy()) return;
-      clearInterval(iv); setTimeout(function () { if (!gBusy() && !ls(GUIDE_KEY)) openSetup(0); }, 600);
+      clearInterval(iv);
+      if (WEB) { guideLine(); return; }   /* 12/29 1.7.1：網頁版不自動跳引導，先給班機；清單上面放一行，要設定再點 */
+      setTimeout(function () { if (!gBusy() && !ls(GUIDE_KEY)) openSetup(0); }, 600);
     }, 500);
   }
 

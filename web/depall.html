@@ -780,8 +780,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-29a';
-var PAGE_NUM='1.7.0';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-29b';
+var PAGE_NUM='1.7.1';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6015,12 +6015,12 @@ html.matte body:not(#_):not(#__) #infobox :is(#nalert .na,#remain){border-radius
 html:is(.dash,.twar,.tbp) body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:'Chakra Petch',ui-monospace,monospace!important}
 html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,Menlo,monospace!important}
 </style>
-<link rel="stylesheet" href="app.css?v=1126a">
+<link rel="stylesheet" href="app.css?v=1229b">
 <link rel="stylesheet" href="matte.css">
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
-<script src="app.js?v=1217b"></script>
-<script src="web-news.js?v=1229a"></script>
+<script src="app.js?v=1229b"></script>
+<script src="web-news.js?v=1229b"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
@@ -6076,6 +6076,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 #fxmv .mv-ios a{display:block;padding:12px;text-align:center;text-decoration:none;font-size:17px;font-weight:900;color:#0b0716;background:#ff2a6d;letter-spacing:.06em;box-shadow:0 0 16px -3px #ff2a6d}
 #fxmv .mv-ios a small{display:block;font-size:12px;font-weight:800;opacity:.85;letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){ #fxmv .mv-ios{animation:none} }
+#fxwbar.inpage{justify-content:center;flex-wrap:wrap;margin:14px 0 4px;padding:10px 12px;background:transparent;box-shadow:none;border:1px solid rgba(255,143,179,.35);color:#ffb3cb;font-size:13px;letter-spacing:0;text-align:center}
 @media (max-width:340px){ #fxwbar{font-size:11px;padding:4px 6px;gap:5px} #fxwbar u{font-size:10.5px;padding:0 5px} }
 @media (max-width:340px){ #fxmvbar{font-size:11px;padding:4px 6px;gap:5px} #fxmvbar u{font-size:10.5px;padding:0 5px} }
 </style>
@@ -6108,6 +6109,8 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
     }
     if(OLD){ var m=D.createElement('a'); m.id='fxmvbar'; m.href=NEW; m.innerHTML='12/10 起網站搬到新網址 <u>tpeboard.com ›</u>'; D.body.insertBefore(m,first); }
     var w=D.createElement('a'); w.id='fxwbar'; w.href=APP; w.innerHTML='Apple Watch 手錶版要在 App 裡訂閱 <u>App Store 下載 ›</u>';
+    /* 12/29 1.7.1：tpeboard.com 不再放最上面、也不跳視窗；改成班機清單下面的一行字，打開先看到班機 */
+    if(!OLD){ w.className='inpage'; var ou=D.getElementById('out'); if(ou&&ou.parentNode) ou.parentNode.insertBefore(w,ou.nextSibling); else D.body.appendChild(w); return; }
     D.body.insertBefore(w,OLD?D.getElementById('fxmvbar').nextSibling:first);
   }
 
@@ -6149,7 +6152,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
   function go(){
     bar();
     var seen=get(), force=/[?&]mv=1/.test(Q);                     /* 預覽：網址加 ?mv=1 一定跳 */
-    if(force || seen!==ymd) setTimeout(pop,2200);                  /* 等招牌、卡片進場跑完 */
+    if(force || (OLD && seen!==ymd)) setTimeout(pop,2200);                  /* 等招牌、卡片進場跑完 */
   }
   if(D.readyState==='complete') go(); else addEventListener('load',go);
 })();
@@ -6900,6 +6903,7 @@ setInterval(function(){try{paintCards()}catch(e){}},1500);
     '#v2pick .v2-en b{display:block;font-size:19px;color:#fff}#v2pick .v2-en small{display:block;font-size:14px;color:#9aa6b8;line-height:1.45}#v2pick .v2-en u{margin-left:auto;text-decoration:none;color:#00efd4;font-size:24px;font-weight:900}',
     '#v2pick h3{font-size:13.5px;color:#00efd4;letter-spacing:.08em;margin:20px 0 8px}',
     '#v2pick .v2-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#v2pick .v2-st div{background:#140f26;border:1px solid #2a3545;padding:9px 6px;text-align:center}#v2pick .v2-st b{display:block;font-size:23px;line-height:1.3;color:#fff}#v2pick .v2-st small{font-size:12.5px;color:#9aa6b8}',
+    '#v2pick .v2-nx{margin-top:8px}#v2pick .v2-nx button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0d1424;border:1px solid #2a3545;border-bottom:0;color:#e6edf5;font-size:15.5px}#v2pick .v2-nx button:last-child{border-bottom:1px solid #2a3545}#v2pick .v2-nx b{font-size:19px;color:#fff;min-width:54px}#v2pick .v2-nx span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#v2pick .v2-nx small{font-size:12.5px;color:#9aa7b8;white-space:nowrap}#v2pick .v2-nx small.v2-lt{color:#ffc53d;font-weight:800}#v2pick .v2-nx u{text-decoration:none;color:#5d6675}#v2pick .v2-nx button:focus-visible{outline:2px solid #00efd4;outline-offset:-2px}',
     '#v2pick .v2-lk a{display:flex;justify-content:space-between;padding:11px 14px;background:#0d1424;border:1px solid #2a3545;border-bottom:0;color:#e6edf5;text-decoration:none;font-size:15.5px}#v2pick .v2-lk a:last-child{border-bottom:1px solid #2a3545}#v2pick .v2-lk a u{text-decoration:none;color:#5d6675}',
     '#v2pick .v2-ft{margin-top:18px;font-size:12.5px;color:#6b7686;line-height:1.6}',
     /* 查到班機後 */
@@ -6996,7 +7000,7 @@ setInterval(function(){try{paintCards()}catch(e){}},1500);
       + '<form><input id="v2q" type="search" inputmode="text" enterkeyhint="search" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="例如 BR868" aria-label="輸入班號"><button type="submit">查詢</button></form>'
       + '<div class="v2-rc">' + (rc.length ? '最近查過' + rc.map(function (c) { return '<button type="button" data-a="q" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') : '共用班號也查得到，例如機票上寫 JL5113 也可以') + '</div>'
       + (msg ? '<div class="v2-msg">' + msg + '</div>' : '')
-      + '<h3>現在的桃園機場・接下來 1 小時</h3><div class="v2-st" id="v2st"></div>'
+      + '<h3>現在的桃園機場・接下來 1 小時</h3><div class="v2-st" id="v2st"></div><div class="v2-nx" id="v2nx"></div>'
       + '<h3>常用</h3><div class="v2-lk"><a href="https://tpeboard.com/pickup.html" target="_blank" rel="noopener">接機怎麼抓時間<u>›</u></a><a href="https://tpeboard.com/terminal.html" target="_blank" rel="noopener">第一、第二航廈怎麼往返<u>›</u></a><a href="https://tpeboard.com/parking.html" target="_blank" rel="noopener">機場停車怎麼停<u>›</u></a><a href="https://tpeboard.com/transport.html" target="_blank" rel="noopener">機場到台北怎麼走<u>›</u></a><a href="https://tpeboard.com/quarantine.html" target="_blank" rel="noopener">入境不能帶什麼食物<u>›</u></a></div>'
       + '<div class="v2-ft">個人開發的非官方工具，班機資料來自桃園國際機場公開資料。「人幾點出來」是用落地後約 20 分鐘估的，請以現場為準。</div>';
     stats();
@@ -7012,6 +7016,15 @@ setInterval(function(){try{paintCards()}catch(e){}},1500);
     });
     el.innerHTML = r.length ? '<div><b>' + cnt + ' 班</b><small>入境班機</small></div><div><b style="color:#ffc53d">' + late + ' 班</b><small>晚 15 分以上</small></div><div><b style="color:#ff7a95">' + can + ' 班</b><small>今天取消</small></div>'
       : '<div style="grid-column:1/-1"><small>班機資料讀取中…</small></div>';
+    /* 12/29 1.7.1：第一次打開就先看到班機：接下來要落地的 5 班，點一下看人幾點出來 */
+    var nx = $('v2nx'); if (!nx) return;
+    var seen = {}, up = r.map(function (f) { return { f: f, t: times(f), c: norm(codeOf(f)) }; }).filter(function (x) {
+      if (/取消|已到/.test(x.f.Memo || '') || isNaN(x.t.e) || x.t.e < n - 5 || x.t.e > n + 720 || seen[x.c]) return false; seen[x.c] = 1; return true;
+    }).sort(function (a, b) { return a.t.e - b.t.e; }).slice(0, 5);
+    nx.innerHTML = up.map(function (x) {
+      var d = x.t.e - x.t.o, g = String(x.f.Gate || '').trim();
+      return '<button type="button" data-a="q" data-c="' + esc(x.c) + '"><b>' + fmt(x.t.e) + '</b><span>' + esc(x.c) + '　' + esc(x.f.CityName || '') + '</span><small' + (d >= 15 ? ' class="v2-lt"' : '') + '>' + (d >= 15 ? '晚 ' + d + ' 分' : g ? esc(g) + ' 登機門' : '') + '</small><u>›</u></button>';
+    }).join('');
   }
   function search(q) {
     var k = norm(q);

@@ -193,3 +193,9 @@ body.tier-free #rwbar{display:block}
 /* 11/21：手錶版只限 App Store 訂閱，付費頁顯眼提醒 */
 .pw-watch{margin:10px 0;padding:10px 12px;border:2px solid #FFC53D;background:rgba(255,197,61,.12);color:#FFE3A1;border-radius:10px;font-size:14px;font-weight:800;line-height:1.5}
 .pw-watch b{color:#FFC53D}
+
+/* 12/29 1.7.1：第一次打開的一行設定提示 */
+#gline{display:flex;align-items:stretch;margin:4px 0 8px;border:1px solid rgba(0,239,212,.45)}
+#gline button{all:unset;box-sizing:border-box;cursor:pointer;color:#7ff3e6;font:800 14px/1.4 system-ui,"PingFang TC",sans-serif;min-height:42px;display:flex;align-items:center}
+#gline .gl-go{flex:1;padding:0 12px}
+#gline .gl-x{width:44px;justify-content:center;font-size:18px;opacity:.75}
