@@ -795,8 +795,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-29b';
-var PAGE_NUM='1.7.1';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-29c';
+var PAGE_NUM='1.7.2';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6457,7 +6457,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
 <script src="app.js?v=1229b"></script>
-<script src="web-news.js?v=1229b"></script>
+<script src="web-news.js?v=1229c"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
@@ -7260,6 +7260,14 @@ D.addEventListener('click',function(e){var r=e.target&&e.target.closest&&e.targe
  if(e.clientX<b.left-10||e.clientX>R||e.clientY<b.top-12||e.clientY>b.bottom+12)return;e.preventDefault();e.stopImmediatePropagation();var k=cardKey(r),a=pins(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);setPins(a);paintCards();toast(i<0?k+' 已釘選，固定在最上面':k+' 已取消釘選')},true);
 setInterval(function(){try{paintCards()}catch(e){}},1500);
 })();</script>
+<script>/* 12/29（1.7.2）：免費版按分類的「改名」、開關、全部打開／全部關閉原本完全沒反應（被免費版的鎖擋掉又沒提示），改成直接開訂閱頁 */
+(function(){var D=document;addEventListener('click',function(e){try{
+  if(!D.body.classList.contains('tier-free')||!e.target||!e.target.closest) return;
+  if(!e.target.closest('#ctl .rnb,#ctl #shopslot .chip,#ctl #sall,#ctl #snone')) return;
+  var p=D.getElementById('probtn'); if(!p) return;
+  e.preventDefault(); e.stopPropagation(); p.click();
+}catch(x){}},true);})();
+</script>
 <script>
 /* 12/29 1.7.0：接機查詢＋班機一班兩行（v2）
    疊在原本的看板上面：原本的功能、按鍵、訂閱規則都沒動，只改排版。
