@@ -19,7 +19,7 @@ var APP='https://apps.apple.com/tw/app/id6835178181';
 document.documentElement.classList.add('goapp');
 var css=document.createElement('style');css.textContent='html.goapp body>*{display:none!important}html.goapp body>#goapp{display:flex!important}html.goapp,html.goapp body{background:#05070c!important;overflow:hidden!important}#goapp{position:fixed;inset:0;z-index:2147483647;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;color:#e8edf3;font:16px/1.5 -apple-system,system-ui,sans-serif}#goapp img{width:96px;height:96px;border-radius:22px}#goapp b{font-size:22px}#goapp a{display:block;margin-top:6px;padding:14px 28px;border-radius:14px;background:#00efd4;color:#04201c;font-weight:900;font-size:18px;text-decoration:none}#goapp small{opacity:.6;font-size:13px}';
 document.head.appendChild(css);
-function show(){if(document.getElementById('goapp'))return;var d=document.createElement('div');d.id='goapp';d.innerHTML='<img src="img/icon-app-180.png" alt=""><b>桃機出入境看板</b><span>iPhone、iPad 請使用 App 版<br>（Apple Watch 手錶版也在 App 裡）</span><a href="'+APP+'">到 App Store 下載</a><small>已購買網頁版啟用碼的客人，請用付款完成信裡的連結開啟</small><p style="margin:10px 0 0;font-size:14px"><a style="all:unset;color:#7ff3e6;text-decoration:underline;cursor:pointer" href="/guides.html">接機與入境實用文章</a>　<a style="all:unset;color:#7ff3e6;text-decoration:underline;cursor:pointer" href="/about.html">關於／聯絡</a></p>';document.body.appendChild(d);}
+function show(){if(document.getElementById('goapp'))return;var d=document.createElement('div');d.id='goapp';d.innerHTML='<img src="img/icon-app2-180.png" alt=""><b>桃機出入境看板</b><span>iPhone、iPad 請使用 App 版<br>（Apple Watch 手錶版也在 App 裡）</span><a href="'+APP+'">到 App Store 下載</a><small>已購買網頁版啟用碼的客人，請用付款完成信裡的連結開啟</small><p style="margin:10px 0 0;font-size:14px"><a style="all:unset;color:#7ff3e6;text-decoration:underline;cursor:pointer" href="/guides.html">接機與入境實用文章</a>　<a style="all:unset;color:#7ff3e6;text-decoration:underline;cursor:pointer" href="/about.html">關於／聯絡</a></p>';document.body.appendChild(d);}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
 /* 12/22：不再自動跳去 App Store（Google 把「手機自動轉到別的網址」視為違規的隱藏式重新導向）；改成停在說明頁，由使用者自己按 */
 }catch(e){}})();</script>
@@ -27,8 +27,8 @@ if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
 <script src="app-shim.js"></script><script>try{var _c=localStorage.getItem('cth1');if(_c&&_c!=='0')document.documentElement.classList.add(_c);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="img/icon-app-192.png">
-<link rel="apple-touch-icon" href="img/icon-app-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-app2-192.png">
+<link rel="apple-touch-icon" href="img/icon-app2-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="桃機出入境看板">
 <meta property="og:title" content="桃機出入境看板｜出境班機">

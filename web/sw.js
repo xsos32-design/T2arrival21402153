@@ -7,7 +7,7 @@ self.addEventListener('push', function (e) {
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: '桃機出入境看板', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || '桃機出入境看板', {
     body: d.body || '', tag: d.tag || 'flight', renotify: true,
-    icon: 'img/icon-app-192.png', badge: 'img/icon-app-192.png', data: { url: d.url || './' }
+    icon: 'img/icon-app2-192.png', badge: 'img/icon-app2-192.png', data: { url: d.url || './' }
   }));
 });
 self.addEventListener('notificationclick', function (e) {
