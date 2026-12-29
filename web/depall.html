@@ -780,8 +780,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-29e';
-var PAGE_NUM='1.7.4';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-29f';
+var PAGE_NUM='1.7.5';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6020,7 +6020,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
 <script src="app.js?v=1229b"></script>
-<script src="web-news.js?v=1229e"></script>
+<script src="web-news.js?v=1229f"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
@@ -6846,6 +6846,8 @@ html body:not(#_):not(#_k) #ctl #shopslot>.chip.shop>.clb{flex:none;margin-right
 html body:not(#_):not(#_k) #ctl #shopslot>.chip.shop>.rnin{flex:1 1 0;min-width:0;width:auto}
 #ctl #shopslot>.chip.shop:has(.rnin)>.rnb,#ctl #shopslot>.chip.shop:has(.rnin)>.clb{display:none}
 #colbox .cr.crflash{outline:2px solid #ffc53d;outline-offset:4px;border-radius:8px}
+/* 12/29（1.7.5）：每一組都有「改名稱／改顏色／負責登機門」了，下面那顆「登機門／顏色」重複，藏起來（元素留著，上面三顆靠它開視窗） */
+html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
 </style>
 <script>/* 12/29（1.7.2）：免費版按分類的「改名」、開關、全部打開／全部關閉原本完全沒反應（被免費版的鎖擋掉又沒提示），改成直接開訂閱頁 */
 (function(){var D=document;addEventListener('click',function(e){try{
