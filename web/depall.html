@@ -780,8 +780,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-29d';
-var PAGE_NUM='1.7.3';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-29e';
+var PAGE_NUM='1.7.4';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6020,7 +6020,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
 <script src="app.js?v=1229b"></script>
-<script src="web-news.js?v=1229d"></script>
+<script src="web-news.js?v=1229e"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
@@ -6713,7 +6713,7 @@ html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-co
     for(var id in NM){ var el=D.getElementById(id); if(el&&el.textContent.trim()!==NM[id]&&!el.querySelector('input,select')) el.textContent=NM[id]; }
     /* 4. 分類直接改名；12/29（1.7.3）：最上面寫明可以改，每一組下面直接列出負責的登機門，點一下就進去改 */
     var slot0=D.getElementById('shopslot');
-    if(slot0&&!D.getElementById('cathint')){ var hi=D.createElement('span'); hi.id='cathint'; hi.innerHTML='每一組的<b>名稱</b>和<b>負責的登機門</b>都可以自己改'; slot0.parentNode.insertBefore(hi,slot0); }
+    if(slot0&&!D.getElementById('cathint')){ var hi=D.createElement('span'); hi.id='cathint'; hi.innerHTML='每一組的<b>名稱</b>、<b>負責的登機門</b>、<b>顏色</b>都可以自己改'; slot0.parentNode.insertBefore(hi,slot0); }
     [].forEach.call(D.querySelectorAll('#shopslot .chip.shop'),function(ch){
       if(ch.querySelector('.rnb')||!ch.querySelector('.lb')) return;
       (function(){ var gi=+ch.dataset.i, c=(window.CATS||[])[gi]||{}, tm=c.term==='1'?'一航':c.term==='2'?'二航':'', sp=String(c.spec||'').split(/[,，、]\s*/).filter(Boolean).join('、');
@@ -6721,7 +6721,12 @@ html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-co
         gb.querySelector('b').textContent=sp?((tm?tm+' ':'')+sp):((tm||'不分航廈')+'其餘全部');
         gb.onclick=function(e){ e.stopPropagation(); var t=D.getElementById('tdcatset'); if(!t) return; t.click();
           setTimeout(function(){ var x=D.querySelectorAll('#catbox .cspec')[gi]; if(x){ try{ x.scrollIntoView({block:'center'}); x.focus(); }catch(err){} } },150); };
-        ch.appendChild(gb); })();
+        ch.appendChild(gb);
+        /* 12/29（1.7.4）：顏色也寫明可以改 */
+        var cb=D.createElement('span'); cb.className='clb'; cb.setAttribute('role','button'); cb.textContent='改顏色';
+        cb.onclick=function(e){ e.stopPropagation(); var t=D.getElementById('tdcatset'); if(!t) return; t.click();
+          setTimeout(function(){ var x=D.querySelector('#colbox .cr[data-i="'+gi+'"]'); if(x){ try{ x.scrollIntoView({block:'center'}); x.classList.add('crflash'); setTimeout(function(){ x.classList.remove('crflash'); },2200); }catch(err){} } },150); };
+        ch.__clb=cb; })();
       var rb=D.createElement('span'); rb.className='rnb'; rb.textContent='改名稱';
       rb.onclick=function(e){ e.stopPropagation(); var i=+ch.dataset.i, lb=ch.querySelector('.lb'); if(!lb) return;
         var inp=D.createElement('input'); inp.className='rnin'; inp.value=lb.textContent; inp.maxLength=12;
@@ -6729,7 +6734,7 @@ html body:not(#_):not(#_s1) #ctl #tmrow2 .chip{display:flex!important;justify-co
         var done=function(){ var v=inp.value.trim(); if(v&&window.CATS&&CATS[i]){ CATS[i].name=v; try{ catsSave(); }catch(err){} } location.reload(); };
         inp.onkeydown=function(ev){ if(ev.key==='Enter') done(); };
         inp.onblur=done; lb.replaceWith(inp); inp.focus(); inp.select(); };
-      ch.appendChild(rb); });
+      ch.appendChild(rb); if(ch.__clb) ch.appendChild(ch.__clb); });
     return true;
   }
   var w=setInterval(function(){ if(setup()) { clearInterval(w); } },300);
@@ -6835,6 +6840,12 @@ html body:not(#_):not(#_k) #ctl #shopslot>.chip.shop>.gsub>u{flex:none!important
 html body:not(#_):not(#_k) #ctl #cathint{flex:0 0 100%;display:block;box-sizing:border-box;margin:0 0 8px;padding:7px 10px;border-radius:8px;background:rgba(255,197,61,.1);border-left:3px solid #ffc53d;font-size:13.5px;line-height:1.5;color:#ffd77a;font-weight:700;letter-spacing:0;text-shadow:none;text-align:left}
 #ctl #cathint b{color:#fff;font-weight:800}
 body.tier-free #ctl #cathint::after{content:"（訂閱功能）";color:#9aa3ae;font-weight:600}
+html body:not(#_):not(#_k) #ctl #shopslot>.chip.shop>.lb{flex:1 1 0!important;min-width:0!important;overflow-wrap:anywhere}
+html body:not(#_):not(#_k) #ctl #shopslot>.chip.shop>.rnb{margin-right:6px;padding:4px 8px;font-size:12.5px}
+html body:not(#_):not(#_k) #ctl #shopslot>.chip.shop>.clb{flex:none;margin-right:12px;cursor:pointer;padding:4px 8px;border-radius:6px;font-size:12.5px;line-height:1.3;font-weight:800;color:#ffc53d;border:1px solid #b58a1c;background:rgba(255,197,61,.08);white-space:nowrap;text-shadow:none;letter-spacing:0}
+html body:not(#_):not(#_k) #ctl #shopslot>.chip.shop>.rnin{flex:1 1 0;min-width:0;width:auto}
+#ctl #shopslot>.chip.shop:has(.rnin)>.rnb,#ctl #shopslot>.chip.shop:has(.rnin)>.clb{display:none}
+#colbox .cr.crflash{outline:2px solid #ffc53d;outline-offset:4px;border-radius:8px}
 </style>
 <script>/* 12/29（1.7.2）：免費版按分類的「改名」、開關、全部打開／全部關閉原本完全沒反應（被免費版的鎖擋掉又沒提示），改成直接開訂閱頁 */
 (function(){var D=document;addEventListener('click',function(e){try{
