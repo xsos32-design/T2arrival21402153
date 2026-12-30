@@ -780,8 +780,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-29f';
-var PAGE_NUM='1.7.5';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2026-12-30a';
+var PAGE_NUM='1.7.6';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -6020,7 +6020,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
 <script src="app.js?v=1229b"></script>
-<script src="web-news.js?v=1229f"></script>
+<script src="web-news.js?v=1230a"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
@@ -6901,8 +6901,10 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
     Q + ' .c-gate .gn{font-size:20px!important;line-height:1.2!important;padding:1px 7px!important;min-width:46px!important;text-align:center!important}',
     Q + ' .c-gate .t3tag{font-size:10px!important;line-height:1.35!important;padding:0 4px!important;margin:0!important}',
     Q + ' .c-gate .ac{display:none!important}',
-    Q + ' .c-city{grid-area:city!important;display:flex!important;font-size:12.5px!important;gap:6px!important;min-width:0!important;align-items:center!important;flex-wrap:nowrap!important;overflow:hidden!important;margin:0!important}',
-    Q + ' .c-city .cn{font-size:13.5px!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;flex:0 1 auto!important}',
+    /* 12/30（1.7.6）：有「日籍約35」這種國籍標籤時，手機寬度放不下，城市名被擠到完全看不見。改成城市名一定完整顯示，放不下的標籤自動換到下一行 */
+    Q + ' .c-city{grid-area:city!important;display:flex!important;font-size:12.5px!important;gap:3px 6px!important;min-width:0!important;align-items:center!important;flex-wrap:wrap!important;overflow:hidden!important;margin:0!important}',
+    Q + ' .c-city .cn{font-size:13.5px!important;white-space:nowrap!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;flex:0 0 auto!important}',
+    Q + ' .c-city .nat{font-size:11.5px!important;padding:0 5px!important;line-height:1.6!important;margin:0!important;white-space:nowrap!important;flex:0 0 auto!important}',
     Q + ' .c-city .px{font-size:13px!important;white-space:nowrap!important;flex:0 0 auto!important}',
     Q + ' .c-city .bvout{font-size:11px!important;padding:0 6px!important;line-height:1.6!important;white-space:nowrap!important;flex:0 0 auto!important;margin:0!important}',
     Q + ' .c-st{grid-area:st!important;justify-self:end!important;margin:0!important;gap:4px!important;align-items:center!important;flex-wrap:nowrap!important}',
@@ -6911,6 +6913,7 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
     Q + ' .c-st .tapmore b{font-size:13px!important;margin:0!important}',
     '@media (min-width:430px){' + Q + ' .c-st .tapmore{font-size:11.5px!important}}',
     '@media (max-width:384px){' + Q + ' .c-shop .tag{font-size:12px!important;max-width:4.6em!important;padding:2px 4px!important}' + Q + ' .c-shop .bvstar em{font-size:10px!important}' + Q + ' .c-shop{gap:3px!important}' + Q + ' .c-fno b{font-size:17px!important}}',
+    '@media (max-width:372px){' + Q + ' .c-shop .bvstar em{display:none!important}}',   /* 12/30：很窄的手機（360）星星旁的「釘選」兩個字會蓋到國別，收起來只留 ★ */
     Q + ' .rdr{grid-column:1/-1!important;margin:3px 0 0!important;padding:3px 8px!important;min-height:0!important}',
     Q + ' .dt{grid-column:1/-1!important}',
     Q + ' .fxstamp{font-size:13px!important;padding:1px 8px!important;letter-spacing:.12em!important;right:104px!important;top:72%!important}',
