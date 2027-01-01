@@ -692,7 +692,7 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
 <svg class="sprite" viewBox="0 0 24 24" aria-hidden="true"><defs><g id="i-land"><path d="M2 21h4.5"/><path d="M9.75 21h4.5"/><path d="M17.5 21h4.5"/><path d="M4 6.5 6.8 5.8 10.4 11.4 19.5 9 20.2 12.6 7.4 16 3.6 11.4Z"/></g><g id="i-timer"><path d="M9.5 2.5h5"/><path d="M12 2.5v3.5"/><path d="M9.9 6 14.1 6 18 9.9v4.2L14.1 18H9.9L6 14.1V9.9Z"/><path d="M12 13.8V9.5"/><rect fill="currentColor" stroke="none" x="11" y="13" width="2" height="2"/></g><g id="i-refresh"><path d="M20.5 12A8.5 8.5 0 1 1 16.6 4.8"/><path d="M21.5 3.5V10H15Z"/></g><g id="i-cal"><path d="M3 5h13.6L21 9.4V21H3Z"/><path d="M3 10.5h18"/><path d="M8 2.5v4"/><path d="M15.5 2.5v4"/><rect fill="currentColor" stroke="none" x="6" y="13.5" width="4" height="4"/></g><g id="i-hide"><path d="M2 12 6 7h12l4 5-4 5H6Z"/><rect fill="currentColor" stroke="none" x="10" y="10" width="4" height="4"/><path d="M3 3 21 21"/></g><g id="i-show"><path d="M2 12 6 7h12l4 5-4 5H6Z"/><rect fill="currentColor" stroke="none" x="10" y="10" width="4" height="4"/></g><g id="i-clock"><path d="M9.2 3h5.6L20 7.2v9.6L14.8 21H9.2L4 16.8V7.2Z"/><path d="M12 4.5v2"/><path d="M19 12h-2"/><path d="M12 19.5v-2"/><path d="M5 12h2"/><path d="M12 7.5V12h4"/></g><g id="i-cog"><path d="M3 6h7"/><path d="M15 6h6"/><rect fill="currentColor" stroke="none" x="10.5" y="3.5" width="3.5" height="5"/><path d="M3 12h4"/><path d="M12 12h9"/><rect fill="currentColor" stroke="none" x="7.5" y="9.5" width="3.5" height="5"/><path d="M3 18h9"/><path d="M17 18h4"/><rect fill="currentColor" stroke="none" x="12.5" y="15.5" width="3.5" height="5"/></g><g id="i-undo"><path d="M8.5 4.5 4 9l4.5 4.5"/><path d="M4 9h11l4 4v3l-4 3H8.5"/></g><g id="i-up"><path d="M4 3h16"/><path d="M12 21V7"/><path d="M5.5 13.5 12 7l6.5 6.5"/></g><g id="i-alert"><path d="M10.6 3.3h2.8L22.4 20H1.6Z"/><path d="M12 9.5v4.5"/><rect fill="currentColor" stroke="none" x="11" y="16" width="2" height="2"/></g><g id="i-users"><path d="M2.5 5.5h2.8L6.5 6.7v2.8H2.5Z"/><path d="M9.9 4h3.2l1.2 1.2v3.3H9.9Z"/><path d="M17.5 5.5h2.8l1.2 1.2v2.8h-4Z"/><path d="M1 20.5v-2l2-3.5h3"/><path d="M7 20.5v-2.5l2-3.5h6l2 3.5v2.5"/><path d="M23 20.5v-2l-2-3.5h-3"/></g><g id="i-unlock"><path d="M3.5 10h13.6L20.5 13v8h-17Z"/><path d="M12 10V5.5h9.5"/><rect fill="currentColor" stroke="none" x="11" y="13.8" width="2" height="4"/></g><g id="i-lock"><path d="M3.5 10h13.6L20.5 13v8h-17Z"/><path d="M7 10V5.5h10V10"/><rect fill="currentColor" stroke="none" x="11" y="13.8" width="2" height="4"/></g><g id="i-copy"><path d="M9 8.5h8.6L21 11.9V21H9Z"/><path d="M5.5 15.5H3V3h9.6L15 5.4"/></g><g id="i-check"><path d="M3.5 12.5 9 18 20.5 6.5"/></g><g id="i-box"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7Z"/><path d="M3 7l9 4.5L21 7"/><path d="M12 11.5v10"/></g><g id="i-signal"><path d="M3.5 20.5V17"/><path d="M9 20.5v-7"/><path d="M14.5 20.5V9"/><rect fill="currentColor" stroke="none" x="19" y="4" width="2.5" height="16.5"/></g></defs></svg>
 <div id="fab">
   <button class="fabb" id="fTop" title="回到最上面"><svg class="ic" viewBox="0 0 24 24"><use href="#i-up"/></svg> 置頂</button>
-  <button class="fabb" id="fNow"><svg class="ic" viewBox="0 0 24 24"><use href="#i-timer"/></svg> 6小時</button>
+  <button class="fabb" id="fNow" aria-label="切換：現在起 24 小時或 6 小時"><span class="sgm" data-h="24">24小時</span><span class="sgm" data-h="6">6小時</span></button>
   <button class="fabb" id="fGo"><svg class="ic" viewBox="0 0 24 24"><use href="#i-refresh"/></svg> 更新</button>
 </div>
 <div class="mk">
@@ -796,8 +796,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2027-01-01c';
-var PAGE_NUM='1.7.8';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2027-01-01d';
+var PAGE_NUM='1.7.9';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -1562,8 +1562,8 @@ function setNow6(on,h){
   var a24=document.getElementById('now24'); if(a24) a24.className=(on&&!window.__FREE3&&NOWH===24)?'chip act':'chip';
   document.getElementById('now6').className=on?'chip act':'chip';
   var fn=document.getElementById('fNow');
-  if(fn){ var six=on&&!window.__FREE3&&NOWH===6; fn.className=(on&&(six||window.__FREE3))?'fabb on':'fabb';
-    var fl=six?' 24小時':' 6小時'; if(fn.__l!==fl){ fn.__l=fl; fn.innerHTML=IC('timer')+fl; fn.setAttribute('aria-label',six?'回到現在起 24 小時':'只看現在起 6 小時'); } }
+  if(fn){ fn.className=(on&&window.__FREE3)?'fabb on':'fabb';
+    [].forEach.call(fn.querySelectorAll('.sgm'),function(s){ var me=on&&!window.__FREE3&&+s.getAttribute('data-h')===NOWH; s.className=me?'sgm on':'sgm'; s.setAttribute('aria-current',me?'true':'false'); }); }
   paintWin();
 }
 /* 現在起 6 小時：今天 now→now+6h；跨日就連隔日一起抓，清單中插日期分隔列 */
@@ -1931,8 +1931,11 @@ document.getElementById('now24').addEventListener('click',function(){ setNow6(tr
 document.getElementById('fTop').addEventListener('click',function(){
   try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
 });
-document.getElementById('fNow').addEventListener('click',function(){
-  setNow6(true,(now6Mode&&NOWH===6)?24:6); runNow6();   /* 正在看 6 小時再按一次＝回到 24 小時 */
+document.getElementById('fNow').addEventListener('click',function(e){
+  /* 1.7.9：並排切換鈕，正在看的那邊亮；點哪邊就看哪邊，點在正在看的那邊＝換到另一邊 */
+  var sg=e.target&&e.target.closest?e.target.closest('.sgm'):null, h=sg?+sg.getAttribute('data-h'):0;
+  if(!h||(now6Mode&&!window.CUST&&NOWH===h)) h=(now6Mode&&NOWH===24)?6:24;
+  setNow6(true,h); runNow6();
   try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
 });
 document.getElementById('fGo').addEventListener('click',function(){
@@ -6498,7 +6501,7 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
 <script src="app.js?v=0101a"></script>
-<script src="web-news.js?v=0101b"></script>
+<script src="web-news.js?v=0101d"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
@@ -7695,5 +7698,19 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
 })();
 
 </script>
+<style id="segcss">/* 1.7.9：下面中間那顆改成 24小時｜6小時 並排切換 */
+html body:not(#_):not(#_q1):not(#_q2) #fab #fNow{flex:1.55 1 0!important;padding:5px!important;gap:5px!important;display:flex!important;align-items:stretch!important;justify-content:center!important}
+#fNow .sgm{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:15px;font-weight:900;letter-spacing:0;line-height:1;border:1.5px solid rgba(255,255,255,.28);color:#c9d6e6;background:rgba(255,255,255,.06);text-shadow:none;pointer-events:auto;border-radius:3px}
+#fNow .sgm.on{background:#00efd4;border-color:#00efd4;color:#04201c;box-shadow:0 0 12px rgba(0,239,212,.55)}
+html:is(.twar,.wst) #fNow .sgm.on{background:#ffb43b;border-color:#ffb43b;color:#1c1000;box-shadow:none}
+html.tgr #fNow .sgm.on{background:#33ff66;border-color:#33ff66;color:#001a06;box-shadow:none}
+html.tbp #fNow .sgm.on{background:#fff;border-color:#fff;color:#0b2d60;box-shadow:none}
+html:is(.tmin,.matte) #fNow .sgm.on{background:#e8ecf2;border-color:#e8ecf2;color:#111;box-shadow:none}
+html.matte #fNow .sgm{border-radius:9px;border-width:1px}
+html.tpx #fNow .sgm{border-radius:0}html.tpx #fNow .sgm.on{background:#ffe14d;border-color:#ffe14d;color:#1a0f45;box-shadow:none}
+@media (min-width:821px){html body:not(#_):not(#_q1):not(#_q2) #fab #fNow{flex:none!important;min-width:170px!important;min-height:48px!important}}
+@media (max-width:372px){#fNow .sgm{font-size:13.5px}}
+body.tier-free #fNow .sgm{display:none}
+</style>
 </body>
 </html>
