@@ -246,13 +246,13 @@
       } else {
         try { W.FOLD_OPEN = false; } catch (e) {}
         if (ls('hidePro') === '1') { ls('hidePro', null); if (!W.hideDone) clickQuiet(D.getElementById('hide')); }   // 12/7：隱藏已抵達預設開啟
-        if (ls('free3') === '1') { ls('free3', null); if (W.now6Mode) { var allc = D.querySelector('#ctl .chip[data-t="00:00"][data-e="23:59"]'); if (allc) { clickQuiet(allc); return; } } }   // 12/7：免費→訂閱／試用，換成整天
+        if (ls('free3') === '1') { ls('free3', null); if (W.setNow6) W.setNow6(true, 24); }   // 2027/1/1（1.7.7）：免費→訂閱／試用，換成現在起 24 小時
         if (W.now6Mode && W.runNow6) W.runNow6(); else if (W.render) W.render();
       }
     } catch (e) {}
   }
   // 免費版：點班機卡片不展開；保險起見也擋住被藏起來的訂閱功能
-  var LOCKED = '#now6,#hide,#fNow,#cpgo,#fsearch,#cpM,#cpMset,#slotset,#tdsty,.throw .chip,.rdr,#dock button[data-k="radar"],#rmap,.chip[data-t],#custchip,#dTom,#shopslot .chip,#sall,#snone,#out .r,[data-cp]';
+  var LOCKED = '#now6,#now24,#hide,#fNow,#cpgo,#fsearch,#cpM,#cpMset,#slotset,#tdsty,.throw .chip,.rdr,#dock button[data-k="radar"],#rmap,.chip[data-t],#custchip,#dTom,#shopslot .chip,#sall,#snone,#out .r,[data-cp]';
   D.addEventListener('click', function (e) {
     if (pro || bypass || !e.target.closest) return;
     if (e.target.closest('#paywall,#probtn,#fsmenu,#bigbtn')) return;
@@ -295,7 +295,7 @@
     ['分類名稱、登機門自己設', '照你的工作區域分組'], ['分類顏色自己選', '卡片、登機門、標籤一起變色'],
     ['群組回報一鍵複製', '幾點後的班機整理好，直接貼 LINE'], ['Apple Watch 手錶版', '抬手就知道下一班', WEB ? 'iPhone App 訂閱限定' : '只限訂閱']];
   var MORE = (WEB ? '' : '完全沒有廣告、') + '時段隨意切換（整天、自訂、明天）、門改延誤取消提醒、隱藏已抵達、搜尋班號或城市、10 種外觀樣式、班機抵達通知、開會時間自動排。';
-  var FEATURES = [(WEB ? 'Apple Watch 手錶版（iPhone App 訂閱限定，網頁啟用碼不含）' : 'Apple Watch 手錶版（只限訂閱）'), '時段隨意切換：整天、自訂、明天、現在 6 小時', '狀態顏色、快到班機標示', '點卡片看機型、共用班號',
+  var FEATURES = [(WEB ? 'Apple Watch 手錶版（iPhone App 訂閱限定，網頁啟用碼不含）' : 'Apple Watch 手錶版（只限訂閱）'), '時段隨意切換：現在起 24 小時、6 小時、整天、自訂、明天', '狀態顏色、快到班機標示', '點卡片看機型、共用班號',
     '每班預估入境人數、國籍人數', '下一班落地、接下來 1 小時、空檔與門改提醒', '人潮提示、班距空檔虛線',
     '隱藏已抵達、搜尋班號或城市', '回報文字一鍵複製', '分類名稱、顏色、登機門自己改（設定 › 分類設定），不限組數', '班機抵達通知（iPhone 內建通知；網頁允許通知後也會跳）'];
   function openPaywall() {
@@ -509,10 +509,12 @@
       t: m ? (('0' + m[1]).slice(-2) + ':' + m[2]) : '',
       g: ((row.querySelector('.c-gate .gn') || {}).textContent || '').trim(),
       c: ((row.querySelector('.c-city .cn') || {}).textContent || '').trim(),
-      done: row.classList.contains('done') };
+      done: row.classList.contains('done'), at: m ? atOf(m, row.getAttribute('data-d')) : 0 };
   }
+  function near(a, b) { return Math.abs((a || 0) - (b || 0)) < 14 * 3600e3; }   /* 同班號差 14 小時以上＝不同天的班 */
   function anDay() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  function atOf(m) { var at = new Date(); at.setHours(+m[1], +m[2], 0, 0); if (at.getTime() < Date.now() - 6 * 3600e3) at.setDate(at.getDate() + 1); return at.getTime(); }
+  function atOf(m, d) { var p = /^(\d{4})\/(\d\d)\/(\d\d)$/.exec(d || ''); if (p) return new Date(+p[1], +p[2] - 1, +p[3], +m[1], +m[2], 0, 0).getTime();
+    var at = new Date(); at.setHours(+m[1], +m[2], 0, 0); if (at.getTime() < Date.now() - 6 * 3600e3) at.setDate(at.getDate() + 1); return at.getTime(); }
   var WORD = DEP ? '起飛' : '抵達';
   function anToast(title, body) {
     var t = D.createElement('div'); t.className = 'app-tip'; t.setAttribute('role', 'status');
@@ -591,18 +593,18 @@
   /* 每 20 秒＋每次畫面更新：看關注的班機是不是已經抵達、預計時間有沒有變 */
   function anCheck() {
     var l = anList(), ch = false, rows = {}, now = Date.now();
-    [].forEach.call(D.querySelectorAll('#out .r:not(.head)'), function (row) { var x = rowInfo(row); if (x.f) rows[(DEP ? 'D' : 'A') + x.f] = x; });
+    [].forEach.call(D.querySelectorAll('#out .r:not(.head)'), function (row) { var x = rowInfo(row); if (!x.f) return; var k0 = (DEP ? 'D' : 'A') + x.f; (rows[k0] = rows[k0] || []).push(x); });
     for (var k in l) {
       var r = l[k]; if (!r || typeof r !== 'object') { delete l[k]; ch = true; continue; }
       if (r.dep !== DEP) continue;
-      var x = rows[(DEP ? 'D' : 'A') + r.f];
+      var x = (rows[(DEP ? 'D' : 'A') + r.f] || []).filter(function (y) { return near(y.at, r.at); })[0];
       if (x && x.done && !r.sent) {   // 已經標「抵達／已起飛」→ 馬上通知，取消預計那則
         anCancel(r.id);
         /* 11/22：伺服器已經登記（r.srv）就由伺服器推播，App 這邊不再補一則，免得打開 App 又跳一次 */
         if (!r.srv) anFire(r.id + 1, r.f + ' 已' + WORD, anBody(x, x.t ? '實際 ' + x.t : ''));
         r.sent = 1; ch = true;
       } else if (x && !x.done && !r.sent && x.m && x.t !== r.t) {   // 預計時間改了 → 重排
-        r.t = x.t; r.at = atOf(x.m); r.g = x.g || r.g; anPlan(r); srvWatch(r); ch = true;
+        r.t = x.t; r.at = x.at; r.g = x.g || r.g; anPlan(r); srvWatch(r); ch = true;
       } else if (!r.sent && !NATIVE && now >= r.at + 5 * 60e3 && !r.soft) {   // 網頁：過了預計時間還沒標抵達，先提醒一次
         anFire(r.id, r.f + ' 預計已' + WORD, anBody(r, '預計 ' + r.t)); r.soft = 1; ch = true;
       }
@@ -616,7 +618,7 @@
   function paintAnBtns() {
     var l = anList();
     [].forEach.call(D.querySelectorAll('button.anbtn'), function (b) {
-      var on = !!l[b.getAttribute('data-key')];
+      var w = l[b.getAttribute('data-key')], on = !!w && near(w.at, +b.getAttribute('data-at'));
       b.className = 'remind anbtn' + (on ? ' on' : '');
       b.textContent = on ? '✓ ' + WORD + '時會通知你（再按取消）' : WORD + '時通知我';
     });
@@ -626,7 +628,7 @@
     [].forEach.call(dt.querySelectorAll('.remind,.remind2'), function (x) { x.remove(); });   // 舊的「前 15 分鐘提醒」按鍵拿掉
     var x = rowInfo(row); if (!x.f || !x.m) return;
     var key = (DEP ? 'D' : 'A') + x.f;
-    var b = D.createElement('button'); b.type = 'button'; b.className = 'remind anbtn'; b.setAttribute('data-key', key);
+    var b = D.createElement('button'); b.type = 'button'; b.className = 'remind anbtn'; b.setAttribute('data-key', key); b.setAttribute('data-at', x.at);
     if (!pro) {   // 免費版：按了開訂閱頁
       b.className = 'remind anbtn'; b.textContent = WORD + '時通知我（訂閱完整版）';
       b.onclick = function (e) { e.stopPropagation(); try { openPaywall(); } catch (_) {} };
@@ -634,13 +636,20 @@
     }
     b.onclick = function (e) {
       e.stopPropagation(); var l = anList();
-      if (l[key]) { anCancel(l[key].id); srvUnwatch(l[key]); delete l[key]; anSave(l); paintAnBtns(); return; }
-      if (x.done) { b.textContent = '這班已經' + WORD + '了'; return; }
-      var r = { id: anId(key + Date.now()), f: x.f, t: x.t, at: atOf(x.m), g: x.g, c: x.c, dep: DEP, day: anDay() };
-      function ok() { l[key] = r; anSave(l); anPlan(r); srvWatch(r); paintAnBtns(); }
+      anToggle(x, function (msg) { if (msg) b.textContent = msg; });
+    };
+    dt.insertBefore(b, dt.querySelector('.x') || null); paintAnBtns();
+  }
+  /* 1.7.7：設定／取消一班的抵達通知。看板卡片和「接機查詢」共用，那班不在畫面上也能設 */
+  function anToggle(x, done) {
+      var key = (DEP ? 'D' : 'A') + x.f, l = anList(), cb = done || function () {};
+      if (l[key]) { var same = near(l[key].at, x.at); anCancel(l[key].id); if (same) { srvUnwatch(l[key]); delete l[key]; anSave(l); paintAnBtns(); cb(''); return; } }
+      if (x.done) { cb('這班已經' + WORD + '了'); return; }
+      var r = { id: anId(key + Date.now()), f: x.f, t: x.t, at: x.at, g: x.g, c: x.c, dep: DEP, day: anDay() };
+      function ok() { l[key] = r; anSave(l); anPlan(r); srvWatch(r); paintAnBtns(); cb(''); }
       if (NATIVE && LN) {
         LN.requestPermissions().then(function (p) { if (p && p.display && p.display !== 'granted') throw new Error('denied'); ok(); })
-          ['catch'](function () { b.textContent = '請到 iPhone「設定 › 通知」允許本 App 通知'; });
+          ['catch'](function () { cb('請到 iPhone「設定 › 通知」允許本 App 通知'); });
       } else {
         ok();
         try {
@@ -648,9 +657,8 @@
           else if (!W.Notification || Notification.permission === 'denied') anToast('已設定（只會在看板上提示）', '這個瀏覽器沒開通知權限；iPhone 請先把網頁「加入主畫面」再允許通知。');
         } catch (_) {}
       }
-    };
-    dt.insertBefore(b, dt.querySelector('.x') || null); paintAnBtns();
   }
+  W.__an = { on: function (x) { var w = anList()[(DEP ? 'D' : 'A') + x.f]; return !!w && near(w.at, x.at); }, toggle: anToggle };
   D.addEventListener('click', function (e) {
     var r = e.target.closest && e.target.closest('#out .r'); if (!r) return;
     setTimeout(function () { addRemind(r); anCheck(); }, 60);

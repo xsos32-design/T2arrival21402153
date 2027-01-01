@@ -702,6 +702,7 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
     <button id="go"><svg class="ic" viewBox="0 0 24 24"><use href="#i-refresh"/></svg> 更新班機</button>
 
     <div class="chips">
+      <span class="chip" id="now24">現在起 24 小時</span>
       <span class="chip" data-t="00:00" data-e="05:59">00–06</span>
       <span class="chip" data-t="06:00" data-e="11:59">06–12</span>
       <span class="chip" data-t="12:00" data-e="17:59">12–18</span>
@@ -780,8 +781,8 @@ html body:has(#setupg,#tourg,#paywall) #fxnews{display:none!important}
    手機把 HTML 存起來重複用，改版後常常還看到舊畫面。
    這裡開頁時讀一個 40 bytes 的 ver.json，對不上就換帶版本號的網址重載一次。
    一次工作階段只做一次，不會反覆重整。 */
-var PAGE_V='2026-12-30a';
-var PAGE_NUM='1.7.6';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
+var PAGE_V='2027-01-01a';
+var PAGE_NUM='1.7.7';   /* 12/12：所有版本統一用這個號碼（網頁每改一次加一號，App 打包時用當下這個號碼）；PAGE_V 只給自動換新版用 */
 (function(){
   /* 12/6：網頁開著也會檢查新版：打開時、每 15 分鐘、切回畫面時各讀一次 ver.json（40 bytes）。
      版本不同就換帶版本號的網址重載；同一個新版本只重載一次（網址參數＋sessionStorage 兩道保險，絕不會無限重整） */
@@ -1289,7 +1290,7 @@ function render(){
       } else {
         big=sch; tcls='t-plan'; sub='表定';
       }
-      var eta=mins(big)-nowM;
+      var eta=mins(big)-nowM+1440*(f._day||0);
       var cls=st.done?'done':((eta>=0&&eta<=45)?'soon':'');
       var tg=x.shop?tagOf(x.shop):{txt:'待定',cls:'tt2'};
       var tags='<span class="tag '+tg.cls+'">'+tg.txt+'</span>';
@@ -1297,7 +1298,7 @@ function render(){
       var tm='';
       var shopCls=x.shop==='c0'?' r40':(x.shop==='c1'?' r53':'');
       /* 待定班機（無門）不上色 */
-      return lead+'<div class="r '+cls+shopCls+'">'
+      return lead+'<div class="r '+cls+shopCls+'" data-d="'+String(effDate(f)).slice(0,10).replace(/-/g,'/')+'" data-n="'+(f._day||0)+'">'
         + '<div class="c-time"><b class="'+tcls+'">'+big+'</b>'+'<i>'+sub+'</i></div>'
         + '<div class="c-fno"><b>'+esc(fno4(main))+'</b>'
           + flagCell(f)
@@ -1440,7 +1441,10 @@ function getFlightsRaw(date){
   });
 }
 
-var now6Mode=false;
+/* 2027/1/1（1.7.7）：預設改成「現在起 24 小時」，每次更新都從那一刻重新算；NOWH＝目前看幾小時（24 或 6），免費版固定 3 小時 */
+var now6Mode=false, NOWH=24;
+function nowSpan(){ return window.__FREE3?180:NOWH*60; }
+function nowLab(){ return window.__FREE3?'現在起 3 小時':'現在起 '+NOWH+' 小時'; }
 /* 時段鍵（00–06／13:30–18／18–24／整天）的選取狀態。
    原本只有分類鍵和區域鍵會亮，這幾顆從來沒有人幫它們加 act。 */
 function paintWin(){
@@ -1450,11 +1454,13 @@ function paintWin(){
     c.className = on?'chip act':'chip';
   });
 }
-function setNow6(on){
-  now6Mode=on;
+function setNow6(on,h){
+  now6Mode=on; if(on&&h) NOWH=h;
+  var a24=document.getElementById('now24'); if(a24) a24.className=(on&&!window.__FREE3&&NOWH===24)?'chip act':'chip';
   document.getElementById('now6').className=on?'chip act':'chip';
   var fn=document.getElementById('fNow');
-  if(fn) fn.className=on?'fabb on':'fabb';
+  if(fn){ var six=on&&!window.__FREE3&&NOWH===6; fn.className=(on&&(six||window.__FREE3))?'fabb on':'fabb';
+    var fl=six?' 24小時':' 6小時'; if(fn.__l!==fl){ fn.__l=fl; fn.innerHTML=IC('timer')+fl; fn.setAttribute('aria-label',six?'回到現在起 24 小時':'只看現在起 6 小時'); } }
   paintWin();
 }
 /* 現在起 6 小時：今天 now→now+6h；跨日就連隔日一起抓，清單中插日期分隔列 */
@@ -1466,7 +1472,7 @@ function runNow6(){
   /* 按下時間往前半小時、往後六小時（例：13:00 → 12:30–19:00） */
   var startMin=n.getHours()*60+n.getMinutes()-30; if(startMin<0) startMin=0;
   var lo=pad(Math.floor(startMin/60))+':'+pad(startMin%60);
-  var endRaw=n.getHours()*60+n.getMinutes()+(window.__FREE3?180:360), cross=endRaw>=1440;
+  var endRaw=n.getHours()*60+n.getMinutes()+nowSpan(), cross=endRaw>=1440; dayBreakMD='';
   var hi=cross?'23:59':pad(Math.floor(endRaw/60))+':'+pad(endRaw%60);
   var m2=new Date(n.getTime()+86400000);
   var t2Iso=m2.getFullYear()+'-'+pad(m2.getMonth()+1)+'-'+pad(m2.getDate());
@@ -1474,8 +1480,18 @@ function runNow6(){
   var st=document.getElementById('status');
   document.getElementById('date').value=tIso;
   setDot('busy','更新中…');
-  Promise.all([ getFlights(tIso), cross?getFlights(t2Iso):Promise.resolve([]) ])
-  .then(function(res){
+  var seq=window.__n6seq=(window.__n6seq||0)+1, tomS=cross?'wait':'', tomL=[];
+  var tom=cross?getFlights(t2Iso).then(function(l){ tomS=''; tomL=l||[]; },function(){ tomS='fail'; }):Promise.resolve();
+  Promise.all([ getFlights(tIso), Promise.race([tom,new Promise(function(r){ setTimeout(r,2500); })]) ])
+  .then(function(a){ if(!now6Mode||window.CUST||window.__n6seq!==seq) return; var late=tomS==='wait'; draw([a[0],tomL]);
+    if(late) tom.then(function(){ if(now6Mode&&!window.CUST&&window.__n6seq===seq) draw([a[0],tomL]); }); })
+  ['catch'](function(e){
+    setDot('err','失敗');
+    document.getElementById('srcslot').innerHTML='';
+    document.getElementById('errslot').innerHTML=
+      '<div class="errbox"><b>抓不到資料（'+esc(e.message)+'）</b><br>請稍後再按一次。</div>';
+  });
+  function draw(res){
     /* 以「實際（延誤後）抵達的那一天」歸日，延誤跨過午夜的班機才不會兩邊都漏掉 */
     var wantD0=tIso.replace(/-/g,'/'), wantD1=t2Iso.replace(/-/g,'/');
     var pool=(res[0]||[]).concat(res[1]||[]), seen={}, sel=[];
@@ -1501,20 +1517,14 @@ function runNow6(){
     var n2=new Date();
     setDot('on',pad(n2.getHours())+':'+pad(n2.getMinutes()));
     st.innerHTML=IC('timer')+' 現在 <b>'+press+'</b> 按下　範圍 '+lo+'–'+(cross?'(隔日)':'')+(cross?hi2:hi)
-                +'　·　<b>'+sel.length+'</b> 班　·　全時段'
+                +'　·　<b>'+sel.length+'</b> 班　·　全時段'+(tomS==='wait'?'　·　明天的班機讀取中':tomS==='fail'?'　·　明天的班機暫時讀不到':'')
                 +(srcLabel==='TDX'?'　·　<b style="color:#b45309">TDX</b>':'');
     document.getElementById('srcslot').innerHTML=
       srcLabel==='TDX'
         ? '<div class="tdxbox">'+IC('signal')+' 讀不到桃機，已自動改用 <b>TDX 交通部資料</b>（一樣是當下的即時資料）。'
           +'<br>這個來源沒有「登機中／最後登機」，起飛後只會顯示「已起飛」。</div>'
         : '';
-  })
-  ['catch'](function(e){
-    setDot('err','失敗');
-    document.getElementById('srcslot').innerHTML='';
-    document.getElementById('errslot').innerHTML=
-      '<div class="errbox"><b>抓不到資料（'+esc(e.message)+'）</b><br>請稍後再按一次。</div>';
-  });
+  }
 }
 
 
@@ -1589,15 +1599,16 @@ function run(){
 
 document.getElementById('go').addEventListener('click',run);
 document.getElementById('now6').addEventListener('click',function(){
-  setNow6(true); runNow6();
+  setNow6(true,6); runNow6();
 });
+document.getElementById('now24').addEventListener('click',function(){ setNow6(true,24); runNow6(); });
 
 /* ── 浮動快捷鍵 ── */
 document.getElementById('fTop').addEventListener('click',function(){
   try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
 });
 document.getElementById('fNow').addEventListener('click',function(){
-  setNow6(true); runNow6();
+  setNow6(true,(now6Mode&&NOWH===6)?24:6); runNow6();   /* 正在看 6 小時再按一次＝回到 24 小時 */
   try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
 });
 document.getElementById('fGo').addEventListener('click',function(){
@@ -1736,7 +1747,7 @@ document.getElementById('hide').addEventListener('click',function(){
   w=['00:00','23:59'];   /* 12/7：訂閱版預設看整天（免費版由 app.js 改成現在起 3 小時） */
   document.getElementById('t1').value=w[0];
   document.getElementById('t2').value=w[1];
-  paintWin();
+  setNow6(true,24);   /* 1.7.7：一打開就看現在起 24 小時 */
   /* 先把「班號→座位數」機隊表載進來，再第一次算，避免第一屏用到舊的粗估值 */
   loadFleet().then(run,run);
 })();
@@ -1866,12 +1877,12 @@ getFlightsRaw=function(date){ return _gfr(date).then(function(list){ ALLDAY[date
 var FOLD_OPEN=false;
 function deptPost(){
   var out=document.getElementById('out'); if(!out) return;
-  var map={}; lastRows.forEach(function(f){ map[fno4(f.flightCode||((f.ACode||'')+(f.FlightNo||'')))]=f; });
+  var map={}; lastRows.forEach(function(f){ map[fno4(f.flightCode||((f.ACode||'')+(f.FlightNo||'')))+'|'+(f._day||0)]=f; });
   var d=new Date(), iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   var today=document.getElementById('date').value===iso, nowM=d.getHours()*60+d.getMinutes();
   var placed=false, old=[];
   [].forEach.call(out.querySelectorAll('.r:not(.head)'),function(r){
-    var b=r.querySelector('.c-fno b'), f=b&&map[b.textContent.trim()]; if(!f||!today) return;
+    var b=r.querySelector('.c-fno b'), f=b&&map[b.textContent.trim()+'|'+(r.getAttribute('data-n')||0)]; if(!f||!today) return;
     if(!placed&&(f._day||0)===0&&!f._nd&&(mins(arrAt(f))>nowM||lateT(f))){
       var ln=document.createElement('div'); ln.className='nowline'; ln.textContent='現在 '+pad(d.getHours())+':'+pad(d.getMinutes());
       r.parentNode.insertBefore(ln,r); placed=true;
@@ -2134,6 +2145,7 @@ function gateTrack(codeSel,gateSel,compact){
     var code=c?(String(c.textContent||'').toUpperCase().match(/[A-Z0-9]{2}\d{1,4}/)||[''])[0]:'';
     var gate=g?String(g.textContent||'').trim().toUpperCase():'';
     if(!code||!gate) return;
+    var rd=r.getAttribute('data-d'), td=d.getFullYear()+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2); if(rd&&rd>td) code+='@'+rd;
     var rec=m.g[code];
     if(!rec){ m.g[code]={g:gate}; return; }
     if(rec.g!==gate){ rec.from=rec.g; rec.g=gate; rec.at=now; }
@@ -2249,7 +2261,7 @@ render=function(){ _renderG(); try{ gateTrack('.c-fno b','.c-gate .gn',false); }
     var t1=document.getElementById('t1'), t2=document.getElementById('t2');
     var pre=ctl.querySelector('.chips .chip.act[data-t]'), n6=document.getElementById('now6');
     var e2=t2?String(t2.value||''):'', m2=e2.match(/^(\d\d):59$/); if(m2) e2=('0'+(+m2[1]+1)).slice(-2)+':00';
-    var range=(window.CUST&&window.custLabel)?'自訂 '+custLabel():(n6&&n6.classList.contains('act'))?(window.__FREE3?'現在起 3 小時':'現在起 6 小時'):(pre?txt(pre):((t1?t1.value:'')+'–'+e2));
+    var range=(window.CUST&&window.custLabel)?'自訂 '+custLabel():(n6&&n6.classList.contains('act'))?nowLab():(pre?txt(pre):((t1?t1.value:'')+'–'+e2));
     var cats=[].map.call(ctl.querySelectorAll('#shopslot .chip.act, .chip.shop.act'),function(c){ return txt(c.querySelector('.lb')||c); })
       .filter(function(v,i,a){ return v&&a.indexOf(v)===i; });
     var zs=[].filter.call(ctl.querySelectorAll('.chip.zone'),function(z){ return z.classList.contains('act'); })
@@ -2371,7 +2383,7 @@ setInterval(function(){ try{ v2Next(); }catch(e){} },60000);
   function key(c){ c=String(c||'').toUpperCase().replace(/\s+/g,''); var m=c.match(/^([A-Z0-9]{2})0*(\d+[A-Z]?)$/); return m?m[1]+m[2]:c; }
   function hm(s){ var m=String(s||'').match(/(\d\d):(\d\d)/); return m?(+m[1])*60+(+m[2]):null; }
   function p2(n){ return (n<10?'0':'')+n; }
-  function map(){ var M={}; (window.lastRows||[]).forEach(function(f){ M[key(f.flightCode||((f.ACode||'')+(f.FlightNo||'')))]=f; }); return M; }
+  function map(){ var M={}; (window.lastRows||[]).forEach(function(f){ M[key(f.flightCode||((f.ACode||'')+(f.FlightNo||'')))+'|'+(f._day||0)]=f; }); return M; }
   var BIG=/A380|B777|B747|A350|A340|B787-10/;
   var OPEN={}, TOLD={}, SCROLLED=false;
 
@@ -2416,11 +2428,11 @@ setInterval(function(){ try{ v2Next(); }catch(e){} },60000);
     var M=map(), rows=[].slice.call(out.querySelectorAll('.r:not(.head)'));
     var SELC=(typeof selCats==='function')?selCats():['2140','2153'], SELN=SELC.join('＋')||'未勾選';
     var now=new Date(), nm=now.getHours()*60+now.getMinutes(), prev=null, n=0, pax=0;
-    var t2el=document.getElementById('t2'), t2=(t2el&&t2el.value)||'23:59', end=hm(t2);
+    var t2el=document.getElementById('t2'), t2=(t2el&&t2el.value)||'23:59', end=hm(t2), roll=(typeof now6Mode!=='undefined'&&now6Mode&&!window.CUST); if(roll) end=nm+nowSpan();
     rows.forEach(function(r){
       var fb=r.querySelector('.c-fno b'); if(!fb) return;
       var tgel=r.querySelector('.c-shop .tag'), tgt=tgel?tgel.textContent.trim():'';
-      var k=key(fb.textContent), f=M[k], mine=SELC.indexOf(tgt)>=0;   /* 跟著上面分類勾選走 */
+      var n0=+(r.getAttribute('data-n')||0), k=key(fb.textContent), kd=k+'|'+n0, f=M[kd], mine=SELC.indexOf(tgt)>=0;   /* 跟著上面分類勾選走 */
       r.setAttribute('data-k',k);
       /* A2 */
       if(f&&f.PlaneNo&&f.PlaneNo!=='-'&&!r.querySelector('.ac')){
@@ -2430,15 +2442,15 @@ setInterval(function(){ try{ v2Next(); }catch(e){} },60000);
       /* C2 */
       var si=r.querySelector('.c-time i'); if(si){ var m=si.textContent.match(/([+−-])\s*(\d+)/); if(m&&+m[2]>=30){ si.classList.add('bigd'); if(m[1]!=='+') si.classList.add('e'); } }
       /* A6 展開狀態跟著重畫保留 */
-      if(OPEN[k]) detail(r,f);
+      if(OPEN[kd]) detail(r,f);
       /* A5 */
       if(!DEP&&mine&&r.classList.contains('taxi')&&!TOLD[k]){ TOLD[k]=1; var g=r.querySelector('.gn'); toast(fb.textContent,g?g.textContent:'',r.classList.contains('r40')?'k40':(r.classList.contains('r53')?'k53':'')); }
       if(r.classList.contains('done')) return;
-      var t=hm((r.querySelector('.c-time b')||{}).textContent); if(t===null) return;
+      var t=hm((r.querySelector('.c-time b')||{}).textContent); if(t===null) return; t+=1440*n0;
       /* A1 */
       if(prev!==null&&t-prev>=30){
         var gl=document.createElement('div'); gl.className='gapline';
-        gl.innerHTML='空檔 <b>'+(t-prev)+'</b> 分（'+p2(Math.floor(prev/60))+':'+p2(prev%60)+'–'+p2(Math.floor(t/60))+':'+p2(t%60)+'）';
+        gl.innerHTML='空檔 <b>'+(t-prev)+'</b> 分（'+p2(Math.floor(prev/60)%24)+':'+p2(prev%60)+'–'+p2(Math.floor(t/60)%24)+':'+p2(t%60)+'）';
         r.parentNode.insertBefore(gl,r);
       }
       prev=t;
@@ -2448,8 +2460,8 @@ setInterval(function(){ try{ v2Next(); }catch(e){} },60000);
     var old=document.getElementById('remain'); if(old) old.remove();
     var nn=document.getElementById('nextnote');
     if(nn){ var rm=document.createElement('div'); rm.id='remain';
-      rm.innerHTML=n?(t2+' 前還有 <b>'+n+'</b> 班'+(pax?'・<b>'+pax.toLocaleString()+'</b> 人':''))
-                    :('到 '+t2+' 前 '+SELN+' 沒有班機了');
+      rm.innerHTML=n?((roll?nowLab()+'內':t2+' 前')+'還有 <b>'+n+'</b> 班'+(pax?'・<b>'+pax.toLocaleString()+'</b> 人':''))
+                    :((roll?nowLab()+' ':'到 '+t2+' 前 ')+SELN+' 沒有班機了');
       nn.parentNode.insertBefore(rm,nn.nextSibling); }
     /* B3 開頁第一次畫完：跳到「現在」 */
     if(!SCROLLED&&rows.length){
@@ -2462,8 +2474,8 @@ setInterval(function(){ try{ v2Next(); }catch(e){} },60000);
     if(e.target.closest&&e.target.closest('a,button,.btoast')) return;
     var r=e.target.closest&&e.target.closest('#out .r:not(.head)'); if(!r) return;
     var k=r.getAttribute('data-k'), d=r.querySelector('.dt');
-    if(d){ if(e.target.closest('.dt')&&!e.target.closest('.x')) return; d.remove(); r.classList.remove('open'); delete OPEN[k]; return; }
-    OPEN[k]=1; detail(r,map()[k]);
+    if(d){ if(e.target.closest('.dt')&&!e.target.closest('.x')) return; d.remove(); r.classList.remove('open'); delete OPEN[k+'|'+(r.getAttribute('data-n')||0)]; return; }
+    k=k+'|'+(r.getAttribute('data-n')||0); OPEN[k]=1; detail(r,map()[k]);
   });
   /* C1 */
   addEventListener('scroll',function(){ document.body.classList.toggle('mkslim',scrollY>140); },{passive:true});
@@ -2963,7 +2975,7 @@ html:is(.arr,.dep) body:not(.mkslim) .mk{background:url(img/neon-wide.webp) cent
   D.addEventListener('change',function(e){ if(e.target&&/^(t1|t2|date)$/.test(e.target.id)) poke=Date.now(); },true);
   function feedback(){
     var S=sel(), pre=D.querySelector('.chip.act[data-t]'), n6=D.getElementById('now6'), t2=D.getElementById('t2'), t1=D.getElementById('t1');
-    var range=(window.CUST&&window.custLabel)?'自訂 '+custLabel():(n6&&n6.classList.contains('act'))?(window.__FREE3?'現在起 3 小時':'現在起 6 小時'):(pre?txt(pre).replace(/[✓\s]/g,''):((t1&&t1.value)+'–'+(t2&&t2.value)));
+    var range=(window.CUST&&window.custLabel)?'自訂 '+custLabel():(n6&&n6.classList.contains('act'))?nowLab():(pre?txt(pre).replace(/[✓\s]/g,''):((t1&&t1.value)+'–'+(t2&&t2.value)));
     var mine=rows().filter(function(r){ return S.indexOf(tagOf(r))>=0&&r.style.display!=='none'; }).length;
     var sig=range+'|'+S.join(',')+'|'+mine;
     if(sig!==lastSig&&Date.now()-poke<4000){
@@ -3014,7 +3026,7 @@ html:is(.arr,.dep) body:not(.mkslim) .mk{background:url(img/neon-wide.webp) cent
     var nt=D.getElementById('ntime');
     if(N.N2){ var src=[D.getElementById('now6')].concat([].slice.call(D.querySelectorAll('#ctl .chip[data-t], #qbar .chip[data-t]'))).filter(Boolean);
       if(!nt){ nt=D.createElement('div'); nt.id='ntime'; ib.parentNode.insertBefore(nt,ib); }
-      var h=src.map(function(c,i){ return '<button type="button" data-i="'+i+'" class="'+(c.classList.contains('act')?'on':'')+'">'+(c.id==='now6'?'現在6小時':txt(c).replace(/[✓\s]/g,''))+'</button>'; }).join('');
+      var h=src.map(function(c,i){ return '<button type="button" data-i="'+i+'" class="'+(c.classList.contains('act')?'on':'')+'">'+(c.id==='now6'?nowLab():txt(c).replace(/[✓\s]/g,''))+'</button>'; }).join('');
       if(nt.innerHTML!==h){ nt.innerHTML=h; [].forEach.call(nt.querySelectorAll('button'),function(b){ b.onclick=function(){ poke=Date.now(); src[+b.dataset.i].click(); }; }); } }
     else if(nt) nt.remove();
 
@@ -3288,7 +3300,7 @@ html:is(.arr,.dep) body:not(.mkslim) .mk{background:url(img/neon-wide.webp) cent
   W.custPaint=paint;
   /* 按了其他時段鍵、現在 6 小時、改日期 → 自動離開自訂 */
   D.addEventListener('click',function(e){ var t=e.target; if(!W.CUST||!t||!t.closest) return;
-    if(t.closest('.chip[data-t],#now6,#fNow,.dqb,#ntime button,.btn.pre')){ W.CUST=null; paint(); } },true);
+    if(t.closest('.chip[data-t],#now6,#now24,#fNow,.dqb,#ntime button,.btn.pre')){ W.CUST=null; paint(); } },true);
   D.addEventListener('change',function(e){ var t=e.target; if(W.CUST&&t&&/^(t1|t2|date)$/.test(t.id)){ W.CUST=null; paint(); } },true);
   var wait=setInterval(function(){ if(typeof W.render!=='function'||!D.getElementById('status')) return; clearInterval(wait);
     if(build()) paint(); },100);
@@ -3358,7 +3370,7 @@ html:is(.arr,.dep) body:not(.mkslim) .mk{background:url(img/neon-wide.webp) cent
     /* ── 下一個空檔：勾的分類裡，兩班抵達中間隔 30 分以上（從現在算起） ── */
     var up=mine.filter(function(f){ if(f.__m===null||/取消/.test(f.Memo||'')) return false; var st=statusOf(f); return !st.done&&(st.taxi||f.__m>=nowM-5); })
       .map(function(f){ return f.__m; }).sort(function(a,b){ return a-b; });
-    var ws=null; try{ if(W.CUST) ws=mins(W.CUST.a); else { var t1=D.getElementById('t1'); if(t1&&t1.value) ws=mins(t1.value); } }catch(e){}
+    var ws=null; try{ if(W.CUST) ws=mins(W.CUST.a); else if(!(typeof now6Mode!=='undefined'&&now6Mode)){ var t1=D.getElementById('t1'); if(t1&&t1.value) ws=mins(t1.value); } }catch(e){}
     var gaps=[], prev=nowM>=0?(ws!==null&&ws>nowM?ws:nowM):null, i;
     for(i=0;i<up.length;i++){ if(prev!==null&&up[i]-prev>=GAP) gaps.push([prev,up[i],prev===nowM]); prev=Math.max(prev===null?up[i]:prev,up[i]); }
     var gh='';
@@ -3378,7 +3390,7 @@ html:is(.arr,.dep) body:not(.mkslim) .mk{background:url(img/neon-wide.webp) cent
     var items=[];
     (lastRows||[]).forEach(function(f){
       var code=fno4(f.flightCode||((f.ACode||'')+(f.FlightNo||''))), key=String(code).toUpperCase();
-      var rec=gm[key], tg=f.__tg, inMine=S.indexOf(tg)>=0, w=[];
+      var ed=String(effDate(f)).slice(0,10).replace(/-/g,'/'), rec=gm[ed>todayISO().replace(/-/g,'/')?key+'@'+ed:key], tg=f.__tg, inMine=S.indexOf(tg)>=0, w=[];
       var oldTg='';
       if(rec&&rec.from){ try{ oldTg=tagOf(shopOf({Gate:rec.from,BNO:f.BNO},EX)).txt; }catch(e){} }
       var outOf=!inMine&&oldTg&&S.indexOf(oldTg)>=0;
@@ -3511,7 +3523,7 @@ html.dock body:not(#_) #nnext.dkrep>:not(.rep){display:none!important}
     if(!dock) return;
     var v={};
     /* 設定：目前的時段 */
-    var pill=D.querySelector('#ctlbar .cb-pill'); v.set=pill?pill.textContent.replace(/\s/g,''):'';
+    var pill=D.querySelector('#ctlbar .cb-pill'); v.set=pill?pill.textContent.replace(/\s/g,'').replace('現在起24小時','24小時內'):'';
     if(!v.set){ var st=txt('#status'); var m=st.match(/(\d\d:\d\d)[–-](\d\d:\d\d)/); v.set=m?m[1]+'–'+m[2]:''; }
     /* 空檔：下一段空檔開始時間 */
     var gp=D.querySelector('#nalert .na:nth-child(1) .gp .tm'); v.gap=gp?gp.textContent.split('→')[0].trim():(D.querySelector('#nalert .na:nth-child(1) .none')?'沒有':'');
@@ -3777,12 +3789,13 @@ body.fs3 .r .rdr,body.fs4 .r .rdr{font-size:15.5px} body.fs0 .r .rdr{font-size:1
   function rowsInfo(){ return [].map.call(D.querySelectorAll('#out .r:not(.head)'),function(r){
       var b=r.querySelector('.c-fno b'), t=r.querySelector('.c-time b'), tg=r.querySelector('.c-shop .tag');
       var code=b?String(b.textContent).trim().split(/\s/)[0]:'', gn=r.querySelector('.gn'), cn=r.querySelector('.c-city .cn');
-      return {r:r,code:code,cs:csOf(code),t:t?t.textContent.trim():'',tag:tg?tg.textContent.trim():'',done:r.classList.contains('done'),gate:gn?gn.textContent.trim():'',city:cn?cn.textContent.trim():''}; }); }
+      return {r:r,n:+(r.getAttribute('data-n')||0),code:code,cs:csOf(code),t:t?t.textContent.trim():'',tag:tg?tg.textContent.trim():'',done:r.classList.contains('done'),gate:gn?gn.textContent.trim():'',city:cn?cn.textContent.trim():''}; }); }
   function plausible(x,a){
     /* 同呼號可能是別趟（例如早上那班停著）：班機還要 90 分以上才到，但雷達顯示已停在地面 → 不採用 */
     if(a[7]>2700) return false;                      /* 45 分鐘沒訊號的就不顯示了 */
     var m=String(x.t).match(/(\d\d):(\d\d)/); if(!m) return true;
-    var d=new Date(), eta=(+m[1])*60+(+m[2])-(d.getHours()*60+d.getMinutes()); if(eta<-720) eta+=1440;
+    var d=new Date(), eta=(+m[1])*60+(+m[2])-(d.getHours()*60+d.getMinutes()); if(x.n>0) eta+=1440*x.n; else if(eta<-720) eta+=1440;
+    if(eta>960) return false;   /* 1.7.7：16 小時以後的班，雷達上同呼號的是前一趟 */
     var ground=a[3]<0||(a[3]<=150&&a[4]<80);
     if(DEP){ if(!ground&&eta>30) return false; if(eta<-120) return false; return true; }
     if(x.done&&!ground&&km(a[1],a[2])>30) return false;   /* 桃機已標抵達，同呼號卻在 30 公里外的空中＝飛下一趟了 */
@@ -4267,7 +4280,7 @@ html.fxin #out .r:not(.head){animation:fxup .5s cubic-bezier(.2,.8,.3,1) both;an
     if(spinning) done();
     var rows=D.querySelectorAll('#out .r:not(.head)'); align();
     [].forEach.call(rows,function(r,i){ r.style.setProperty('--fxi',Math.min(i,12));
-      var k=r.getAttribute('data-k'); if(!k) return;
+      var k=r.getAttribute('data-k'); if(!k) return; k+='|'+(r.getAttribute('data-d')||'');
       var dn=r.classList.contains('done'), o=last[k];
       if(!first&&o&&dn&&!o.d) stamp(r);
       last[k]={d:dn}; });
@@ -6019,8 +6032,8 @@ html.tbp body:not(#_):not(#__) #infobox #nalert .cg .t{font-family:ui-monospace,
 <link rel="stylesheet" href="matte.css">
 <link rel="stylesheet" href="cyber.css">
 <link rel="stylesheet" href="theme-fit.css">
-<script src="app.js?v=1229b"></script>
-<script src="web-news.js?v=1230a"></script>
+<script src="app.js?v=0101a"></script>
+<script src="web-news.js?v=0101a"></script>
 <!-- 11/25：搬家公告＋手錶版提醒（tools/move.js）。舊網址（GitHub）和 tpeboard.com 都放；App 裡（capacitor）不會跑
      只放在舊網址（GitHub）：上方一條「12/10 起搬到 tpeboard.com」＋每天第一次打開跳一次公告視窗
      手錶（螢幕 ≤340px）：只有上方一行，不跳視窗。tpeboard.com 不放這個。
@@ -6650,6 +6663,7 @@ html body.tier-free:not(#_):not(#_f) #dock>#hidetop>:not(.sublk){opacity:.6}
 </script>
 <!-- 12/14（1.5.3）：常用功能拉到外面（回報鍵、隱藏已到開關、自訂／選日期直接顯示、分類直接改名） -->
 <style>
+body:not(#_a):not(#_b) #ctl .ctl-row>#now24{flex:0 0 100%!important;font-size:15px!important;margin:0 0 8px!important}
 #tdmore{display:none!important}
 html body:not(#_):not(#_c2) #ctl #custchip,html body:not(#_):not(#_c2) #ctl #datechip{display:inline-flex!important;align-items:center;justify-content:center}
 html body:not(#_):not(#_c2) #ctl #slotrow2{display:none!important}
@@ -6815,7 +6829,7 @@ function paintCards(){var P=pins(),rs=D.querySelectorAll('#out .r:not(.head)'),l
   var t=cardTime(r),ci=r.querySelector('.c-city');
   if(t&&ci&&!r.classList.contains('done')&&!/出境/.test(D.title)){var o=ci.querySelector('.bvout');var m=t[0]*60+t[1]+20,txt='預估出關 '+p2(Math.floor(m/60)%24)+':'+p2(m%60);if(!o){o=D.createElement('i');o.className='bvout';ci.appendChild(o)}if(o.textContent!==txt)o.textContent=txt}
   else{var o2=ci&&ci.querySelector('.bvout');if(o2)o2.remove()}
-  if(P.indexOf(k)>=0)list.push({k:k,r:r,t:t,city:(r.querySelector('.cn')||{}).textContent||'',g:(r.querySelector('.gn')||{}).textContent||''})});
+  if(P.indexOf(k)>=0&&!list.some(function(z){return z.k===k}))list.push({k:k,n:+(r.getAttribute('data-n')||0),r:r,t:t,city:(r.querySelector('.cn')||{}).textContent||'',g:(r.querySelector('.gn')||{}).textContent||''})});
  var box=D.getElementById('bvpin'),sum=D.getElementById('dock');
  if(!P.length){if(box)box.remove();return}
  if(!box&&sum){box=D.createElement('div');box.id='bvpin';sum.parentNode.insertBefore(box,sum.nextSibling);
@@ -6823,7 +6837,7 @@ function paintCards(){var P=pins(),rs=D.querySelectorAll('#out .r:not(.head)'),l
    if(x){var a=pins(),i=a.indexOf(k);if(i>=0)a.splice(i,1);setPins(a);paintCards();return}
    var rs=D.querySelectorAll('#out .r:not(.head)');for(var i=0;i<rs.length;i++)if(cardKey(rs[i])===k){W.scrollTo({top:rs[i].getBoundingClientRect().top+W.scrollY-130,behavior:'smooth'});return}toast('這班不在目前的時段裡')})}
  if(!box)return;var seen={};list.forEach(function(x){seen[x.k]=1});
- var h='<div class="ph"><span>★ 我釘選的 '+P.length+' 班</span><span>點一下跳到那班</span></div>'+list.map(function(x){return '<div class="pi" data-k="'+x.k+'"><b>'+(x.t?p2(x.t[0])+':'+p2(x.t[1]):'--:--')+'</b><span class="f">'+x.k+' '+x.city+'</span>'+(x.g?'<span class="g">'+x.g+'</span>':'')+'<span class="x">✕</span></div>'}).join('')
+ var h='<div class="ph"><span>★ 我釘選的 '+P.length+' 班</span><span>點一下跳到那班</span></div>'+list.map(function(x){return '<div class="pi" data-k="'+x.k+'"><b>'+(x.t?p2(x.t[0])+':'+p2(x.t[1]):'--:--')+'</b><span class="f">'+(x.n>0&&W.now6Mode?'明天 ':'')+x.k+' '+x.city+'</span>'+(x.g?'<span class="g">'+x.g+'</span>':'')+'<span class="x">✕</span></div>'}).join('')
   +P.filter(function(k){return !seen[k]}).map(function(k){return '<div class="pi" data-k="'+k+'"><b>--:--</b><span class="f">'+k+'（不在目前時段）</span><span class="x">✕</span></div>'}).join('');
  if(box.__h!==h){box.innerHTML=h;box.__h=h}}
 D.addEventListener('click',function(e){var r=e.target&&e.target.closest&&e.target.closest('#out .r');if(!r)return;var st=r.querySelector('.bvstar');if(!st)return;var b=st.getBoundingClientRect(),em=st.querySelector('em'),R=em?em.getBoundingClientRect().right+6:b.left+38;
@@ -6982,7 +6996,18 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
   function dayDiff(d) { if (!d) return 0; var a = Date.parse(String(d).replace(/\//g, '-') + 'T00:00:00Z'), b = Date.parse(today().replace(/\//g, '-') + 'T00:00:00Z'); return isNaN(a) ? 0 : Math.round((a - b) / 864e5); }
   function norm(s) { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); var m = s.match(/^([A-Z0-9]{2})0*(\d+[A-Z]?)$/); return m ? m[1] + m[2] : s; }
   function codeOf(f) { return f.flightCode || ((f.ACode || '') + (f.FlightNo || '')); }
-  function rows() { return Array.isArray(W.lastRows) ? W.lastRows : []; }
+  function isoD(n) { var t = new Date(Date.now() + 288e5 + n * 864e5); return t.getUTCFullYear() + '-' + p2(t.getUTCMonth() + 1) + '-' + p2(t.getUTCDate()); }
+  /* 1.7.7：以前只在「目前顯示的時段」裡找（免費版只有 3 小時），改成今天＋明天的班表全部找；畫面上選什麼時段、分類都不影響 */
+  function rows() {
+    var A = W.ALLDAY || {}, s = {}, o = [];
+    [A[isoD(0)], A[isoD(1)]].forEach(function (l) { (l || []).forEach(function (f) { var k = f.id || (codeOf(f) + '|' + f.ODate + '|' + f.OTime); if (!s[k]) { s[k] = 1; o.push(f); } }); });
+    return o.length ? o : (Array.isArray(W.lastRows) ? W.lastRows : []);
+  }
+  var pullT = 0;
+  function pull() {
+    if (DEP || typeof W.getFlights !== 'function' || Date.now() - pullT < 55000) return; pullT = Date.now();
+    [0, 1].forEach(function (n) { try { W.getFlights(isoD(n)).then(function () { if (H.classList.contains('v2pick')) { if (curCode) result(curCode, true); else stats(); } }, function () { }); } catch (e) { } });
+  }
   /* 這班的時間（以今天 00:00 為 0，跨日會加減 1440） */
   function times(f) {
     var o = hm(f.OTime) + dayDiff(f.ODate) * 1440, e = hm(f.RTime);
@@ -7004,7 +7029,7 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
   function isFree() { return D.body.classList.contains('tier-free'); }
   function cardOf(f) {
     var c = codeOf(f), list = D.querySelectorAll('.list .r[data-k]'), i;
-    for (i = 0; i < list.length; i++) if (norm(list[i].getAttribute('data-k')) === norm(c)) return list[i];
+    for (i = 0; i < list.length; i++) if (norm(list[i].getAttribute('data-k')) === norm(c) && (!list[i].getAttribute('data-d') || dayDiff(list[i].getAttribute('data-d')) === dayDiff(f.RTime ? (f.RDate || f.ODate) : f.ODate))) return list[i];
     return null;
   }
 
@@ -7026,9 +7051,9 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
   }
   function openPick(code) {
     if (DEP) { location.href = HOME + '#pick'; return; }
-    ensure(); H.classList.add('v2pick'); pick.scrollTop = 0; hold(true);
+    ensure(); H.classList.add('v2pick'); pick.scrollTop = 0; hold(true); pull();
     if (code) search(code); else home();
-    clearInterval(tick); tick = setInterval(function () { if (!H.classList.contains('v2pick')) return; if (curCode) result(curCode, true); else stats(); }, 20000);
+    clearInterval(tick); tick = setInterval(function () { if (!H.classList.contains('v2pick')) return; pull(); if (curCode) result(curCode, true); else stats(); }, 20000);
   }
   function hold(on) { var x = $('v2hold'); if (on && !x) { x = D.createElement('i'); x.id = 'v2hold'; x.className = 'sheet mfsheet'; x.setAttribute('style', 'display:none!important'); D.body.appendChild(x); } else if (!on && x) x.remove(); }
   function closePick() { hold(false); H.classList.remove('v2pick'); clearInterval(tick); curCode = ''; if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
@@ -7070,12 +7095,13 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
       return '<button type="button" data-a="q" data-c="' + esc(x.c) + '"><b>' + fmt(x.t.e) + '</b><span>' + esc(x.c) + '　' + esc(x.f.CityName || '') + '</span><small' + (d >= 15 ? ' class="v2-lt"' : '') + '>' + (d >= 15 ? '晚 ' + d + ' 分' : g ? esc(g) + ' 登機門' : '') + '</small><u>›</u></button>';
     }).join('');
   }
-  function search(q) {
+  function search(q, again) {
     var k = norm(q);
     if (k.length < 3) { home('請輸入完整班號，例如 BR868。'); return; }
     if (!rows().length) { home('班機資料還在讀取，請過幾秒再按一次查詢。'); var i = $('v2q'); if (i) i.value = q; return; }
     var hit = find(k);
-    if (!hit) { home('今天的入境班機裡找不到 ' + esc(k) + '。可能是明天以後的班機，或是出境班機。'); var i2 = $('v2q'); if (i2) i2.value = q; return; }
+    if (!hit && !(W.ALLDAY || {})[isoD(1)] && !again) { home('正在找 ' + esc(k) + ' …'); var i3 = $('v2q'); if (i3) i3.value = q; var go = function () { if (!curCode && $('v2q') && norm($('v2q').value) === k) search(q, 1); }; try { W.getFlights(isoD(1)).then(go, go); } catch (e) { go(); } return; }
+    if (!hit) { home('今天和明天的入境班機裡找不到 ' + esc(k) + '。可能是後天以後的班機，或是出境班機。'); var i2 = $('v2q'); if (i2) i2.value = q; return; }
     recent(norm(codeOf(hit.f)));
     try { history.replaceState(null, '', '#' + norm(codeOf(hit.f))); } catch (e) { }
     result(norm(codeOf(hit.f)), false, hit.via);
@@ -7123,7 +7149,7 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
     var nb = '';
     if (!o.cancel && !o.arr) {
       if (free) nb = '<button type="button" class="v2-b0" data-a="pay">落地通知<span class="v2-lk2">訂閱開啟</span></button>';
-      else { var rm = card && card.querySelector('.dt .remind'); nb = '<button type="button" class="v2-b1' + (rm && /✓|取消/.test(rm.textContent) ? ' v2-on' : '') + '" data-a="remind">' + (rm ? esc(rm.textContent) : '落地時通知我') + '</button>'; }
+      else { var on = W.__an && W.__an.on(anInfo(f)); nb = '<button type="button" class="v2-b1' + (on ? ' v2-on' : '') + '" data-a="remind">' + (on ? '✓ 落地時會通知你（再按取消）' : '落地時通知我') + '</button>'; }
     }
     var html = '<div class="v2-tp"><button type="button" class="v2-lnk" data-a="home">‹ 重新查詢</button><button type="button" class="v2-lnk" data-a="board">看板 ›</button></div>'
       + '<div class="v2-hero' + (bad ? ' v2-bad' : '') + '"><div class="v2-k"><span>' + esc(c) + (via || hit.via ? '（' + esc(via || hit.via) + ' 共用班號）' : '') + '　' + esc(f.CityName || '') + ' → 桃園' + '</span>' + (o.gate ? '<em>' + esc(o.gate) + '</em>' : '') + '</div>'
@@ -7133,6 +7159,10 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
       + '<h3>接機會用到</h3><div class="v2-lk"><a href="https://tpeboard.com/parking.html" target="_blank" rel="noopener">機場停車：前 30 分鐘免費<u>›</u></a><a href="https://tpeboard.com/pickup.html" target="_blank" rel="noopener">接機怎麼抓時間<u>›</u></a>' + (o.t3 ? '<a href="https://tpeboard.com/t3.html" target="_blank" rel="noopener">第三航廈北廊廳是什麼<u>›</u></a>' : '') + '</div>'
       + '<div class="v2-ft">資料每 20 秒自動更新一次。「人幾點出來」是落地後約 20 分鐘的估計，不是官方數字。</div>';
     var y = pick.scrollTop; $('v2in').innerHTML = html; if (keep) pick.scrollTop = y; else pick.scrollTop = 0;
+  }
+  function anInfo(f) {
+    var t = times(f), base = Date.parse(today().replace(/\//g, '-') + 'T00:00:00+08:00');
+    return { f: W.fno4 ? W.fno4(codeOf(f)) : codeOf(f), t: fmt(t.e), at: base + t.e * 60000, g: String(f.Gate || '').trim(), c: f.CityName || '', done: /已到/.test(f.Memo || '') };
   }
   function shareText() {
     var hit = find(curCode); if (!hit) return '';
@@ -7153,7 +7183,9 @@ html body:not(#_):not(#_k):not(#_k2) #ctl #tdcatset{display:none!important}
       else { W.open('https://line.me/R/share?text=' + encodeURIComponent(t), '_blank', 'noopener'); }
     }
     else if (a === 'card' || a === 'remind') {
-      var hit = find(curCode), card = hit && cardOf(hit.f); if (!card) return;
+      var hit = find(curCode);
+      if (a === 'remind' && hit && W.__an) { W.__an.toggle(anInfo(hit.f), function (msg) { if (curCode) result(curCode, true); if (msg) { var nbx = pick.querySelector('[data-a="remind"]'); if (nbx) nbx.textContent = msg; } }); return; }
+      var card = hit && cardOf(hit.f); if (!card) return;
       if (a === 'remind') {
         if (!card.classList.contains('open')) { var tm = card.querySelector('.tapmore'); if (tm) tm.click(); }
         setTimeout(function () { var rm = card.querySelector('.dt .remind'); if (rm) rm.click(); setTimeout(function () { if (curCode) result(curCode, true); }, 400); }, 250);
